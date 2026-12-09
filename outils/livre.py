@@ -252,6 +252,7 @@ body.liens .sommaire a,body.liens .titre a{color:inherit}
 .partie .num{font-size:34pt; color:#9a6f0a; line-height:1; margin:0 0 5mm; font-weight:400}
 .partie h1{font-size:23pt}
 .partie .chapeau{font-style:italic; color:#5b554b; margin-top:7mm; max-width:100mm; font-size:10.5pt; line-height:1.5}
+.partie .chapeau.prose{text-align:justify; hyphens:auto}
 /* poèmes */
 .poeme-page h2{font-size:17pt; break-after:avoid}
 .poeme .strophe{margin:0 0 .95em; break-inside:avoid}
@@ -325,7 +326,8 @@ def book_html(numbers, blanks):
     for P in PARTS:
         k = f'partie-{P["num"]}'
         h.append(blank(k) + f'<section class="page partie" id="{k}"><p class="num">{P["num"]}</p><h1>{esc(P["title"])}</h1>'
-                 + (f'<p class="chapeau">' + "<br>".join(esc(x) for x in P["chapeau"].split("\n")) + '</p>' if P.get("chapeau") else "") + '</section>')
+                 + ((f'<p class="chapeau prose">{esc(P["chapeau_editeurs_2026-12"])}</p>' if (MODE["editeur"] and P.get("chapeau_editeurs_2026-12")) else
+                     f'<p class="chapeau">' + "<br>".join(esc(x) for x in P["chapeau"].split("\n")) + '</p>') if P.get("chapeau") else "") + '</section>')
         for e in P["poems"]:
             h.append(f'<article class="poeme-page" id="{e["slug"]}">{poem_html(e, "<br>")}</article>')
     h.append(blank("envoi") + f'<section class="page preface-page envoi" id="envoi"><h1>{esc(FRONT.get("envoi_titre", "Neuf vers de mon grand amour passé"))}</h1><div class="fil"></div>{preface_html()}</section>')
