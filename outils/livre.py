@@ -431,9 +431,12 @@ def description():
             "de la poudre de brique issue de mon mal. »\n\n"
             f"{B.NOMBRES.get(len(B.ALL), len(B.ALL))} textes écrits à partir de l’an 2000, rassemblés en six parties. {parties}\n\n"
             "Des poèmes écrits au plus près de ce qui était vécu — l’émerveillement, le désir, l’hôpital, la colère, puis un chemin — "
-            "et laissés tels quels, avec leurs excès.\n\n"
+            "et laissés tels quels, avec leurs excès. Quasi tous ont été publiés en ligne entre 2014 et 2023, bien avant les outils d’écriture par intelligence artificielle. "
+            "Texte de clôture d’Isabelle Jespersen, en acrostiche ; préface à venir de Caroline Wartel, praticienne en psychothérapie et psychanalyste.\n\n"
             "Delideal est le nom d’artiste de l’auteur. Cinq de ces poèmes sont devenus des chansons, en écoute sur YouTube, Spotify, Deezer et les autres plateformes ; "
-            "leurs textes complets et les liens sont en fin de livre. Le recueil se lit aussi librement sur delideal.art.")
+            "leurs textes complets et les liens sont en fin de livre. Les paroles sont les poèmes, intégralement de l’auteur ; la musique et la voix ont été produites avec un outil "
+            "d’intelligence artificielle, sur ses consignes. Ce sont des maquettes : l’auteur cherche de vrais musiciens pour leur donner encore plus de vie. "
+            "Le recueil se lit aussi librement sur delideal.art.")
 MOTS_CLES = ["poésie", "trouble bipolaire", "santé mentale", "recueil de poèmes", "poésie contemporaine française",
              "folie et création", "hôpital psychiatrique"]
 
