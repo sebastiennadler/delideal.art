@@ -231,11 +231,12 @@ body.liens .sommaire a,body.liens .titre a{color:inherit}
 .sommaire h1,.sources h1,.fin h1,.preface-page h1,.remerciements h1{font-size:20pt; margin-bottom:0}
 .envoi .preface{margin-top:2em}
 .a-venir{font-style:italic; color:#7a7268; margin-top:2em}
-.presentation h1{font-size:18pt; margin-bottom:0}
-.presentation p{font-size:9.8pt; line-height:1.38; margin:0 0 .5em; text-align:justify; hyphens:auto}
+.presentation h1{font-size:16pt; margin-bottom:0}
+.presentation p{font-size:9.3pt; line-height:1.3; margin:0 0 .4em; text-align:justify; hyphens:auto}
 .presentation p.dest{margin-top:.7em; font-style:italic}
 .presentation p.sign{margin-top:.5em; text-align:right; font-style:italic}
 .presentation p.sign span{display:block; font-style:normal; font-size:9.5pt; color:#5b554b}
+.presentation a{color:#9a6f0a; text-decoration:underline; text-decoration-color:#c9b27a}
 .sommaire ol{list-style:none; padding:0; margin:0}
 .sommaire li{break-inside:avoid}
 .sommaire li a{display:flex; align-items:baseline; gap:.35em; color:inherit}
