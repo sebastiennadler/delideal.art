@@ -29,13 +29,14 @@ FONT_FILES = {("400", "normal"): "eb-garamond-latin-400-normal.woff",
               ("500", "italic"): "eb-garamond-latin-500-italic.woff"}
 ANNEE = datetime.date.today().year
 SITE = "https://delideal.art"
-TIPEEE = "https://fr.tipeee.com/delidealart"
+TIPEEE = "https://fr.tipeee.com/delideal"
 MODE = {"liens": True, "amazon": False, "manuscrit": False, "editeur": None}   # editeur : dossier pour une maison d’édition (HTML de présentation, pas de préface)   # manuscrit : exemplaire à envoyer à un préfacier (préface et remerciements « à venir »)   # liens : actifs (écran, EPUB) ou non (imprimable) ; amazon : version vendue sur Amazon
 PRIX_AMAZON = ('<p>Ce livre se lit aussi gratuitement, en entier, sur delideal.art : personne ne doit avoir à choisir entre lire et payer. '
                'Le site, le matériel pour la musique, les heures : tout cela a un coût, et le premier but est de rentrer dans mes frais. '
                'Si un seul poème vous a plu, un don d’un euro sur Tipeee — le prix d’un café — me va très bien : il m’arrive presque entier. '
-               'À partir de vingt euros, je m’engage à envoyer le livre imprimé et dédicacé aux cinquante premières personnes, dès qu’il existe sur papier. '
-               'Chacun fait comme il peut. Lire, c’est déjà beaucoup.</p>')
+               'À partir de vingt euros, je m’engage à envoyer le livre imprimé et dédicacé aux cinquante premières personnes, dès qu’il existe sur papier, '
+               'ce qui peut prendre plusieurs mois. Chacun fait comme il peut. Lire, c’est déjà beaucoup.</p>')
+BOULE = '<p><b>Faire boule de neige.</b> Ce recueil n’a ni éditeur ni publicité : il ne circulera que si vous le faites circuler. Si un texte vous a touché, envoyez-le à une personne, une seule, en lui disant pourquoi. Partagez une chanson. Laissez un avis sur Amazon, même en trois lignes. Parlez-en à un libraire, à un éditeur, à un musicien. Un poème qui passe de main en main, c’est déjà une édition.</p>'
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
         "septembre", "octobre", "novembre", "décembre"][datetime.date.today().month - 1]
 
@@ -70,26 +71,23 @@ COLOPHON_EDITEUR = (f'<p>{esc(FRONT["title"])} — {esc(FRONT["subtitle"])}</p>'
             f'<p>© {ANNEE} Delideal. Tous droits réservés.</p>')
 
 def fin_html():
-    if MODE.get("amazon"):
-        return (PRIX_AMAZON.replace('sur Tipeee', f'sur <a href="{TIPEEE}">Tipeee</a>').replace('sur delideal.art', f'sur <a href="{SITE}">delideal.art</a>')
-                + f'<p>Ce recueil cherche un éditeur. Vous pouvez aussi proposer à l’auteur de mettre un texte en musique, ou lui écrire : '
-                f'l’adresse est sur <a href="{SITE}/soutenir.html">delideal.art/soutenir.html</a>.</p>'
-                f'<p>Toutes les façons d’aider — un don, une maison d’édition, des musiciens, des illustrateurs, des vidéastes — sont réunies sur '
-                f'<a href="{SITE}/soutenir.html">delideal.art/soutenir.html</a>.</p>'
-                f'<p>Les musiques : <a href="{SITE}/musique.html">delideal.art/musique.html</a>. Les dates, sources et copies d’archive : '
-                f'<a href="{SITE}/credits.html">delideal.art/credits.html</a>.</p>')
     if MODE["liens"]:
-        return (f'<p>Ce livre se lit gratuitement, texte par texte, sur <a href="{SITE}">delideal.art</a>. Il cherche un éditeur.</p>'
-                f'<p>Si quelques textes vous touchent, vous pouvez soutenir l’auteur par un don, ponctuel ou mensuel, sur '
-                f'<a href="{TIPEEE}">Tipeee</a>, lui proposer de mettre un texte en musique, ou lui écrire : '
-                f'<a href="mailto:sebastien.nadler@gmail.com">sebastien.nadler@gmail.com</a>.</p>'
-                f'<p>Toutes les façons d’aider — un don, une maison d’édition, des musiciens, des illustrateurs, des vidéastes — sont réunies sur '
+        soutien = (PRIX_AMAZON.replace('sur Tipeee', f'sur <a href="{TIPEEE}">Tipeee</a> ({TIPEEE.replace("https://", "")})')
+                   .replace('sur delideal.art', f'sur <a href="{SITE}">delideal.art</a>'))
+        if not MODE.get("amazon"):
+            soutien = soutien.replace('Ce livre se lit aussi gratuitement, en entier, sur', 'Ce livre se lit gratuitement, en entier, sur')
+        return (soutien
+                + BOULE.replace('Laissez un avis sur Amazon, même en trois lignes. ', 'Laissez un avis sur Amazon, même en trois lignes. ' if MODE.get("amazon") else '')
+                + f'<p>Ce recueil cherche un éditeur. Vous pouvez aussi proposer à l’auteur de mettre un texte en musique, ou lui écrire : '
+                + (f'l’adresse est sur <a href="{SITE}/soutenir.html">delideal.art/soutenir.html</a>.</p>' if MODE.get("amazon")
+                   else '<a href="mailto:sebastien.nadler@gmail.com">sebastien.nadler@gmail.com</a>.</p>')
+                + f'<p>Toutes les façons d’aider — un don, une maison d’édition, des musiciens, des illustrateurs, des vidéastes — sont réunies sur '
                 f'<a href="{SITE}/soutenir.html">delideal.art/soutenir.html</a>.</p>'
                 f'<p>Les musiques : <a href="{SITE}/musique.html">delideal.art/musique.html</a>. Les dates, sources et copies d’archive : '
                 f'<a href="{SITE}/credits.html">delideal.art/credits.html</a>.</p>')
-    return ('<p>Ce livre se lit gratuitement, texte par texte, sur delideal.art. Il cherche un éditeur.</p>'
-            '<p>Si quelques textes vous touchent, vous pouvez soutenir l’auteur par un don, ponctuel ou mensuel, sur Tipeee '
-            '(fr.tipeee.com/delidealart), lui proposer de mettre un texte en musique, ou lui écrire : sebastien.nadler@gmail.com.</p>'
+    return (PRIX_AMAZON.replace('Ce livre se lit aussi gratuitement', 'Ce livre se lit gratuitement').replace('sur Tipeee', 'sur Tipeee (fr.tipeee.com/delideal)')
+            + BOULE.replace('Laissez un avis sur Amazon, même en trois lignes. ', '')
+            + '<p>Ce recueil cherche un éditeur. Vous pouvez aussi proposer à l’auteur de mettre un texte en musique, ou lui écrire : sebastien.nadler@gmail.com.</p>'
             '<p>Toutes les façons d’aider — un don, une maison d’édition, des musiciens, des illustrateurs, des vidéastes — sont réunies sur delideal.art/soutenir.html.</p>'
             '<p>Les musiques : delideal.art/musique.html. Les dates, sources et copies d’archive : delideal.art/credits.html.</p>')
 

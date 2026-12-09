@@ -22,7 +22,7 @@ NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", 
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir")]
 # ("a-propos.html", "À propos") : page retirée du menu le 29/10/2026 à la demande de l'auteur, à réécrire par lui.
 PF_AUTEUR = "https://www.poeme-france.com/auteur/delideal/"
-TIPEEE = "https://fr.tipeee.com/delidealart"
+TIPEEE = "https://fr.tipeee.com/delideal"
 AMAZON = "https://www.amazon.fr/dp/B0HPXCFGB5"   # fiche Amazon de l’EPUB, en ligne depuis le 31/10/2026 (ASIN B0HPXCFGB5) ; 9,70 € depuis le 9/12/2026
 PRIX = "9,70 €"
 ARCHIVE = "https://web.archive.org/web/20250914075727/https://www.poeme-france.com/auteur/delideal/"
@@ -428,7 +428,7 @@ PAGES = {
 {cartes_html()}
 
 <h2>Soutenir</h2>
-<p>Ce site est gratuit et le restera : personne ne doit avoir à choisir entre lire et payer. Le recueil existe aussi en livre numérique, <a href="{AMAZON}" rel="noopener">sur Amazon</a>. Le site, le matériel pour la musique, les heures : tout cela a un coût, et le premier but est de rentrer dans mes frais. Si un seul poème vous a plu, un don d’un euro — le prix d’un café — me va très bien ; à partir de vingt euros, je vous envoie le livre imprimé et dédicacé, dès qu’il existe sur papier. Vous pouvez aussi proposer de mettre ces textes en musique ou en images, ou simplement m’écrire.</p>
+<p>Ce site est gratuit et le restera : personne ne doit avoir à choisir entre lire et payer. Le recueil existe aussi en livre numérique, <a href="{AMAZON}" rel="noopener">sur Amazon</a>. Le site, le matériel pour la musique, les heures : tout cela a un coût, et le premier but est de rentrer dans mes frais. Si un seul poème vous a plu, un don d’un euro — le prix d’un café — me va très bien ; à partir de vingt euros, je vous envoie le livre imprimé et dédicacé, dès qu’il existe sur papier (cela peut prendre plusieurs mois). Vous pouvez aussi proposer de mettre ces textes en musique ou en images, ou simplement m’écrire.</p>
 <p class="soutien"><a class="bouton" href="{TIPEEE}" rel="noopener">Soutenir sur Tipeee</a> <a href="soutenir.html">Éditeurs, musiciens, illustrateurs, vidéastes, contact</a></p>
 {partage_html(SITE, "Marcher sur un fil, les poèmes de Delideal", "Partager", "Ce site n’a ni publicité ni algorithme : il va de main en main. Si ces poèmes vous ont touché, envoyez-les à une personne.")}
 """),
@@ -451,7 +451,9 @@ PAGES = {
 <h2>Contribuer</h2>
 <p>Un don, ponctuel ou mensuel, sur Tipeee, plateforme française dédiée aux créateurs. Il sert à faire vivre ce site, à continuer d’écrire, et à réunir les moyens de publier le recueil <em>Marcher sur un fil</em> en vrai livre.</p>
 <p><a class="bouton" href="{TIPEEE}" rel="noopener">Soutenir Delideal sur Tipeee</a></p>
-<p>Le recueil existe aussi en livre numérique, <a href="{AMAZON}" rel="noopener">sur Amazon</a>, pour ceux qui préfèrent le lire sur une liseuse. Mais si vous l’avez lu ici et qu’un seul poème vous a plu, un don d’un euro — le prix d’un café — me va très bien : sur Tipeee, il m’arrive presque entier. À partir de vingt euros, je m’engage à envoyer le livre imprimé et dédicacé aux cinquante premières personnes, dès qu’il existe sur papier ; au-delà, je ferai ce que je peux.</p>
+<p>Le recueil existe aussi en livre numérique, <a href="{AMAZON}" rel="noopener">sur Amazon</a>, pour ceux qui préfèrent le lire sur une liseuse. Mais si vous l’avez lu ici et qu’un seul poème vous a plu, un don d’un euro — le prix d’un café — me va très bien : sur Tipeee, il m’arrive presque entier. À partir de vingt euros, je m’engage à envoyer le livre imprimé et dédicacé aux cinquante premières personnes, dès qu’il existe sur papier — ce qui peut prendre plusieurs mois ; au-delà, je ferai ce que je peux.</p>
+<h2>Faire boule de neige</h2>
+<p>Ce recueil n’a ni éditeur ni publicité : il ne circulera que si vous le faites circuler. Si un texte vous a touché, envoyez-le à une personne, une seule, en lui disant pourquoi. Partagez une chanson. Laissez un avis <a href="{AMAZON}" rel="noopener">sur Amazon</a>, même en trois lignes : c’est ce qui rend un livre visible. Parlez-en à un libraire, à un éditeur, à un musicien. Un poème qui passe de main en main, c’est déjà une édition.</p>
 <h2>Éditer</h2>
 <p>Je cherche une maison d’édition pour le recueil. Le manuscrit est prêt et se lit en entier sur ce site. Écrivez-moi : <a class="courriel" data-u="sebastien.nadler" data-d="gmail.com" href="#">sebastien.nadler [at] gmail.com</a>.</p>
 <h2>Mettre en musique</h2>
