@@ -238,7 +238,7 @@ def credits_page():
             f'les commentaires des lecteurs de l’époque : quarante-sept des quarante-neuf textes y étaient en ligne avant novembre 2022, c’est-à-dire avant que les outils d’écriture par intelligence artificielle existent pour le public. Sous chaque poème, une ligne donne sa date de première publication, le lien vers la page d’origine et le lien '
             f'vers sa copie conservée par Internet Archive.{ined}</p>',
             f'<p class="note">La première page de la liste de l’auteur sur poeme-france.com est conservée par Internet Archive depuis <a href="{ARCHIVE}" rel="noopener">septembre 2025</a> ; les pages des textes sont archivées depuis octobre 2026.</p>',
-            '<h2>Neuf vers</h2>', f'<p>Le texte qui ferme le recueil, « {esc(FRONT["envoi_titre"])} », un acrostiche, est d’Isabelle Jespersen. La préface est à venir.</p>',
+            '<h2>Neuf vers</h2>', f'<p>Le texte qui ferme le recueil, « {esc(FRONT["envoi_titre"])} », un acrostiche, est d’Isabelle Jespersen. La préface, à venir, sera de Caroline Wartel, praticienne en psychothérapie et psychanalyste.</p>',
             '<h2>Les musiques</h2>',
             '<p>Les chansons « Marcher sur un fil », « Ma Muse Onirique », « Méditations », « Âme rebelle » et « Délirusions » (2026) ont été produites avec des outils d’intelligence artificielle sur les textes de l’auteur, mot pour mot, à partir de consignes de style écrites par lui : ce sont des maquettes, présentées comme telles, en attendant de vrais artistes. '
             f'Elles sont diffusées sous le nom Delideal sur <a href="{CHAINE_YT}" rel="noopener">YouTube</a> et sur {PLATEFORMES}, et réunies avec leurs textes sur la page <a href="musique.html">Musique</a>. '
@@ -375,7 +375,7 @@ def livre_page():
             f'<p class="sous-titre">{esc(FRONT["subtitle"])}</p>',
             '<p>Des textes écrits depuis l’an 2000, publiés entre 2014 et 2023, rassemblés en six parties. Quasi tous ont été mis en ligne bien avant les outils d’écriture par intelligence artificielle : chaque poème porte sa date de première publication sur un site tiers, avec sa copie d’archive (voir les <a href="credits.html">crédits</a>). Il cherche un éditeur ; en attendant, il se lit ici en entier, se télécharge en PDF, et existe en EPUB pour liseuses, <a href="' + AMAZON + '" rel="noopener">sur Amazon à 0,99 €</a> — le prix d’un café, pour des heures d’écriture.</p>', cartes_html(),
             '<section class="panel"><h2>Dédicace</h2>', f'<p class="dedicace">{esc(FRONT["dedicace"])}</p>', '</section>',
-            '<section class="panel"><h2>Préface</h2>', '<p class="a-venir">À venir.</p>', '</section>',
+            '<section class="panel"><h2>Préface</h2>', f'<p class="a-venir">À venir, de {esc(FRONT["prefacier"])}, {esc(FRONT["prefacier_qualite"])}.</p>', '</section>',
             '<section class="panel"><h2>Exergue</h2>']
     for l in FRONT["ouverture"]:
         body.append(f'<p class="citation">{esc(l)}</p>')

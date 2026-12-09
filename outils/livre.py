@@ -56,13 +56,13 @@ def sources_pdf_html():
             'quarante-sept des quarante-neuf textes y étaient en ligne avant novembre 2022, c’est-à-dire avant que les outils d’écriture par intelligence artificielle existent pour le public. '
             f'Sous chaque texte, une ligne donne sa date de première publication, sa page d’origine et sa copie conservée par Internet Archive.{mots}</p>'
             f'<p>Les mêmes dates et copies d’archive sont réunies sur {lien}.</p>'
-            + ('' if (MODE["manuscrit"] or MODE["editeur"]) else f'<p>Le texte qui ferme le recueil, « {esc(FRONT.get("envoi_titre", "Neuf vers de mon grand amour passé"))} », un acrostiche, est d’Isabelle Jespersen. La préface est à venir.</p>'))
+            + ('' if (MODE["manuscrit"] or MODE["editeur"]) else f'<p>Le texte qui ferme le recueil, « {esc(FRONT.get("envoi_titre", "Neuf vers de mon grand amour passé"))} », un acrostiche, est d’Isabelle Jespersen. La préface, à venir, sera de Caroline Wartel, praticienne en psychothérapie et psychanalyste.</p>'))
 
 COLOPHON_MANUSCRIT = (f'<p>{esc(FRONT["title"])} — {esc(FRONT["subtitle"])}</p>'
             '<p>Textes de Delideal, écrits à partir de l’an 2000, publiés entre 2014 et 2023 sur poeme-france.com.</p>'
             f'<p>Manuscrit de travail, {MOIS} {ANNEE} : la préface est à venir.</p>'
             f'<p>© {ANNEE} Delideal. Tous droits réservés.</p>')
-A_VENIR = '<p class="a-venir">À venir.</p>'
+A_VENIR = f'<p class="a-venir">À venir, de {esc(FRONT["prefacier"])}, {esc(FRONT["prefacier_qualite"])}.</p>'
 COLOPHON_EDITEUR = (f'<p>{esc(FRONT["title"])} — {esc(FRONT["subtitle"])}</p>'
             '<p>Textes de Delideal, écrits à partir de l’an 2000, publiés entre 2014 et 2023 sur poeme-france.com.</p>'
             f'<p>Dossier de présentation à l’intention d’une maison d’édition, {MOIS} {ANNEE}. Texte intégral du recueil, sans préface.</p>'
@@ -553,7 +553,7 @@ def epub_sources():
             f'de chaque texte et conserve les commentaires des lecteurs de l’époque.{mots.get(n_ined, f" {n_ined} textes sont inédits.")}</p>'
             '<p>La date de première publication de chaque texte, son adresse sur poeme-france.com et la copie conservée par '
             f'Internet Archive sont réunies sur <a href="{SITE}/credits.html">delideal.art/credits.html</a>.</p>'
-            f'<p>Le texte qui ferme le recueil, « {esc(FRONT.get("envoi_titre", "Neuf vers de mon grand amour passé"))} », un acrostiche, est d’Isabelle Jespersen. La préface est à venir.</p>')
+            f'<p>Le texte qui ferme le recueil, « {esc(FRONT.get("envoi_titre", "Neuf vers de mon grand amour passé"))} », un acrostiche, est d’Isabelle Jespersen. La préface, à venir, sera de Caroline Wartel, praticienne en psychothérapie et psychanalyste.</p>')
 
 def musiques_html(pdf=False):
     """Page « Les musiques » (PDF et EPUB) : les cinq chansons, chacune avec son écoute, son origine et ses paroles complètes."""
@@ -671,7 +671,7 @@ def make_epub(scratch, amazon=True, bordure=False):
     nav_items.append(("text/dedicace.xhtml", "Dédicace", []))
     spine.append("nav-xhtml")   # le sommaire, dans le flux, juste après la dédicace
     pref = "".join(f'<p class="acro"><b>{esc(l[0])}</b>{esc(l[1:])}</p>' for l in FRONT["preface"]["lines"])
-    add("text/preface.xhtml", xhtml("Préface", '<section class="preface"><h1>Préface</h1><hr class="fil"/><p class="a-venir">À venir.</p></section>').encode())
+    add("text/preface.xhtml", xhtml("Préface", f'<section class="preface"><h1>Préface</h1><hr class="fil"/><p class="a-venir">À venir, de {esc(FRONT["prefacier"])}, {esc(FRONT["prefacier_qualite"])}.</p></section>').encode())
     nav_items.append(("text/preface.xhtml", "Préface", []))
     ouv = FRONT["ouverture"]
     add("text/ouverture.xhtml", xhtml("Exergue", '<section class="ouverture">' + f'<p class="citation">{esc(ouv[0])}</p>'
