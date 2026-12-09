@@ -23,7 +23,8 @@ NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", 
 # ("a-propos.html", "À propos") : page retirée du menu le 29/10/2026 à la demande de l'auteur, à réécrire par lui.
 PF_AUTEUR = "https://www.poeme-france.com/auteur/delideal/"
 TIPEEE = "https://fr.tipeee.com/delidealart"
-AMAZON = "https://www.amazon.fr/dp/B0HPXCFGB5"   # fiche Amazon de l’EPUB (0,99 €), en ligne depuis le 31/10/2026 (ASIN B0HPXCFGB5)
+AMAZON = "https://www.amazon.fr/dp/B0HPXCFGB5"   # fiche Amazon de l’EPUB, en ligne depuis le 31/10/2026 (ASIN B0HPXCFGB5) ; 9,70 € depuis le 9/12/2026
+PRIX = "9,70 €"
 ARCHIVE = "https://web.archive.org/web/20250914075727/https://www.poeme-france.com/auteur/delideal/"
 
 HEAD = """<!DOCTYPE html>
@@ -361,7 +362,7 @@ def cartes_html(rel=""):
     pdf, imp = "livre/marcher-sur-un-fil.pdf", "livre/marcher-sur-un-fil-impression.pdf"
     n = pages_pdf(pdf)
     if AMAZON:
-        epub = f'<a class="carte" href="{AMAZON}" rel="noopener"><strong>EPUB · 0,99 €</strong><span>Le prix d’un café, pour des heures d’écriture · Kindle, liseuses et téléphones, sur Amazon</span></a>'
+        epub = f'<a class="carte" href="{AMAZON}" rel="noopener"><strong>EPUB · {PRIX}</strong><span>Le recueil complet, avec les chansons · Kindle, liseuses et téléphones, sur Amazon</span></a>'
     else:
         epub = '<span class="carte carte-attente"><strong>EPUB · 0,99 €</strong><span>Bientôt sur Amazon, pour Kindle, liseuses et téléphones</span></span>'
     return (f'<div class="cartes">'
@@ -373,7 +374,7 @@ def livre_page():
     pref = preface_html()
     body = [f'<h1 class="titre-fil">{esc(FRONT["title"])}</h1>', '<div class="fil" aria-hidden="true"></div>',
             f'<p class="sous-titre">{esc(FRONT["subtitle"])}</p>',
-            '<p>Des textes écrits depuis l’an 2000, publiés entre 2014 et 2023, rassemblés en six parties. Quasi tous ont été mis en ligne bien avant les outils d’écriture par intelligence artificielle : chaque poème porte sa date de première publication sur un site tiers, avec sa copie d’archive (voir les <a href="credits.html">crédits</a>). Il cherche un éditeur ; en attendant, il se lit ici en entier, se télécharge en PDF, et existe en EPUB pour liseuses, <a href="' + AMAZON + '" rel="noopener">sur Amazon à 0,99 €</a> — le prix d’un café, pour des heures d’écriture.</p>', cartes_html(),
+            '<p>Des textes écrits depuis l’an 2000, publiés entre 2014 et 2023, rassemblés en six parties. Quasi tous ont été mis en ligne bien avant les outils d’écriture par intelligence artificielle : chaque poème porte sa date de première publication sur un site tiers, avec sa copie d’archive (voir les <a href="credits.html">crédits</a>). Il cherche un éditeur ; en attendant, il se lit ici en entier, se télécharge en PDF, et existe en EPUB pour liseuses, <a href="' + AMAZON + '" rel="noopener">sur Amazon</a>.</p>', cartes_html(),
             '<section class="panel"><h2>Dédicace</h2>', f'<p class="dedicace">{esc(FRONT["dedicace"])}</p>', '</section>',
             '<section class="panel"><h2>Préface</h2>', f'<p class="a-venir">À venir, de {esc(FRONT["prefacier"])}, {esc(FRONT["prefacier_qualite"])}.</p>', '</section>',
             '<section class="panel"><h2>Exergue</h2>']
@@ -427,7 +428,7 @@ PAGES = {
 {cartes_html()}
 
 <h2>Soutenir</h2>
-<p>Ce site est gratuit et le restera. Le recueil existe aussi en livre numérique, <a href="{AMAZON}" rel="noopener">sur Amazon à 0,99 €</a> : le prix d’un café, pour des heures d’écriture, afin que personne n’ait à choisir entre lire et payer. Le site, le matériel pour la musique, les heures : tout cela a un coût, et le premier but est de rentrer dans mes frais. Si quelques textes vous touchent, vous pouvez aider, proposer de les mettre en musique ou en images, ou simplement m’écrire.</p>
+<p>Ce site est gratuit et le restera : personne ne doit avoir à choisir entre lire et payer. Le recueil existe aussi en livre numérique, <a href="{AMAZON}" rel="noopener">sur Amazon</a>. Le site, le matériel pour la musique, les heures : tout cela a un coût, et le premier but est de rentrer dans mes frais. Si un seul poème vous a plu, un don d’un euro — le prix d’un café — me va très bien ; à partir de vingt euros, je vous envoie le livre imprimé et dédicacé, dès qu’il existe sur papier. Vous pouvez aussi proposer de mettre ces textes en musique ou en images, ou simplement m’écrire.</p>
 <p class="soutien"><a class="bouton" href="{TIPEEE}" rel="noopener">Soutenir sur Tipeee</a> <a href="soutenir.html">Éditeurs, musiciens, illustrateurs, vidéastes, contact</a></p>
 {partage_html(SITE, "Marcher sur un fil, les poèmes de Delideal", "Partager", "Ce site n’a ni publicité ni algorithme : il va de main en main. Si ces poèmes vous ont touché, envoyez-les à une personne.")}
 """),
@@ -450,7 +451,7 @@ PAGES = {
 <h2>Contribuer</h2>
 <p>Un don, ponctuel ou mensuel, sur Tipeee, plateforme française dédiée aux créateurs. Il sert à faire vivre ce site, à continuer d’écrire, et à réunir les moyens de publier le recueil <em>Marcher sur un fil</em> en vrai livre.</p>
 <p><a class="bouton" href="{TIPEEE}" rel="noopener">Soutenir Delideal sur Tipeee</a></p>
-<p>Le recueil existe aussi en livre numérique, <a href="{AMAZON}" rel="noopener">sur Amazon à 0,99 €</a> : le prix d’un café, pour des heures d’écriture, afin que personne n’ait à choisir entre lire et payer. Si vous voulez aider davantage, ce n’est pas en l’achetant deux fois : sur Tipeee, votre don m’arrive presque entier, là où une librairie en ligne en garde les deux tiers.</p>
+<p>Le recueil existe aussi en livre numérique, <a href="{AMAZON}" rel="noopener">sur Amazon</a>, pour ceux qui préfèrent le lire sur une liseuse. Mais si vous l’avez lu ici et qu’un seul poème vous a plu, un don d’un euro — le prix d’un café — me va très bien : sur Tipeee, il m’arrive presque entier. À partir de vingt euros, je m’engage à envoyer le livre imprimé et dédicacé aux cinquante premières personnes, dès qu’il existe sur papier ; au-delà, je ferai ce que je peux.</p>
 <h2>Éditer</h2>
 <p>Je cherche une maison d’édition pour le recueil. Le manuscrit est prêt et se lit en entier sur ce site. Écrivez-moi : <a class="courriel" data-u="sebastien.nadler" data-d="gmail.com" href="#">sebastien.nadler [at] gmail.com</a>.</p>
 <h2>Mettre en musique</h2>

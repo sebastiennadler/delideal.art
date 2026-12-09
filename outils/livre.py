@@ -30,10 +30,11 @@ FONT_FILES = {("400", "normal"): "eb-garamond-latin-400-normal.woff",
 ANNEE = datetime.date.today().year
 SITE = "https://delideal.art"
 TIPEEE = "https://fr.tipeee.com/delidealart"
-MODE = {"liens": True, "amazon": False, "manuscrit": False, "editeur": None}   # editeur : dossier pour une maison d’édition (HTML de présentation, pas de préface)   # manuscrit : exemplaire à envoyer à un préfacier (préface et remerciements « à venir »)   # liens : actifs (écran, EPUB) ou non (imprimable) ; amazon : version vendue 0,99 €
-PRIX_AMAZON = ('<p>Ce livre coûte 0,99 € : le prix d’un café, pour des heures d’écriture, afin que personne n’ait à choisir entre lire et payer. '
-               'Il se lit aussi gratuitement sur delideal.art. Le site, le matériel pour la musique, les heures : tout cela a un coût, et le premier but est de rentrer dans mes frais. '
-               'Si vous voulez aider davantage, ce n’est pas en l’achetant deux fois : sur Tipeee, votre don m’arrive presque entier, là où une librairie en ligne en garde les deux tiers. '
+MODE = {"liens": True, "amazon": False, "manuscrit": False, "editeur": None}   # editeur : dossier pour une maison d’édition (HTML de présentation, pas de préface)   # manuscrit : exemplaire à envoyer à un préfacier (préface et remerciements « à venir »)   # liens : actifs (écran, EPUB) ou non (imprimable) ; amazon : version vendue sur Amazon
+PRIX_AMAZON = ('<p>Ce livre se lit aussi gratuitement, en entier, sur delideal.art : personne ne doit avoir à choisir entre lire et payer. '
+               'Le site, le matériel pour la musique, les heures : tout cela a un coût, et le premier but est de rentrer dans mes frais. '
+               'Si un seul poème vous a plu, un don d’un euro sur Tipeee — le prix d’un café — me va très bien : il m’arrive presque entier. '
+               'À partir de vingt euros, je m’engage à envoyer le livre imprimé et dédicacé aux cinquante premières personnes, dès qu’il existe sur papier. '
                'Chacun fait comme il peut. Lire, c’est déjà beaucoup.</p>')
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
         "septembre", "octobre", "novembre", "décembre"][datetime.date.today().month - 1]
