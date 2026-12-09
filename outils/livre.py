@@ -37,6 +37,7 @@ PRIX_AMAZON = ('<p>Ce livre se lit aussi gratuitement, en entier, sur delideal.a
                'À partir de vingt euros, je m’engage à envoyer le livre imprimé et dédicacé aux cinquante premières personnes, dès qu’il existe sur papier, '
                'ce qui peut prendre plusieurs mois. Chacun fait comme il peut. Lire, c’est déjà beaucoup.</p>')
 BOULE = '<p><b>Faire boule de neige.</b> Ce recueil n’a ni éditeur ni publicité : il ne circulera que si vous le faites circuler. Si un texte vous a touché, envoyez-le à une personne, une seule, en lui disant pourquoi. Partagez une chanson. Laissez un avis sur Amazon, même en trois lignes. Parlez-en à un libraire, à un éditeur, à un musicien. Un poème qui passe de main en main, c’est déjà une édition.</p>'
+FICHE_EDITEUR = ""
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
         "septembre", "octobre", "novembre", "décembre"][datetime.date.today().month - 1]
 
@@ -67,7 +68,7 @@ COLOPHON_MANUSCRIT = (f'<p>{esc(FRONT["title"])} — {esc(FRONT["subtitle"])}</p
 A_VENIR = f'<p class="a-venir">À venir, de {esc(FRONT["prefacier"])}, {esc(FRONT["prefacier_qualite"])}.</p>'
 COLOPHON_EDITEUR = (f'<p>{esc(FRONT["title"])} — {esc(FRONT["subtitle"])}</p>'
             '<p>Textes de Delideal, écrits à partir de l’an 2000, publiés entre 2014 et 2023 sur poeme-france.com.</p>'
-            f'<p>Dossier de présentation à l’intention d’une maison d’édition, {MOIS} {ANNEE}. Texte intégral du recueil, sans préface.</p>'
+            f'<p>Dossier de présentation à l’intention des maisons d’édition, {MOIS} {ANNEE}. Texte intégral du recueil ; la préface, à venir, sera de {esc(FRONT["prefacier"])}, {esc(FRONT["prefacier_qualite"])}.</p>'
             f'<p>© {ANNEE} Delideal. Tous droits réservés.</p>')
 
 def fin_html():
@@ -331,7 +332,10 @@ def book_html(numbers, blanks):
         h.append(f'<section class="page remerciements" id="remerciements"><h1>Remerciements</h1><div class="fil"></div>' + (f'<p>{esc(FRONT["remerciements"])}</p>' if FRONT.get("remerciements") else A_VENIR) + '</section>')
     h.append(f'<section class="page musiques" id="musiques"><h1>Les musiques</h1><div class="fil"></div>{musiques_html(pdf=True)}</section>')
     h.append(f'<section class="page sources" id="sources"><h1>Sources</h1><div class="fil"></div>{sources_pdf_html()}</section>')
-    h.append(f'<section class="page fin" id="fin"><h1>Pour continuer</h1><div class="fil"></div>{fin_html()}</section>')
+    if MODE["editeur"]:
+        h.append('<section class="page fin" id="fin"><h1>Pour continuer</h1><div class="fil"></div>' + FICHE_EDITEUR + '</section>')
+    else:
+        h.append(f'<section class="page fin" id="fin"><h1>Pour continuer</h1><div class="fil"></div>{fin_html()}</section>')
     h.append('</body></html>')
     return "".join(h)
 
@@ -812,6 +816,21 @@ def check_epub(data):
     return n_links
 
 # ------------------------------------------------------------------ principal
+def fiche_editeur():
+    n = len(B.ALL)
+    return (f'<p><b>Le livre.</b> {esc(FRONT["title"])} — {esc(FRONT["subtitle"])}. {B.NOMBRES.get(n, n).capitalize()} textes (poèmes, proses, une pièce en actes) écrits à partir de l’an 2000, '
+            'rassemblés en six parties ; environ 130 pages au format A5, sans illustration. Préface à venir de '
+            f'{esc(FRONT["prefacier"])}, {esc(FRONT["prefacier_qualite"])} ; texte de clôture d’Isabelle Jespersen.</p>'
+            '<p><b>Authenticité.</b> Quarante-sept des quarante-neuf textes ont été publiés sur poeme-france.com entre 2014 et 2023, chacun à une date fixée par ce site tiers '
+            'et conservé par Internet Archive : ils sont antérieurs aux outils d’écriture par intelligence artificielle. Les introductions de parties ont été rédigées avec un tel outil, sur la matière de l’auteur, et validées par lui.</p>'
+            '<p><b>Ce qui existe déjà.</b> Le recueil se lit librement sur delideal.art ; une édition numérique autoéditée est en vente sur Amazon (Kindle) depuis octobre 2026. '
+            'Cinq poèmes sont devenus des chansons, diffusées sous le nom Delideal sur YouTube, Spotify, Deezer et les autres plateformes : les paroles sont les poèmes, mot pour mot ; '
+            'musique et voix ont été produites avec un outil d’intelligence artificielle, comme des maquettes. L’auteur a aussi une page sur poeme-france.com (plus de cent textes, près de six cents commentaires de lecteurs).</p>'
+            '<p><b>Les droits.</b> Entièrement libres : aucun contrat signé, aucun ISBN papier. L’auteur retirera l’édition numérique à la demande de l’éditeur. Il souhaite publier sous son nom d’artiste, Delideal.</p>'
+            '<p><b>L’auteur.</b> Ingénieur, docteur, bipolaire ; il écrit depuis l’an 2000. Disponible pour des lectures, des rencontres, des salons, et pour toute discussion sur le texte. '
+            'Contact : sebastien.nadler@gmail.com · delideal.art</p>')
+
+
 def main():
     import tempfile
     OUT.mkdir(exist_ok=True)
@@ -827,6 +846,7 @@ def main():
         i = sys.argv.index("--editeur")
         dest, pres = Path(sys.argv[i + 1]), Path(sys.argv[i + 2])
         MODE["editeur"] = pres.read_text(encoding="utf-8")
+        global FICHE_EDITEUR; FICHE_EDITEUR = fiche_editeur()
         pdf, npages = make_pdf(scratch, liens=True)
         dest.write_bytes(pdf)
         print(f"  {dest} : {npages} pages, {len(pdf) / 1e6:.2f} Mo (dossier éditeur, sans préface)")
