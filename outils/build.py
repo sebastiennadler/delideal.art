@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261031d"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261209a"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir")]
@@ -98,7 +98,7 @@ def jsonld_livre():
     d = {"@context": "https://schema.org", "@type": "Book", "name": FRONT["title"], "alternateName": f'{FRONT["title"]} — {FRONT["subtitle"]}',
          "author": {"@type": "Person", "name": "Delideal", "url": SITE + "/"}, "inLanguage": "fr", "genre": "Poésie",
          "bookFormat": "https://schema.org/EBook", "url": SITE + "/le-livre.html", "image": SITE + "/partage/carte-2026-10-28.png",
-         "contributor": {"@type": "Person", "name": "Isabelle Jespersen", "jobTitle": "Préface"},
+         "contributor": {"@type": "Person", "name": "Isabelle Jespersen"},
          "isAccessibleForFree": True, "numberOfPages": pages_pdf("livre/marcher-sur-un-fil.pdf")}
     if AMAZON:
         d["offers"] = {"@type": "Offer", "url": AMAZON, "price": "0.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"}
@@ -171,32 +171,16 @@ def render_blocks(e):
         return '<div class="theatre">\n' + "\n".join(out) + "\n</div>"
     raise ValueError(kind)
 
-NOTE_IA = "Musique et voix générées par intelligence artificielle (Suno). Le texte est intégralement celui de l’auteur, mot pour mot ; les consignes de style et de musique données à l’outil sont aussi les siennes."
+NOTE_MAQUETTE = "Texte de l’auteur, mot pour mot ; musique et voix produites avec un outil d’intelligence artificielle, sur ses consignes de style. Une maquette, en attendant de vrais artistes."
+CHAINE_YT = R.get("chaine_youtube", "https://www.youtube.com/channel/UChkfuRji-BmuCQgQiuygCog")
+PLATEFORMES = "YouTube Music, Spotify, Deezer, Apple Music, Amazon Music"
 
 def music_block(e, rel=""):
     m = e.get("music")
     if not m:
         return ""
-    if m["kind"] == "piano":
-        t = (f'{esc(m["label"])} : <a href="{m["yt"]}" rel="noopener">écouter sur YouTube</a> · <a href="{rel}{m["mp3"]}" download>télécharger le mp3</a>.'
-             f'<br><audio controls preload="none" src="{rel}{m["mp3"]}" style="width:100%; margin-top:.6rem">Votre navigateur ne lit pas l’audio.</audio>')
-    elif m["kind"] == "auteur":
-        t = f'Ce poème est aussi une chanson, écrite et chantée par l’auteur : <a href="{m["yt"]}" rel="noopener">{esc(m["label"])}</a>'
-        if m.get("yt2"):
-            t += f' · <a href="{m["yt2"]}" rel="noopener">{esc(m["label2"])}</a>'
-        t += ' (YouTube).'
-    else:
-        if m.get("mp3") and not m.get("yt"):
-            t = (f'{esc(m["label"])}. <span class="etiquette">musique IA</span> {NOTE_IA} '
-                 f'<a href="{rel}musique.html#chanson-{e["slug"]}">Les autres musiques</a>.'
-                 f'<br><audio controls preload="none" src="{rel}{m["mp3"]}" style="width:100%; margin-top:.6rem">Votre navigateur ne lit pas l’audio.</audio>')
-        elif m.get("yt"):
-            par = next((mq for mq in MAQUETTES if mq.get("paroles") and e["slug"] in mq["sources"]), None)
-            lien_par = f' · <a href="{rel}musique.html#chanson-{par["slug"]}">lire les paroles</a>' if par else ""
-            t = (f'{esc(m["label"])} : <a href="{m["yt"]}" rel="noopener">écouter sur YouTube</a>{lien_par}. <span class="etiquette">musique IA</span> '
-                 'Texte de l’auteur ; musique et voix générées par intelligence artificielle, pour donner une idée de ce que ce poème pourrait devenir en chanson.')
-        else:
-            t = f'{esc(m["label"])}. <span class="etiquette">musique IA</span>'
+    t = (f'{esc(m["label"])} : <a href="{m["yt"]}" rel="noopener">écouter sur YouTube</a> · '
+         f'<a href="{rel}musique.html#chanson-{m["chanson"]}">le texte de la chanson</a>. <span class="etiquette">maquette</span> {NOTE_MAQUETTE}')
     return f'<p class="musique-ligne">♪ {t}</p>'
 
 def poem_page(i):
@@ -251,17 +235,17 @@ def credits_page():
             '<h2>Les textes</h2>',
             '<p>Tous les textes de ce site sont de Delideal. Écrits à partir de l’an 2000, ils ont été publiés entre octobre 2014 et décembre 2023 sur '
             f'<a href="{PF_AUTEUR}" rel="noopener">poeme-france.com</a>, un site tiers qui fixe la date et l’heure de mise en ligne de chaque texte et conserve '
-            f'les commentaires des lecteurs de l’époque. Sous chaque poème, une ligne donne sa date de première publication, le lien vers la page d’origine et le lien '
+            f'les commentaires des lecteurs de l’époque : quarante-sept des quarante-neuf textes y étaient en ligne avant novembre 2022, c’est-à-dire avant que les outils d’écriture par intelligence artificielle existent pour le public. Sous chaque poème, une ligne donne sa date de première publication, le lien vers la page d’origine et le lien '
             f'vers sa copie conservée par Internet Archive.{ined}</p>',
             f'<p class="note">La première page de la liste de l’auteur sur poeme-france.com est conservée par Internet Archive depuis <a href="{ARCHIVE}" rel="noopener">septembre 2025</a> ; les pages des textes sont archivées depuis octobre 2026.</p>',
-            '<h2>La préface</h2>', '<p>La préface du recueil, un acrostiche, est d’Isabelle Jespersen.</p>',
+            '<h2>Neuf vers</h2>', f'<p>Le texte qui ferme le recueil, « {esc(FRONT["envoi_titre"])} », un acrostiche, est d’Isabelle Jespersen. La préface est à venir.</p>',
             '<h2>Les musiques</h2>',
-            '<p>« Le cœur assoiffé » et « Re-Pas-Sage » sont des chansons écrites, jouées et chantées par l’auteur, mises en ligne sur YouTube à partir de 2015 ; « Concerto pour hall de gare » et « Rage and Hopes » sont des improvisations au piano jouées et enregistrées par lui. '
-            'Les maquettes « Marcher sur un fil », « Ma muse onirique », « Méditations » et « Âme rebelle » (2026) ont été produites avec des outils d’intelligence artificielle sur ses textes, mot pour mot, à partir de consignes de style écrites par lui : elles sont présentées comme telles. '
-            'Toutes sont réunies, avec leurs textes, sur la page <a href="musique.html">Musique</a>.</p>',
+            '<p>Les chansons « Marcher sur un fil », « Ma Muse Onirique », « Méditations », « Âme rebelle » et « Délirusions » (2026) ont été produites avec des outils d’intelligence artificielle sur les textes de l’auteur, mot pour mot, à partir de consignes de style écrites par lui : ce sont des maquettes, présentées comme telles, en attendant de vrais artistes. '
+            f'Elles sont diffusées sous le nom Delideal sur <a href="{CHAINE_YT}" rel="noopener">YouTube</a> et sur {PLATEFORMES}, et réunies avec leurs textes sur la page <a href="musique.html">Musique</a>. '
+            'L’auteur a aussi chanté lui-même deux de ses poèmes et improvisé au piano ; ces enregistrements plus anciens ne sont pas mis en avant ici.</p>',
             '<h2>Le livre</h2>',
             f'<p>Le recueil existe en PDF (à lire, à imprimer) sur <a href="le-livre.html">la page du livre</a>, et en EPUB <a href="{AMAZON}" rel="noopener">sur Amazon</a>.</p>']
-    return page("credits.html", "Crédits — Delideal", "Crédits des textes, de la préface et des musiques de Delideal ; dates et sources de chaque texte.", "\n".join(body))
+    return page("credits.html", "Crédits — Delideal", "Crédits des textes et des musiques de Delideal ; dates et sources de chaque texte.", "\n".join(body))
 
 def taille(path):
     f = ROOT / path
@@ -326,62 +310,23 @@ def musique_blocs():
     def lien(sl):
         e = by.get(sl); return f'<a href="poemes/{sl}.html">{esc(e["title"])}</a>' if e else esc(sl)
     yt = lambda u, t="écouter sur YouTube": f'<a href="{u}" rel="noopener">{t}</a>'
-    out = []
-    # 1. chansons de l'auteur
-    out.append('<h2 id="chansons">Chansons</h2><p>Écrites, jouées et chantées par moi, en amateur, sur <a href="https://www.youtube.com/@delideal" rel="noopener">ma chaîne YouTube</a>. Les paroles sont les poèmes, mot pour mot.</p>')
-    for _, e in ALL:
-        m = e.get("music")
-        if m and m["kind"] == "auteur":
-            ecoute = yt(m["yt"]) + (f' · {yt(m["yt2"], esc(m["label2"]).lower())}' if m.get("yt2") else "")
-            out.append(chanson_bloc(e["slug"], e["title"], "Chanson de l’auteur", ecoute, "", paroles_html=render_blocks(e).replace('class="poeme', 'class="poeme paroles-poeme'), note=None))
-    for c in CHANSONS:
-        origine = "texte inédit" if c.get("inedit") else f'texte publié sur <a href="{PF_AUTEUR}texte-{c["pf"]}" rel="noopener">poème-france</a> le {date_longue(c["date"])}'
-        out.append(chanson_bloc(c["slug"], c["title"], "Chanson de l’auteur", yt(c["yt"]), origine,
-                                paroles_html=paroles_blocs(c["paroles"]) if c.get("paroles") else None, note=c.get("note")))
-    # 2. maquettes IA
-    out.append('<h2 id="maquettes">Maquettes <span class="etiquette">musique IA</span></h2>'
-               '<p>Ces chansons ont été produites avec des outils d’intelligence artificielle : les paroles sont les miennes, assemblées à partir de mes poèmes, '
-               'et les consignes de style aussi ; la musique et la voix sont générées. Ce sont des maquettes, une façon d’entendre ce que ces textes pourraient devenir en chanson. '
-               'Si vous êtes musicienne ou musicien et qu’un de ces textes vous parle, <a href="soutenir.html">écrivez-moi</a> : l’idée est qu’un jour elles soient jouées et chantées par des humains.</p>')
+    out = [f'<p>Cinq de mes textes sont devenus des chansons. Elles sont sur <a href="{CHAINE_YT}" rel="noopener">ma chaîne YouTube</a> et, sous le nom Delideal, sur {PLATEFORMES}. '
+           'Les paroles sont mes poèmes, mot pour mot, parfois deux ou trois textes assemblés ; la musique et la voix ont été produites avec un outil d’intelligence artificielle, '
+           'à partir de consignes de style écrites par moi. Ce sont des maquettes, abouties mais des maquettes : ce que j’espère, c’est que de vrais artistes, musiciennes et musiciens, '
+           'chanteuses et chanteurs, s’emparent un jour de ces textes pour les jouer et les chanter. Si l’un d’eux vous parle, <a href="soutenir.html">écrivez-moi</a>.</p>'
+           '<p class="note">J’ai aussi chanté moi-même deux de ces poèmes, et improvisé au piano ; ces enregistrements plus anciens existent, mais ce sont les cinq chansons ci-dessous que je mets en avant.</p>']
     for mq in MAQUETTES:
         n = len(mq["sources"])
         origine = ("sur le texte intégral de " if n == 1 else "à partir de deux textes : " if n == 2 else "à partir de trois textes : ") + ", ".join(lien(sl) for sl in mq["sources"])
-        ecoute = yt(mq["yt"]) if mq.get("yt") else "à écouter ci-dessous"
         src_e = by.get(mq["sources"][0]) if n == 1 else None
         paroles = paroles_blocs(mq["paroles"]) if mq.get("paroles") else (render_blocks(src_e).replace('class="poeme', 'class="poeme paroles-poeme') if src_e else None)
-        note = None
-        if mq.get("note") and src_e and src_e.get("note"):
-            note = src_e["note"]
-        out.append(chanson_bloc(mq["slug"], mq["title"], 'Maquette <span class="etiquette">musique IA</span>', ecoute, origine, paroles_html=paroles, note=note,
-                                audio=mq.get("mp3")))
-        if mq.get("mp3"):
-            out[-1] = out[-1].replace('</article>', f'<p class="source"><a href="{mq["mp3"]}" download>Télécharger le mp3</a> ({mq.get("duree", "")}, {taille(mq["mp3"])}).</p></article>')
-    # 3. piano
-    out.append('<h2 id="piano">Au piano</h2>')
-    for _, e in ALL:
-        m = e.get("music")
-        if m and m["kind"] == "piano":
-            out.append(f'<article class="chanson" id="chanson-{e["slug"]}"><h3>{esc(e["title"])}</h3>'
-                       f'<p class="chanson-meta">Improvisation au piano, jouée et enregistrée par moi-même · {yt(m["yt"])} · <a href="{m["mp3"]}" download>télécharger le mp3</a> (5 min 34, {taille(m["mp3"])})</p>'
-                       f'<audio controls preload="none" src="{m["mp3"]}" style="width:100%; margin:.4rem 0 .6rem">Votre navigateur ne lit pas l’audio.</audio>'
-                       f'<p class="chanson-texte-renvoi">Le poème du même nom raconte ce moment : {lien(e["slug"])}.</p></article>')
-    out.append('<article class="chanson" id="chanson-rage-and-hopes"><h3>Rage and Hopes</h3>'
-               '<p class="chanson-meta">Improvisation au piano, brouillonne et sincère, douze minutes jouées d’une traite · <a href="https://www.youtube.com/watch?v=QFCULzpDsJk" rel="noopener">écouter sur YouTube</a></p></article>')
+        note = src_e["note"] if (mq.get("note") and src_e and src_e.get("note")) else None
+        out.append(chanson_bloc(mq["slug"], mq["title"], 'Maquette <span class="etiquette">musique IA</span>', yt(mq["yt"]), origine, paroles_html=paroles, note=note))
     return "".join(out)
 
 def chansons_accueil():
-    """Liste courte des chansons pour l'accueil : titre, nature, écoute."""
-    by = {e["slug"]: e for _, e in ALL}
-    items = []
-    for _, e in ALL:
-        m = e.get("music")
-        if m and m["kind"] == "auteur":
-            items.append(f'<li><a href="musique.html#chanson-{e["slug"]}">{esc(e["title"])}</a> <span class="annee">chanson de l’auteur</span></li>')
-    for c in CHANSONS:
-        items.append(f'<li><a href="musique.html#chanson-{c["slug"]}">{esc(c["title"])}</a> <span class="annee">chanson de l’auteur</span></li>')
-    for mq in MAQUETTES:
-        items.append(f'<li><a href="musique.html#chanson-{mq["slug"]}">{esc(mq["title"])}</a> <span class="etiquette">musique IA</span></li>')
-    items.append('<li><a href="musique.html#piano">Concerto pour hall de gare</a> <span class="annee">improvisation au piano</span></li>')
+    """Liste courte des chansons pour l'accueil."""
+    items = [f'<li><a href="musique.html#chanson-{mq["slug"]}">{esc(mq["title"])}</a> <span class="etiquette">maquette</span></li>' for mq in MAQUETTES]
     return '<ul class="liste-poemes deux chansons-accueil">' + "".join(items) + '</ul>'
 
 def partage_html(url, texte, label="Partager", mot=""):
@@ -428,9 +373,9 @@ def livre_page():
     pref = preface_html()
     body = [f'<h1 class="titre-fil">{esc(FRONT["title"])}</h1>', '<div class="fil" aria-hidden="true"></div>',
             f'<p class="sous-titre">{esc(FRONT["subtitle"])}</p>',
-            '<p>Des textes écrits depuis l’an 2000, publiés entre 2014 et 2023, rassemblés en six parties. Il cherche un éditeur ; en attendant, il se lit ici en entier, se télécharge en PDF, et existe en EPUB pour liseuses, <a href="' + AMAZON + '" rel="noopener">sur Amazon à 0,99 €</a> — le prix d’un café, pour des heures d’écriture.</p>', cartes_html(),
+            '<p>Des textes écrits depuis l’an 2000, publiés entre 2014 et 2023, rassemblés en six parties. Quasi tous ont été mis en ligne bien avant les outils d’écriture par intelligence artificielle : chaque poème porte sa date de première publication sur un site tiers, avec sa copie d’archive (voir les <a href="credits.html">crédits</a>). Il cherche un éditeur ; en attendant, il se lit ici en entier, se télécharge en PDF, et existe en EPUB pour liseuses, <a href="' + AMAZON + '" rel="noopener">sur Amazon à 0,99 €</a> — le prix d’un café, pour des heures d’écriture.</p>', cartes_html(),
             '<section class="panel"><h2>Dédicace</h2>', f'<p class="dedicace">{esc(FRONT["dedicace"])}</p>', '</section>',
-            '<section class="panel"><h2>Préface</h2>', f'<p class="preface">{pref}</p>', f'<p class="signature">{esc(FRONT["preface"]["sign"])}</p>', '</section>',
+            '<section class="panel"><h2>Préface</h2>', '<p class="a-venir">À venir.</p>', '</section>',
             '<section class="panel"><h2>Exergue</h2>']
     for l in FRONT["ouverture"]:
         body.append(f'<p class="citation">{esc(l)}</p>')
@@ -439,10 +384,11 @@ def livre_page():
     for P in PARTS:
         body.append(f'<li><a href="poemes.html#partie-{P["num"]}">{P["num"]}. {esc(P["title"])}</a> <span class="annee">{len(P["poems"])} textes</span></li>')
     body.append('</ol>')
+    body.append(f'<section class="panel"><h2>{esc(FRONT["envoi_titre"])}</h2><p class="note">Le texte qui ferme le livre, après la sixième partie.</p><p class="preface">{pref}</p><p class="signature">{esc(FRONT["preface"]["sign"])}</p></section>')
     body.append('<p><a href="poemes.html">Commencer la lecture</a> · <a href="soutenir.html">Soutenir l’édition du livre</a></p>')
     body.append(partage_html(f'{SITE}/le-livre.html', "Marcher sur un fil, le recueil de Delideal", "Partager", "Un livre qui n’est pas encore imprimé se transmet comme ça : de main en main."))
     return page("le-livre.html", "Le livre — Marcher sur un fil",
-                "Marcher sur un fil, fragments de sensibilité bipolaire : le recueil de Delideal, préface d’Isabelle Jespersen.", "\n".join(body))
+                "Marcher sur un fil, fragments de sensibilité bipolaire : le recueil de Delideal.", "\n".join(body))
 
 # ---------------------------------------------------------------- pages fixes
 first = ALL[0][1]
@@ -460,12 +406,6 @@ PAGES = {
 </header>
 
 <section class="ouverture-poeme">
-<p class="etiquette-section">Préface</p>
-<p class="preface">{preface_html()}</p>
-<p class="signature">{esc(FRONT["preface"]["sign"])}, préface</p>
-</section>
-
-<section class="ouverture-poeme">
 <p class="etiquette-section">Ouverture</p>
 <div class="poeme">
 <p class="strophe">{"<br>".join(esc(l) for l in TITRE["blocks"][0])}</p>
@@ -480,7 +420,7 @@ PAGES = {
 <p class="entrees">Pour entrer par le début : <a href="poemes/{first["slug"]}.html">{esc(first["title"])}</a>. Par le cœur : <a href="poemes/marcher-sur-un-fil.html">Marcher sur un fil</a> ou <a href="poemes/dsm-story.html">DSM Story</a>. Par la musique : <a href="musique.html">les chansons et leurs textes</a>.</p>
 
 <h2>Les chansons</h2>
-<p>Plusieurs de ces poèmes se chantent. Leurs textes et les liens pour les écouter sont sur la page <a href="musique.html">Musique</a>.</p>
+<p>Cinq de ces poèmes sont devenus des chansons — des maquettes, en attendant de vrais artistes. Leurs textes complets et les liens pour les écouter sont sur la page <a href="musique.html">Musique</a>.</p>
 {chansons_accueil()}
 
 <h2>Emporter</h2>
@@ -493,11 +433,11 @@ PAGES = {
 """),
 "musique.html": dict(
   title="Musique — Delideal",
-  description="Les chansons et musiques de Delideal, avec leurs textes : chansons écrites et chantées par l’auteur, maquettes, improvisations au piano.",
+  description="Les cinq chansons nées des poèmes de Delideal, avec leurs textes complets et les liens pour les écouter : des maquettes, en attendant de vrais artistes.",
   body=f"""
 <h1 class="titre-fil">Musique</h1>
 <div class="fil" aria-hidden="true"></div>
-<p class="intro-site">Plusieurs textes de <em>Marcher sur un fil</em> sont devenus des chansons. Les voici toutes, avec leurs textes et les liens pour les écouter : <a href="#chansons">les chansons</a>, <a href="#maquettes">les maquettes</a>, <a href="#piano">le piano</a>.</p>
+<p class="intro-site">Les chansons nées de <em>Marcher sur un fil</em>, avec leurs textes complets et les liens pour les écouter.</p>
 {musique_blocs()}
 """),
 "soutenir.html": dict(
@@ -512,7 +452,7 @@ PAGES = {
 <p><a class="bouton" href="{TIPEEE}" rel="noopener">Soutenir Delideal sur Tipeee</a></p>
 <p>Le recueil existe aussi en livre numérique, <a href="{AMAZON}" rel="noopener">sur Amazon à 0,99 €</a> : le prix d’un café, pour des heures d’écriture, afin que personne n’ait à choisir entre lire et payer. Si vous voulez aider davantage, ce n’est pas en l’achetant deux fois : sur Tipeee, votre don m’arrive presque entier, là où une librairie en ligne en garde les deux tiers.</p>
 <h2>Éditer</h2>
-<p>Je cherche une maison d’édition pour le recueil. Le manuscrit est prêt, préfacé, et se lit en entier sur ce site. Écrivez-moi : <a class="courriel" data-u="sebastien.nadler" data-d="gmail.com" href="#">sebastien.nadler [at] gmail.com</a>.</p>
+<p>Je cherche une maison d’édition pour le recueil. Le manuscrit est prêt et se lit en entier sur ce site. Écrivez-moi : <a class="courriel" data-u="sebastien.nadler" data-d="gmail.com" href="#">sebastien.nadler [at] gmail.com</a>.</p>
 <h2>Mettre en musique</h2>
 <p>Plusieurs poèmes sont déjà des chansons, d’autres n’existent qu’en maquette : la page <a href="musique.html">Musique</a> montre la direction. Si vous êtes musicienne ou musicien et qu’un texte vous parle, même adresse.</p>
 <h2>Faire connaître</h2>

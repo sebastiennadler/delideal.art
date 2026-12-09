@@ -25,7 +25,8 @@
    "« Il faut avoir la force de sa raison, et non la raison de sa force. »",
    "- Massa Makan Diabaté"
   ],
-  "remerciements": "Je remercie d’abord mon père qui m’a donné l’envie et le désir de vivre, et les moyens matériels d’avoir une enfance confortable et heureuse malgré des problématiques familiales très complexes. Je remercie aussi ma psychanalyste praticienne en psychothérapie, et ancienne directrice artistique, Caroline Wartel, qui m’a permis de trouver confiance en moi. Je remercie le docteur Loeb pour avoir trouvé le bon équilibre chimique me permettant de me sentir vivant sans me brûler les ailes. Je remercie la Maison de Santé de Nogent-sur-Marne et tous ses intervenants pour avoir pu parfaire cet équilibre chimique et m’avoir traité avec tant d’égards et d’humanité. Je remercie enfin tellement ma mère qui m’a toujours aimé, et a toujours été là pour moi, inconditionnellement."
+  "remerciements": "Je remercie d’abord mon père qui m’a donné l’envie et le désir de vivre, et les moyens matériels d’avoir une enfance confortable et heureuse malgré des problématiques familiales très complexes. Je remercie aussi ma psychanalyste praticienne en psychothérapie, et ancienne directrice artistique, Caroline Wartel, qui m’a permis de trouver confiance en moi. Je remercie le docteur Loeb pour avoir trouvé le bon équilibre chimique me permettant de me sentir vivant sans me brûler les ailes. Je remercie la Maison de Santé de Nogent-sur-Marne et tous ses intervenants pour avoir pu parfaire cet équilibre chimique et m’avoir traité avec tant d’égards et d’humanité. Je remercie enfin tellement ma mère qui m’a toujours aimé, et a toujours été là pour moi, inconditionnellement.",
+  "envoi_titre": "Neuf vers de mon grand amour passé"
  },
  "parts": [
   {
@@ -482,12 +483,6 @@
        "heureux et con de juste rêver."
       ]
      ],
-     "music": {
-      "kind": "piano",
-      "mp3": "audio/concerto-pour-hall-de-gare.mp3",
-      "yt": "https://www.youtube.com/watch?v=gunECfrHhX0",
-      "label": "Improvisation au piano, jouée par l’auteur"
-     },
      "src": "aligné",
      "corroboration": "La chanson tirée de ce texte a été mise en ligne sur YouTube en 2015 (la date est affichée par YouTube) : une seconde source indépendante pour sa date."
     },
@@ -724,7 +719,13 @@
        "« Éclaire mes nuits ! »"
       ]
      ],
-     "src": "pf"
+     "src": "pf",
+     "music": {
+      "kind": "ia",
+      "yt": "https://www.youtube.com/watch?v=t44U2Jm27t8",
+      "label": "Chanson « Délirusions », composée à partir de deux textes : « Souvenirs du futur » et « Éclaire mes nuits ! »",
+      "chanson": "delirusion"
+     }
     },
     {
      "title": "Armelle est merveilleuse",
@@ -801,7 +802,13 @@
        "Et la vague tomba sur nos corps en feu."
       ]
      ],
-     "src": "docx"
+     "src": "docx",
+     "music": {
+      "kind": "ia",
+      "yt": "https://www.youtube.com/watch?v=t44U2Jm27t8",
+      "label": "Chanson « Délirusions », composée à partir de deux textes : « Souvenirs du futur » et « Éclaire mes nuits ! »",
+      "chanson": "delirusion"
+     }
     }
    ],
    "chapeau_court": "Des corps, des visages, des nuits. Le désir y est une fête et un vertige, et je n’ai pas toujours su distinguer l’un de l’autre.",
@@ -2269,7 +2276,8 @@
      "music": {
       "kind": "ia",
       "yt": "https://www.youtube.com/watch?v=EJr4KC2jq6E",
-      "label": "Maquette « Marcher sur un fil », composée à partir de deux textes : « Marcher sur un fil » et « Du diable à l’homme »"
+      "label": "Chanson « Marcher sur un fil », composée à partir de deux textes : « Marcher sur un fil » et « Du diable à l’homme »",
+      "chanson": "marcher-sur-un-fil"
      }
     },
     {
@@ -2316,7 +2324,8 @@
      "music": {
       "kind": "ia",
       "yt": "https://www.youtube.com/watch?v=EJr4KC2jq6E",
-      "label": "Maquette « Marcher sur un fil », composée à partir de deux textes : « Marcher sur un fil » et « Du diable à l’homme »"
+      "label": "Chanson « Marcher sur un fil », composée à partir de deux textes : « Marcher sur un fil » et « Du diable à l’homme »",
+      "chanson": "marcher-sur-un-fil"
      }
     },
     {
@@ -2785,8 +2794,9 @@
      "src": "ext",
      "music": {
       "kind": "ia",
-      "mp3": "audio/ame-rebelle.mp3",
-      "label": "Chanson « Âme rebelle », sur le texte intégral du poème"
+      "yt": "https://www.youtube.com/watch?v=sbnVLNBoIt0",
+      "label": "Chanson « Âme rebelle », sur le texte intégral du poème",
+      "chanson": "ame-rebelle"
      }
     },
     {
@@ -2921,11 +2931,6 @@
        "de chaque journée."
       ]
      ],
-     "music": {
-      "kind": "auteur",
-      "yt": "https://www.youtube.com/watch?v=0cXd1CGXFjQ",
-      "label": "Chanson de l’auteur"
-     },
      "src": "pf-1",
      "corroboration": "La chanson tirée de ce texte a été mise en ligne sur YouTube en 2015 (la date est affichée par YouTube) : une seconde source indépendante pour sa date."
     }
@@ -3028,7 +3033,8 @@
      "music": {
       "kind": "ia",
       "yt": "https://www.youtube.com/watch?v=U1Ou6cdE1Zc",
-      "label": "Maquette « Méditations », composée à partir des trois méditations"
+      "label": "Chanson « Méditations », composée à partir des trois méditations",
+      "chanson": "meditations"
      }
     },
     {
@@ -3073,7 +3079,8 @@
      "music": {
       "kind": "ia",
       "yt": "https://www.youtube.com/watch?v=U1Ou6cdE1Zc",
-      "label": "Maquette « Méditations », composée à partir des trois méditations"
+      "label": "Chanson « Méditations », composée à partir des trois méditations",
+      "chanson": "meditations"
      }
     },
     {
@@ -3155,7 +3162,8 @@
      "music": {
       "kind": "ia",
       "yt": "https://www.youtube.com/watch?v=U1Ou6cdE1Zc",
-      "label": "Maquette « Méditations », composée à partir des trois méditations"
+      "label": "Chanson « Méditations », composée à partir des trois méditations",
+      "chanson": "meditations"
      }
     },
     {
@@ -3637,7 +3645,8 @@
      "music": {
       "kind": "ia",
       "yt": "https://www.youtube.com/watch?v=W0gOmmTVj7o",
-      "label": "Maquette « Ma muse onirique », composée à partir de deux textes : « Ma Muse Onirique » et « Emporté par le vent »"
+      "label": "Chanson « Ma Muse Onirique », composée à partir de deux textes : « Ma Muse Onirique » et « Emporté par le vent »",
+      "chanson": "ma-muse-onirique"
      }
     },
     {
@@ -3727,13 +3736,6 @@
        "Ô douceurs de mes maux."
       ]
      ],
-     "music": {
-      "kind": "auteur",
-      "yt": "https://www.youtube.com/watch?v=a-SMOUOUEdY",
-      "label": "Chanson de l’auteur",
-      "yt2": "https://www.youtube.com/watch?v=oufArkLT7kM",
-      "label2": "Version acoustique"
-     },
      "src": "docx",
      "corroboration": "La chanson tirée de ce texte a été mise en ligne sur YouTube en 2015 (la date est affichée par YouTube) : une seconde source indépendante pour sa date."
     },
@@ -4249,7 +4251,8 @@
      "music": {
       "kind": "ia",
       "yt": "https://www.youtube.com/watch?v=W0gOmmTVj7o",
-      "label": "Maquette « Ma muse onirique », composée à partir de deux textes : « Ma Muse Onirique » et « Emporté par le vent »"
+      "label": "Chanson « Ma Muse Onirique », composée à partir de deux textes : « Ma Muse Onirique » et « Emporté par le vent »",
+      "chanson": "ma-muse-onirique"
      }
     },
     {
@@ -4739,7 +4742,132 @@
     "ame-rebelle"
    ],
    "texte_integral": true,
-   "note": true
+   "note": true,
+   "yt": "https://www.youtube.com/watch?v=sbnVLNBoIt0"
+  },
+  {
+   "slug": "delirusion",
+   "title": "Délirusions",
+   "sources": [
+    "souvenirs-du-futur",
+    "eclaire-mes-nuits"
+   ],
+   "paroles": [
+    {
+     "label": "Chanson",
+     "lines": [
+      "Il y aura un jour une princesse.",
+      "",
+      "Un sourire, à donner aux mourants accablés de douleur l'envie de vivre encore un peu.",
+      "Belle, à donner aux désespérés l'envie de crier « la vie est magnifique ! ».",
+      "Libre et épanouie, à donner aux prisonniers l'envie de se pendre.",
+      "Au regard lumineux, elle sera amoureuse de moi.",
+      "Sensible et fragile, à donner à toutes les armées du monde l'envie de la protéger.",
+      "Délicieusement espiègle, à donner l'envie à la Terre de tourner dans le mauvais sens pour la faire sourire.",
+      "Généreuse en amour, à tuer un marin revenu de mer.",
+      "À la voix calme et joyeuse, elle sera dans mes bras.",
+      "",
+      "Claire mes nuits,",
+      "",
+      "Sans toi, sans vie, m'ennuient.",
+      "Cent vies sans toi, ne valent",
+      "Cent nuits de toi.",
+      "",
+      "Il y aura un jour une nuit.",
+      "",
+      "Je ne me souviens plus de l'endroit.",
+      "Je me souviens de la Lune, elle se reflétait dans tes yeux.",
+      "Je me souviens du sable, qui se collait sur ton corps.",
+      "Et j'ai enlevé ce sable, te faisant frissonner.",
+      "J'ai entendu ton rire, il apaisait mon cœur.",
+      "J'ai entendu ta voix qui séduisait mon âme.",
+      "J'ai entendu tes cris, à faire bouillir mon sang.",
+      "",
+      "Et Claire mes nuits…",
+      "",
+      "Ma peau, mon corps, mon cœur,",
+      "Les étoiles, la lune, le feu ;",
+      "Rien ne vit, rien ne brille ;",
+      "Sans toi, ta peau, ton corps, ton cœur.",
+      "",
+      "Claire mes nuits,",
+      "",
+      "Sans toi, sans vie, m'ennuient.",
+      "Cent vies sans toi, ne valent",
+      "Cent nuits de toi.",
+      "",
+      "Et j'ai surpris la mer, voulant t'accompagner",
+      "Dans ce concert de vie. Les vagues s'agitaient.",
+      "Comme pour encourager mes assauts répétés,",
+      "La mer venait vers nous, te voulant dans ses bras,",
+      "Puis repartait au large pour mieux te retrouver.",
+      "Et j'entendis soudain, alors qu'elle faiblissait,",
+      "La plage lui murmurer de doux mots séduisants.",
+      "Myriades de grains de sables que la mer emportait,",
+      "La suppliaient alors de prendre de la force.",
+      "Quelques heureux grains ; que j'avais rejetés",
+      "De ton corps délicat ; leur avaient raconté",
+      "Le bonheur d'avoir pu se coller à ta peau.",
+      "Et moi qui profitais, je les comprenais bien…",
+      "",
+      "Et Claire mes nuits,",
+      "",
+      "Sans nuit de toi, le jour, demeurent.",
+      "Sans nuit, parfois, le soleil meurt.",
+      "Cent fois, sans toi, je l'ai perdu ;",
+      "Désespéré de n'avoir pu",
+      "Briller pour toi ; il est parti.",
+      "",
+      "Claire mes nuits,",
+      "",
+      "Sans toi, sans vie, m'ennuient.",
+      "Cent vies sans toi, ne valent",
+      "Cent nuits de toi.",
+      "",
+      "Alors soudain la mer ; convaincue que l'effort,",
+      "Qu'elle avait à fournir pour t'enlacer le corps,",
+      "Serait assurément couronné d'un succès ;",
+      "Se mit à rassembler les forces qui lui restaient.",
+      "",
+      "Un long silence se fit, la mer se préparait.",
+      "Un long silence se fit…",
+      "La mer se préparait.",
+      "",
+      "Cette rupture soudaine de la monotonie",
+      "De notre étreinte délicieuse ; où je m'étais perdu ;",
+      "Me fit prendre conscience qu'il s'agissait de toi.",
+      "Cette fille nue et belle, qui se cambrait sur moi,",
+      "Se voulait ma princesse, ce n'était pas un rêve.",
+      "Ce n'était pas un rêve.",
+      "Et comme pour le prouver, le plaisir monta.",
+      "",
+      "Et la vague tomba sur nos corps en feu.",
+      "Et la vague tomba…",
+      "Sur nos corps en feu.",
+      "",
+      "Claire mes nuits,",
+      "",
+      "Sans toi, sans vie, m'ennuient.",
+      "Cent vies sans toi, ne valent",
+      "Cent nuits de toi.",
+      "",
+      "Claire cette nuit,",
+      "",
+      "Un rêve de toi résonne,",
+      "Trop beau pour moi, il me fait peur.",
+      "Les illusions font mon malheur.",
+      "Sans foi qu'il puisse être le tien, je te le donne.",
+      "Tes lèvres délicieuses m'embrassaient,",
+      "Ces quelques mots s'en échappaient :",
+      "",
+      "« Éclaire mes nuits ! »",
+      "« Éclaire mes nuits ! »",
+      "« Éclaire mes nuits ! »"
+     ]
+    }
+   ],
+   "note": "Texte composé à partir de « Souvenirs du futur » et « Éclaire mes nuits ! »",
+   "yt": "https://www.youtube.com/watch?v=t44U2Jm27t8"
   }
  ],
  "chansons_retirees_2026-10-31": [
@@ -4798,5 +4926,26 @@
    "inedit": true,
    "paroles": null
   }
- ]
+ ],
+ "chaine_youtube": "https://www.youtube.com/channel/UChkfuRji-BmuCQgQiuygCog",
+ "enregistrements_retires_2026-12": {
+  "le-coeur-assoiffe": {
+   "kind": "auteur",
+   "yt": "https://www.youtube.com/watch?v=0cXd1CGXFjQ",
+   "label": "Chanson de l’auteur"
+  },
+  "re-pas-sage": {
+   "kind": "auteur",
+   "yt": "https://www.youtube.com/watch?v=a-SMOUOUEdY",
+   "label": "Chanson de l’auteur",
+   "yt2": "https://www.youtube.com/watch?v=oufArkLT7kM",
+   "label2": "Version acoustique"
+  },
+  "concerto-pour-hall-de-gare": {
+   "kind": "piano",
+   "mp3": "audio/concerto-pour-hall-de-gare.mp3",
+   "yt": "https://www.youtube.com/watch?v=gunECfrHhX0",
+   "label": "Improvisation au piano, jouée par l’auteur"
+  }
+ }
 }

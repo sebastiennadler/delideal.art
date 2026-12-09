@@ -42,7 +42,7 @@ MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août
 # (phrases déjà en ligne sur le site ; rien de nouveau n'est écrit ici)
 COLOPHON = (f'<p>{esc(FRONT["title"])} — {esc(FRONT["subtitle"])}</p>'
             '<p>Textes de Delideal, écrits à partir de l’an 2000, publiés entre 2014 et 2023 '
-            'sur poeme-france.com. Préface d’Isabelle Jespersen.</p>'
+            'sur poeme-france.com. Le texte qui ferme le recueil est d’Isabelle Jespersen.</p>'
             f'<p>Édition numérique établie par l’auteur à partir du site delideal.art, {MOIS} {ANNEE}. '
             'Caractère : EB Garamond.</p>'
             f'<p>© {ANNEE} Delideal. Tous droits réservés. Lecture libre ; pour soutenir l’auteur : delideal.art/soutenir.html</p>')
@@ -52,10 +52,11 @@ def sources_pdf_html():
     mots = {0: "", 1: " Un texte est inédit.", 2: " Deux textes sont inédits."}.get(n_ined, f" {n_ined} textes sont inédits.")
     lien = f'<a href="{SITE}/credits.html">delideal.art/credits.html</a>' if MODE["liens"] else 'delideal.art/credits.html'
     return ('<p>Tous les textes de ce livre sont de Delideal. Écrits à partir de l’an 2000, ils ont été publiés entre octobre 2014 et décembre 2023 '
-            'sur poeme-france.com, un site tiers qui fixe la date de mise en ligne de chaque texte et conserve les commentaires des lecteurs de l’époque. '
+            'sur poeme-france.com, un site tiers qui fixe la date de mise en ligne de chaque texte et conserve les commentaires des lecteurs de l’époque : '
+            'quarante-sept des quarante-neuf textes y étaient en ligne avant novembre 2022, c’est-à-dire avant que les outils d’écriture par intelligence artificielle existent pour le public. '
             f'Sous chaque texte, une ligne donne sa date de première publication, sa page d’origine et sa copie conservée par Internet Archive.{mots}</p>'
             f'<p>Les mêmes dates et copies d’archive sont réunies sur {lien}.</p>'
-            + ('' if (MODE["manuscrit"] or MODE["editeur"]) else '<p>La préface du recueil, un acrostiche, est d’Isabelle Jespersen.</p>'))
+            + ('' if (MODE["manuscrit"] or MODE["editeur"]) else f'<p>Le texte qui ferme le recueil, « {esc(FRONT.get("envoi_titre", "Neuf vers de mon grand amour passé"))} », un acrostiche, est d’Isabelle Jespersen. La préface est à venir.</p>'))
 
 COLOPHON_MANUSCRIT = (f'<p>{esc(FRONT["title"])} — {esc(FRONT["subtitle"])}</p>'
             '<p>Textes de Delideal, écrits à partir de l’an 2000, publiés entre 2014 et 2023 sur poeme-france.com.</p>'
@@ -92,32 +93,15 @@ def fin_html():
             '<p>Les musiques : delideal.art/musique.html. Les dates, sources et copies d’archive : delideal.art/credits.html.</p>')
 
 def music_html(e):
-    """Bloc « En musique » sous un poème : liens actifs en mode écran, mention simple en impression."""
+    """Bloc « En musique » sous un poème : lien vers la chanson et vers son texte complet en fin de livre."""
     m = e.get("music")
     if not m:
         return ""
     if MODE["liens"]:
-        if m["kind"] == "piano":
-            t = (f'{esc(m["label"])} : <a href="{m["yt"]}">écouter sur YouTube</a> · '
-                 f'<a href="{SITE}/{m["mp3"]}">télécharger le mp3</a>.')
-        elif m["kind"] == "auteur":
-            t = f'Ce poème est aussi une chanson, écrite et chantée par l’auteur : <a href="{m["yt"]}">écouter sur YouTube</a>'
-            if m.get("yt2"):
-                t += f' · <a href="{m["yt2"]}">{esc(m["label2"]).lower()}</a>'
-            t += '.'
-        elif m.get("mp3") and not m.get("yt"):
-            t = (f'{esc(m["label"])} : <a href="{SITE}/musique.html#maquette-{e["slug"]}">écouter sur delideal.art</a>. '
-                 'Musique et voix générées par intelligence artificielle ; le texte, mot pour mot, et les consignes de style sont de l’auteur.')
-        else:
-            t = (f'{esc(m["label"])} : <a href="{m["yt"]}">écouter sur YouTube</a>. '
-                 'Musique et voix générées par intelligence artificielle sur le texte de l’auteur : une maquette, pour donner une idée de ce que ce poème pourrait devenir en chanson.')
+        t = (f'{esc(m["label"])} : <a href="{m["yt"]}">écouter sur YouTube</a> · <a href="{"#chanson-" + m["chanson"] if MODE.get("pdf") else "musiques.xhtml#chanson-" + m["chanson"]}">le texte de la chanson</a>. '
+             'Une maquette : texte de l’auteur, mot pour mot, musique et voix produites avec un outil d’intelligence artificielle.')
     else:
-        if m["kind"] == "piano":
-            t = f'{esc(m["label"])} — à écouter sur delideal.art/musique.html.'
-        elif m["kind"] == "auteur":
-            t = 'Ce poème est aussi une chanson, écrite et chantée par l’auteur — delideal.art/musique.html.'
-        else:
-            t = f'{esc(m["label"])}, musique et voix générées par intelligence artificielle sur le texte de l’auteur — delideal.art/musique.html.'
+        t = f'{esc(m["label"])} — une maquette, texte de l’auteur mot pour mot ; voir « Les musiques » en fin de livre.'
     return f'<p class="musique">♪ {t}</p>'
 
 # ------------------------------------------------------------------ rendu des textes
@@ -245,6 +229,7 @@ body.liens .sommaire a,body.liens .titre a{color:inherit}
 .citation + .citation{color:#5b554b; font-style:normal; text-align:right; font-size:11pt}
 /* sommaire */
 .sommaire h1,.sources h1,.fin h1,.preface-page h1,.remerciements h1{font-size:20pt; margin-bottom:0}
+.envoi .preface{margin-top:2em}
 .a-venir{font-style:italic; color:#7a7268; margin-top:2em}
 .presentation h1{font-size:18pt; margin-bottom:0}
 .presentation p{font-size:9.8pt; line-height:1.38; margin:0 0 .5em; text-align:justify; hyphens:auto}
@@ -298,7 +283,7 @@ body.liens .sommaire a,body.liens .titre a{color:inherit}
 .musiques p{font-size:10.5pt}
 """
 
-RECTO = ["dedicace", "preface", "ouverture", "sommaire"] + [f"partie-{P['num']}" for P in PARTS] + ["musiques"]
+RECTO = ["dedicace", "preface", "ouverture", "sommaire"] + [f"partie-{P['num']}" for P in PARTS] + ["envoi", "musiques"]
 
 ECRAN_CSS = "@page{margin:17mm 18mm 19mm 18mm} @page:left{margin:17mm 18mm 19mm 18mm}"
 
@@ -317,7 +302,7 @@ def book_html(numbers, blanks):
         h.append(f'<section class="page presentation" id="presentation"><h1>Présentation</h1><div class="fil"></div>{MODE["editeur"]}</section>')
     h.append(blank("dedicace") + f'<section class="page dedicace"><p>{esc(FRONT["dedicace"])}</p></section>')
     if not MODE["editeur"]:
-        h.append(blank("preface") + f'<section class="page preface-page" id="preface"><h1>Préface</h1><div class="fil"></div>{A_VENIR if MODE["manuscrit"] else preface_html()}</section>')
+        h.append(blank("preface") + f'<section class="page preface-page" id="preface"><h1>Préface</h1><div class="fil"></div>{A_VENIR}</section>')
     h.append(blank("ouverture") + '<section class="page ouverture">' + "".join(f'<p class="citation">{esc(l)}</p>' for l in FRONT["ouverture"]) + '</section>')
     # sommaire
     s = ['<section class="page sommaire"><h1>Sommaire</h1><div class="fil"></div><ol>'] + ([] if MODE["editeur"] else
@@ -327,7 +312,8 @@ def book_html(numbers, blanks):
         s.append(f'<li class="part"><a href="#{k}"><span class="t">{P["num"]}. {esc(P["title"])}</span><span class="pts"></span><span class="n">{n(k)}</span></a></li>')
         for e in P["poems"]:
             s.append(f'<li class="poem"><a href="#{e["slug"]}"><span class="t">{esc(e["title"])}</span><span class="pts"></span><span class="n">{n(e["slug"])}</span></a></li>')
-    if MODE["manuscrit"] or MODE["editeur"]:
+    s.append(f'<li class="autre"><a href="#envoi"><span class="t">{esc(FRONT.get("envoi_titre", "Neuf vers de mon grand amour passé"))}</span><span class="pts"></span><span class="n">{n("envoi")}</span></a></li>')
+    if True:
         s.append(f'<li class="autre"><a href="#remerciements"><span class="t">Remerciements</span><span class="pts"></span><span class="n">{n("remerciements")}</span></a></li>')
     s.append(f'<li class="autre"><a href="#musiques"><span class="t">Les musiques</span><span class="pts"></span><span class="n">{n("musiques")}</span></a></li>')
     s.append(f'<li class="autre"><a href="#sources"><span class="t">Sources</span><span class="pts"></span><span class="n">{n("sources")}</span></a></li>')
@@ -341,7 +327,8 @@ def book_html(numbers, blanks):
                  + (f'<p class="chapeau">' + "<br>".join(esc(x) for x in P["chapeau"].split("\n")) + '</p>' if P.get("chapeau") else "") + '</section>')
         for e in P["poems"]:
             h.append(f'<article class="poeme-page" id="{e["slug"]}">{poem_html(e, "<br>")}</article>')
-    if MODE["manuscrit"] or MODE["editeur"]:
+    h.append(blank("envoi") + f'<section class="page preface-page envoi" id="envoi"><h1>{esc(FRONT.get("envoi_titre", "Neuf vers de mon grand amour passé"))}</h1><div class="fil"></div>{preface_html()}</section>')
+    if True:
         h.append(f'<section class="page remerciements" id="remerciements"><h1>Remerciements</h1><div class="fil"></div>' + (f'<p>{esc(FRONT["remerciements"])}</p>' if FRONT.get("remerciements") else A_VENIR) + '</section>')
     h.append(f'<section class="page musiques" id="musiques"><h1>Les musiques</h1><div class="fil"></div>{musiques_html(pdf=True)}</section>')
     h.append(f'<section class="page sources" id="sources"><h1>Sources</h1><div class="fil"></div>{sources_pdf_html()}</section>')
@@ -373,7 +360,7 @@ def measure(pdf_bytes):
         expected.append((f'partie-{P["num"]}', P["title"]))
         for e in P["poems"]:
             expected.append((e["slug"], e["title"]))
-    expected += ([("remerciements", "Remerciements")] if (MODE["manuscrit"] or MODE["editeur"]) else []) + [("musiques", "Les musiques"), ("sources", "Sources"), ("fin", "Pour continuer")]
+    expected += [("envoi", FRONT.get("envoi_titre", "Neuf vers de mon grand amour passé")), ("remerciements", "Remerciements"), ("musiques", "Les musiques"), ("sources", "Sources"), ("fin", "Pour continuer")]
     flat = []
     def walk(o):
         for x in o:
@@ -400,12 +387,12 @@ def measure(pdf_bytes):
     return pages, len(r.pages)
 
 def make_pdf(scratch, liens):
-    MODE["liens"] = liens
+    MODE["liens"] = liens; MODE["pdf"] = True
     recto = [] if liens else RECTO          # écran : pas de pages blanches
     order = ["titre"] + (["presentation"] if MODE["editeur"] else []) + ["dedicace"] + ([] if MODE["editeur"] else ["preface"]) + ["ouverture", "sommaire"]
     for P in PARTS:
         order.append(f'partie-{P["num"]}'); order += [e["slug"] for e in P["poems"]]
-    order += (["remerciements"] if (MODE["manuscrit"] or MODE["editeur"]) else []) + ["musiques", "sources", "fin"]
+    order += ["envoi", "remerciements", "musiques", "sources", "fin"]
     pos = {k: i for i, k in enumerate(order)}
     numbers, blanks = {}, set()
     for it in range(8):
@@ -445,9 +432,9 @@ def description():
             "de la poudre de brique issue de mon mal. »\n\n"
             f"{B.NOMBRES.get(len(B.ALL), len(B.ALL))} textes écrits à partir de l’an 2000, rassemblés en six parties. {parties}\n\n"
             "Des poèmes écrits au plus près de ce qui était vécu — l’émerveillement, le désir, l’hôpital, la colère, puis un chemin — "
-            "et laissés tels quels, avec leurs excès. Préface d’Isabelle Jespersen, en acrostiche.\n\n"
-            "Delideal est le nom d’artiste de l’auteur. Plusieurs de ces poèmes sont devenus des chansons, à écouter sur delideal.art, "
-            "où le recueil se lit aussi librement.")
+            "et laissés tels quels, avec leurs excès.\n\n"
+            "Delideal est le nom d’artiste de l’auteur. Cinq de ces poèmes sont devenus des chansons, en écoute sur YouTube, Spotify, Deezer et les autres plateformes ; "
+            "leurs textes complets et les liens sont en fin de livre. Le recueil se lit aussi librement sur delideal.art.")
 MOTS_CLES = ["poésie", "trouble bipolaire", "santé mentale", "recueil de poèmes", "poésie contemporaine française",
              "folie et création", "hôpital psychiatrique"]
 
@@ -468,6 +455,8 @@ hr.fil{border:0; border-top:1px solid #9a6f0a; height:0; width:3em; margin:.5em 
 .dedicace{text-align:center; font-style:italic; font-size:1.1em; margin-top:5em}
 .preface p.acro{margin:0 0 .4em; padding-left:1.5em; text-indent:-1.5em; text-align:left}
 .preface .acro b,.acrostiche .acro-l{font-weight:bold; color:#9a6f0a}
+.a-venir{font-style:italic; color:#7a7268; margin-top:2em}
+.remerciements p{line-height:1.6; margin-top:1.2em}
 .signature{text-align:right; font-style:italic; margin-top:1.4em}
 .ouverture{margin-top:4em}
 .citation{font-style:italic; font-size:1.1em; text-align:left; margin:0 0 .4em}
@@ -564,11 +553,10 @@ def epub_sources():
             f'de chaque texte et conserve les commentaires des lecteurs de l’époque.{mots.get(n_ined, f" {n_ined} textes sont inédits.")}</p>'
             '<p>La date de première publication de chaque texte, son adresse sur poeme-france.com et la copie conservée par '
             f'Internet Archive sont réunies sur <a href="{SITE}/credits.html">delideal.art/credits.html</a>.</p>'
-            '<p>La préface du recueil, un acrostiche, est d’Isabelle Jespersen.</p>')
+            f'<p>Le texte qui ferme le recueil, « {esc(FRONT.get("envoi_titre", "Neuf vers de mon grand amour passé"))} », un acrostiche, est d’Isabelle Jespersen. La préface est à venir.</p>')
 
 def musiques_html(pdf=False):
-    """Page « Les musiques » (PDF et EPUB) : chaque chanson avec son écoute, son origine et ses paroles complètes ;
-    pour les chansons dont les paroles sont le poème, renvoi au poème (lien interne)."""
+    """Page « Les musiques » (PDF et EPUB) : les cinq chansons, chacune avec son écoute, son origine et ses paroles complètes."""
     by_slug = {e["slug"]: e for P in PARTS for e in P["poems"]}
     def lien_poeme(slug):
         e = by_slug.get(slug)
@@ -580,7 +568,7 @@ def musiques_html(pdf=False):
     def paroles_html(secs):
         out = []
         for sec in secs:
-            suno = sec["label"].split()[0].lower() in ("strophe", "refrain", "pont", "couplet", "intro", "outro", "verse", "chorus", "bridge")
+            suno = sec["label"].split()[0].lower() in ("strophe", "refrain", "pont", "couplet", "intro", "outro", "verse", "chorus", "bridge", "chanson")
             if not suno and len(secs) > 1:
                 out.append(f'<p class="paroles-label">{esc(sec["label"])}</p>')
             strophe = []
@@ -591,41 +579,25 @@ def musiques_html(pdf=False):
                     strophe.append(f'<p class="v">{esc(ln)}</p>')
             if strophe: out.append('<div class="strophe">' + "".join(strophe) + '</div>')
         return "".join(out)
-    site_mus = ext(f"{SITE}/musique.html", "delideal.art/musique.html")
-    h = ['<p>Plusieurs textes de ce recueil sont devenus des chansons. Les voici toutes, avec leurs paroles quand elles diffèrent du poème, '
-         f'et les liens pour les écouter. Elles sont aussi réunies, avec leurs textes, sur {site_mus}.</p>']
-    h.append('<h2>Chansons écrites et chantées par l’auteur</h2>')
-    for P in PARTS:
-        for e in P["poems"]:
-            m = e.get("music")
-            if m and m["kind"] == "auteur":
-                liens = ext(m["yt"], "écouter sur YouTube") + (f' · {ext(m["yt2"], esc(m["label2"]).lower())}' if m.get("yt2") else "")
-                h.append(f'<p class="mus-item"><b>{esc(e["title"])}</b> — {liens}. Les paroles sont le poème, mot pour mot : {lien_poeme(e["slug"])}.</p>')
-    for c in B.R.get("chansons", []):
-        h.append(f'<p class="mus-item"><b>{esc(c["title"])}</b> — {ext(c["yt"], "écouter sur YouTube")}.</p>')
-        if c.get("paroles"): h.append('<div class="paroles">' + paroles_html(c["paroles"]) + '</div>')
-    h.append('<h2>Maquettes</h2>'
-             '<p>Ces chansons ont été produites avec des outils d’intelligence artificielle : les paroles sont celles de l’auteur, '
-             'assemblées à partir de ses poèmes, et les consignes de style sont les siennes ; la musique et la voix sont générées. '
-             'Ce sont des maquettes : une façon d’entendre ce que ces textes pourraient devenir en chanson.</p>')
+    def poeme_paroles(e):
+        out = []
+        for bl in e["blocks"]:
+            lines = bl if isinstance(bl, list) else [bl]
+            out.append('<div class="strophe">' + "".join(f'<p class="v">{esc(l)}</p>' for l in lines) + '</div>')
+        return "".join(out)
+    chaine = ext(B.CHAINE_YT, "ma chaîne YouTube")
+    h = [f'<p>Cinq textes de ce recueil sont devenus des chansons. Elles sont sur {chaine} et, sous le nom Delideal, sur {B.PLATEFORMES}. '
+         'Les paroles sont mes poèmes, mot pour mot, parfois deux ou trois textes assemblés ; la musique et la voix ont été produites avec un outil d’intelligence artificielle, '
+         'à partir de consignes de style écrites par moi. Ce sont des maquettes, abouties mais des maquettes : ce que j’espère, c’est que de vrais artistes, musiciennes et musiciens, '
+         'chanteuses et chanteurs, s’emparent un jour de ces textes pour les jouer et les chanter. Voici, pour chacune, le texte complet et le lien pour l’écouter.</p>']
     for mq in B.MAQUETTES:
         n = len(mq["sources"]); srcs = ", ".join(lien_poeme(s) for s in mq["sources"])
-        lien = ext(mq["yt"], "écouter sur YouTube") if mq.get("yt") else ext(f'{SITE}/musique.html#chanson-{mq["slug"]}', "écouter sur delideal.art")
         base = "sur le texte intégral du poème" if n == 1 else ("à partir de deux textes" if n == 2 else "à partir de trois textes")
-        h.append(f'<p class="mus-item"><b>{esc(mq["title"])}</b> — {lien} · {base} : {srcs}.</p>')
+        h.append(f'<h2 id="chanson-{mq["slug"]}">{esc(mq["title"])}</h2><p class="mus-item">{ext(mq["yt"], "Écouter sur YouTube")} · {base} : {srcs}.</p>')
         if mq.get("paroles"):
             h.append('<div class="paroles">' + paroles_html(mq["paroles"]) + '</div>')
-        elif n == 1:
-            h.append('<p class="note-auteur">Les paroles sont le poème, mot pour mot.</p>')
-    h.append('<h2>Au piano</h2>')
-    for P in PARTS:
-        for e in P["poems"]:
-            m = e.get("music")
-            if m and m["kind"] == "piano":
-                h.append(f'<p class="mus-item"><b>{esc(e["title"])}</b> — {esc(m["label"]).lower()} : {ext(m["yt"], "écouter sur YouTube")} · '
-                         f'{ext(f"{SITE}/{m["mp3"]}", "télécharger le mp3")}. Le poème du même nom : {lien_poeme(e["slug"])}.</p>')
-    h.append('<p class="mus-item"><b>Rage and Hopes</b> — une improvisation au piano, brouillonne et sincère, douze minutes jouées d’une traite : '
-             + ext("https://www.youtube.com/watch?v=QFCULzpDsJk", "écouter sur YouTube") + '.</p>')
+        else:
+            h.append('<div class="paroles">' + poeme_paroles(by_slug[mq["sources"][0]]) + '</div>')
     return "".join(h)
 
 def epub_musiques():
@@ -639,13 +611,13 @@ def epub_quatrieme():
             f'<p class="st">{esc(FRONT["subtitle"])}</p>'
             f'<div class="strophe ouv">{ouv}</div>'
             f'<p>{B.NOMBRES.get(len(B.ALL), len(B.ALL))} textes écrits à partir de l’an 2000, rassemblés en six parties.</p>{seuils}'
-            '<p>Des poèmes écrits au plus près de ce qui était vécu, et laissés tels quels, avec leurs excès. Préface d’Isabelle Jespersen, en acrostiche.</p>'
+            '<p>Des poèmes écrits au plus près de ce qui était vécu, et laissés tels quels, avec leurs excès. Cinq d’entre eux sont devenus des chansons : leurs textes et les liens sont en fin de livre.</p>'
             f'<p class="site">delideal.art</p></section>')
 
 def epub_credits():
     return (f'<h1>Crédits</h1><hr class="fil"/><p>{esc(FRONT["title"])} — {esc(FRONT["subtitle"])}</p>'
             '<p>Textes de Delideal, écrits à partir de l’an 2000, publiés entre 2014 et 2023 sur poeme-france.com. '
-            'Préface d’Isabelle Jespersen.</p>'
+            'Le texte qui ferme le recueil est d’Isabelle Jespersen.</p>'
             f'<p>Édition numérique établie par l’auteur à partir du site <a href="{SITE}">delideal.art</a>, {MOIS} {ANNEE}.</p>'
             f'<p>© {ANNEE} Delideal. Tous droits réservés.</p>')
 
@@ -669,7 +641,7 @@ def cover_jpg(scratch, bordure=False):
             + ('.cadre{position:absolute;inset:0;border:4px solid #b9b2a6;pointer-events:none}' if bordure else '') +
             '</style></head><body><div class="c"><p class="a">Delideal</p>'
             f'<h1>Marcher<br>sur un fil</h1><div class="fil"></div><p class="st">Fragments de<br>sensibilité bipolaire</p></div>'
-            '<p class="pre">Poèmes · Préface d’Isabelle Jespersen</p><p class="site">delideal.art</p>'
+            '<p class="pre">Poèmes</p><p class="site">delideal.art</p>'
             + ('<div class="cadre"></div>' if bordure else '') + '</body></html>')
     src = scratch / "couverture.html"; src.write_text(html, encoding="utf-8")
     jpg = scratch / "couverture.jpg"
@@ -680,7 +652,7 @@ def cover_jpg(scratch, bordure=False):
     return jpg.read_bytes()
 
 def make_epub(scratch, amazon=True, bordure=False):
-    MODE["liens"] = True
+    MODE["liens"] = True; MODE["pdf"] = False
     MODE["amazon"] = amazon
     files = []   # (id, href, media-type, bytes, properties)
     spine = []
@@ -699,7 +671,7 @@ def make_epub(scratch, amazon=True, bordure=False):
     nav_items.append(("text/dedicace.xhtml", "Dédicace", []))
     spine.append("nav-xhtml")   # le sommaire, dans le flux, juste après la dédicace
     pref = "".join(f'<p class="acro"><b>{esc(l[0])}</b>{esc(l[1:])}</p>' for l in FRONT["preface"]["lines"])
-    add("text/preface.xhtml", xhtml("Préface", f'<section class="preface"><h1>Préface</h1><hr class="fil"/>{pref}<p class="signature">{esc(FRONT["preface"]["sign"])}</p></section>').encode())
+    add("text/preface.xhtml", xhtml("Préface", '<section class="preface"><h1>Préface</h1><hr class="fil"/><p class="a-venir">À venir.</p></section>').encode())
     nav_items.append(("text/preface.xhtml", "Préface", []))
     ouv = FRONT["ouverture"]
     add("text/ouverture.xhtml", xhtml("Exergue", '<section class="ouverture">' + f'<p class="citation">{esc(ouv[0])}</p>'
@@ -715,6 +687,12 @@ def make_epub(scratch, amazon=True, bordure=False):
             add(ph, xhtml(e["title"], f'<article class="poeme-page">{epub_poem(e)}</article>').encode())
             kids.append((ph, e["title"], []))
         nav_items.append((href, f'{P["num"]}. {P["title"]}', kids))
+    envt = FRONT.get("envoi_titre", "Neuf vers de mon grand amour passé")
+    add("text/envoi.xhtml", xhtml(envt, f'<section class="preface envoi"><h1>{esc(envt)}</h1><hr class="fil"/>{pref}<p class="signature">{esc(FRONT["preface"]["sign"])}</p></section>').encode())
+    nav_items.append(("text/envoi.xhtml", envt, []))
+    if FRONT.get("remerciements"):
+        add("text/remerciements.xhtml", xhtml("Remerciements", f'<section class="remerciements"><h1>Remerciements</h1><hr class="fil"/><p>{esc(FRONT["remerciements"])}</p></section>').encode())
+        nav_items.append(("text/remerciements.xhtml", "Remerciements", []))
     add("text/musiques.xhtml", xhtml("Les musiques", f'<section class="musiques">{epub_musiques()}</section>').encode())
     nav_items.append(("text/musiques.xhtml", "Les musiques", []))
     add("text/sources.xhtml", xhtml("Sources", f'<section class="sources"><h1>Sources</h1><hr class="fil"/>{epub_sources()}</section>').encode())
@@ -741,7 +719,7 @@ def make_epub(scratch, amazon=True, bordure=False):
            '<h1>Sommaire</h1><hr class="fil"/><nav epub:type="toc" id="toc">' + ol(nav_items, top=True) + '</nav>'
            '<nav epub:type="landmarks" hidden="hidden"><ol>'
            '<li><a epub:type="toc" href="nav.xhtml">Sommaire</a></li>'
-           '<li><a epub:type="bodymatter" href="text/preface.xhtml">Début de la lecture</a></li>'
+           '<li><a epub:type="bodymatter" href="text/ouverture.xhtml">Début de la lecture</a></li>'
            '</ol></nav></body></html>')
     add("nav.xhtml", nav.encode(), props="nav", in_spine=False)
     # Identifiant propre à chaque édition : Apple Books (et d'autres liseuses) considèrent deux EPUB

@@ -236,3 +236,4 @@ details.paroles .paroles-label{font-size:.78rem; letter-spacing:.14em; text-tran
 /* ligne de source sous les poèmes */
 p.source{font-size:.86rem; color:var(--muted); margin:1.6rem 0 0}
 p.source a{color:var(--muted)}
+.a-venir{font-style:italic; color:var(--muted)}
