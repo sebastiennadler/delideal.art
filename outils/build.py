@@ -23,7 +23,7 @@ NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", 
 # ("a-propos.html", "À propos") : page retirée du menu le 29/10/2026 à la demande de l'auteur, à réécrire par lui.
 PF_AUTEUR = "https://www.poeme-france.com/auteur/delideal/"
 TIPEEE = "https://fr.tipeee.com/delideal"
-AMAZON = ""   # fiche Amazon de l’EPUB : https://www.amazon.fr/dp/B0HPXCFGB5 (ASIN B0HPXCFGB5, en ligne du 31/10/2026 au 10/12/2026, 9,70 €) ; vide = dépublié, « à paraître » ; remettre l’adresse à la republication
+AMAZON = "https://www.amazon.fr/dp/B0HPXCFGB5"   # fiche Amazon de l’EPUB (ASIN B0HPXCFGB5, 9,70 €) ; v5 republiée le 10/12/2026 ; mettre "" pour afficher « à paraître »
 PRIX = "9,70 €"
 LIVRE_NUM = (f'Le recueil existe aussi en livre numérique, <a href="{AMAZON}" rel="noopener">sur Amazon</a>.' if AMAZON
              else 'Le recueil paraîtra bientôt en livre numérique, sur Amazon.')
