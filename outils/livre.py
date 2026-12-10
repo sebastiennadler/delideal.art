@@ -355,7 +355,25 @@ def chromium_pdf(html, scratch):
         pg.evaluate("document.fonts.ready")
         pg.pdf(path=str(pdf), prefer_css_page_size=True, print_background=True, outline=True, tagged=True)
         b.close()
-    return pdf.read_bytes()
+    return signets_corriges(pdf.read_bytes())
+
+def signets_corriges(data):
+    """Chromium double le libellé d'un signet quand le titre est le premier bloc de sa page
+    (« RemerciementsRemerciements ») : on remet le libellé simple, sans toucher au reste du PDF."""
+    import io, pikepdf
+    with pikepdf.open(io.BytesIO(data)) as doc:
+        n = 0
+        def visite(items):
+            nonlocal n
+            for it in items:
+                t = it.title
+                if t and len(t) % 2 == 0 and t[:len(t) // 2] == t[len(t) // 2:]:
+                    it.title = t[:len(t) // 2]; n += 1
+                visite(it.children)
+        with doc.open_outline() as ol:
+            visite(ol.root)
+        out = io.BytesIO(); doc.save(out)
+    return out.getvalue()
 
 def measure(pdf_bytes):
     """Retourne clé -> numéro de page (1-based) : signets pour les titres, texte pour dédicace/ouverture."""
