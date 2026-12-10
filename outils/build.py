@@ -23,8 +23,14 @@ NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", 
 # ("a-propos.html", "À propos") : page retirée du menu le 29/10/2026 à la demande de l'auteur, à réécrire par lui.
 PF_AUTEUR = "https://www.poeme-france.com/auteur/delideal/"
 TIPEEE = "https://fr.tipeee.com/delideal"
-AMAZON = "https://www.amazon.fr/dp/B0HPXCFGB5"   # fiche Amazon de l’EPUB, en ligne depuis le 31/10/2026 (ASIN B0HPXCFGB5) ; 9,70 € depuis le 9/12/2026
+AMAZON = ""   # fiche Amazon de l’EPUB : https://www.amazon.fr/dp/B0HPXCFGB5 (ASIN B0HPXCFGB5, en ligne du 31/10/2026 au 10/12/2026, 9,70 €) ; vide = dépublié, « à paraître » ; remettre l’adresse à la republication
 PRIX = "9,70 €"
+LIVRE_NUM = (f'Le recueil existe aussi en livre numérique, <a href="{AMAZON}" rel="noopener">sur Amazon</a>.' if AMAZON
+             else 'Le recueil paraîtra bientôt en livre numérique, sur Amazon.')
+LIVRE_NUM_LISEUSE = (f'Le recueil existe aussi en livre numérique, <a href="{AMAZON}" rel="noopener">sur Amazon</a>, pour ceux qui préfèrent le lire sur une liseuse.' if AMAZON
+                     else 'Le recueil paraîtra bientôt en livre numérique, sur Amazon, pour ceux qui préfèrent le lire sur une liseuse.')
+AVIS_AMAZON = (f'Laissez un avis <a href="{AMAZON}" rel="noopener">sur Amazon</a>, même en trois lignes : c’est ce qui rend un livre visible.' if AMAZON
+               else 'Quand le livre sera sur Amazon, laissez-y un avis, même en trois lignes : c’est ce qui rend un livre visible.')
 ARCHIVE = "https://web.archive.org/web/20250914075727/https://www.poeme-france.com/auteur/delideal/"
 
 HEAD = """<!DOCTYPE html>
@@ -102,7 +108,7 @@ def jsonld_livre():
          "contributor": {"@type": "Person", "name": "Isabelle Jespersen"},
          "isAccessibleForFree": True, "numberOfPages": pages_pdf("livre/marcher-sur-un-fil.pdf")}
     if AMAZON:
-        d["offers"] = {"@type": "Offer", "url": AMAZON, "price": "0.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"}
+        d["offers"] = {"@type": "Offer", "url": AMAZON, "price": "9.70", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"}
     return '<script type="application/ld+json">' + _json.dumps(d, ensure_ascii=False) + '</script>\n'
 
 def page(name, title, description, body, rel="", robots="index,follow", ogtype="website"):
@@ -239,13 +245,13 @@ def credits_page():
             f'les commentaires des lecteurs de l’époque : quarante-sept des quarante-neuf textes y étaient en ligne avant novembre 2022, c’est-à-dire avant que les outils d’écriture par intelligence artificielle existent pour le public. Sous chaque poème, une ligne donne sa date de première publication, le lien vers la page d’origine et le lien '
             f'vers sa copie conservée par Internet Archive.{ined}</p>',
             f'<p class="note">La première page de la liste de l’auteur sur poeme-france.com est conservée par Internet Archive depuis <a href="{ARCHIVE}" rel="noopener">septembre 2025</a> ; les pages des textes sont archivées depuis octobre 2026.</p>',
-            '<h2>Neuf vers</h2>', f'<p>Le texte qui ferme le recueil, « {esc(FRONT["envoi_titre"])} », un acrostiche, est d’Isabelle Jespersen. La préface, à venir, sera de Caroline Wartel, praticienne en psychothérapie et psychanalyste.</p>',
+            '<h2>Neuf vers</h2>', f'<p>Le texte qui ferme le recueil, « {esc(FRONT["envoi_titre"])} », un acrostiche, est d’Isabelle Jespersen.</p>',
             '<h2>Les musiques</h2>',
             '<p>Les chansons « Marcher sur un fil », « Ma Muse Onirique », « Méditations », « Âme rebelle » et « Délirusions » (2026) ont été produites avec des outils d’intelligence artificielle sur les textes de l’auteur, mot pour mot, à partir de consignes de style écrites par lui : ce sont des maquettes, présentées comme telles, en attendant de vrais artistes. '
             f'Elles sont diffusées sous le nom Delideal sur <a href="{CHAINE_YT}" rel="noopener">YouTube</a> et sur {PLATEFORMES}, et réunies avec leurs textes sur la page <a href="musique.html">Musique</a>. '
             'L’auteur a aussi chanté lui-même deux de ses poèmes et improvisé au piano ; ces enregistrements plus anciens ne sont pas mis en avant ici.</p>',
             '<h2>Le livre</h2>',
-            f'<p>Le recueil existe en PDF (à lire, à imprimer) sur <a href="le-livre.html">la page du livre</a>, et en EPUB <a href="{AMAZON}" rel="noopener">sur Amazon</a>.</p>']
+            f'<p>Le recueil existe en PDF (à lire, à imprimer) sur <a href="le-livre.html">la page du livre</a>' + (f', et en EPUB <a href="{AMAZON}" rel="noopener">sur Amazon</a>.</p>' if AMAZON else ' ; l’édition EPUB, sur Amazon, est à paraître.</p>')]
     return page("credits.html", "Crédits — Delideal", "Crédits des textes et des musiques de Delideal ; dates et sources de chaque texte.", "\n".join(body))
 
 def taille(path):
@@ -364,7 +370,7 @@ def cartes_html(rel=""):
     if AMAZON:
         epub = f'<a class="carte" href="{AMAZON}" rel="noopener"><strong>EPUB · {PRIX}</strong><span>Le recueil complet, avec les chansons · Kindle, liseuses et téléphones, sur Amazon</span></a>'
     else:
-        epub = '<span class="carte carte-attente"><strong>EPUB · 0,99 €</strong><span>Bientôt sur Amazon, pour Kindle, liseuses et téléphones</span></span>'
+        epub = f'<span class="carte carte-attente"><strong>EPUB · à paraître</strong><span>Nouvelle édition bientôt sur Amazon, pour Kindle, liseuses et téléphones · {PRIX}</span></span>'
     return (f'<div class="cartes">'
             f'<a class="carte" href="{rel}{pdf}"><strong>PDF à lire</strong><span>{n} pages, liens vers les chansons, les musiques et les sources · {taille(pdf)}</span></a>'
             f'<a class="carte" href="{rel}{imp}"><strong>PDF à imprimer</strong><span>Format A5, recto-verso, prêt pour l’impression · {taille(imp)}</span></a>'
@@ -374,9 +380,8 @@ def livre_page():
     pref = preface_html()
     body = [f'<h1 class="titre-fil">{esc(FRONT["title"])}</h1>', '<div class="fil" aria-hidden="true"></div>',
             f'<p class="sous-titre">{esc(FRONT["subtitle"])}</p>',
-            '<p>Des textes écrits depuis l’an 2000, publiés entre 2014 et 2023, rassemblés en six parties. Quasi tous ont été mis en ligne bien avant les outils d’écriture par intelligence artificielle : chaque poème porte sa date de première publication sur un site tiers, avec sa copie d’archive (voir les <a href="credits.html">crédits</a>). Il cherche un éditeur ; en attendant, il se lit ici en entier, se télécharge en PDF, et existe en EPUB pour liseuses, <a href="' + AMAZON + '" rel="noopener">sur Amazon</a>.</p>', cartes_html(),
+            '<p>Des textes écrits depuis l’an 2000, publiés entre 2014 et 2023, rassemblés en six parties. Quasi tous ont été mis en ligne bien avant les outils d’écriture par intelligence artificielle : chaque poème porte sa date de première publication sur un site tiers, avec sa copie d’archive (voir les <a href="credits.html">crédits</a>). Il cherche un éditeur ; en attendant, il se lit ici en entier, se télécharge en PDF, et ' + (f'existe en EPUB pour liseuses, <a href="{AMAZON}" rel="noopener">sur Amazon</a>.</p>' if AMAZON else 'paraîtra bientôt en EPUB pour liseuses, sur Amazon.</p>'), cartes_html(),
             '<section class="panel"><h2>Dédicace</h2>', f'<p class="dedicace">{esc(FRONT["dedicace"])}</p>', '</section>',
-            '<section class="panel"><h2>Préface</h2>', f'<p class="a-venir">À venir, de {esc(FRONT["prefacier"])}, {esc(FRONT["prefacier_qualite"])}.</p>', '</section>',
             '<section class="panel"><h2>Exergue</h2>']
     for l in FRONT["ouverture"]:
         body.append(f'<p class="citation">{esc(l)}</p>')
@@ -428,7 +433,7 @@ PAGES = {
 {cartes_html()}
 
 <h2>Soutenir</h2>
-<p>Ce site est gratuit et le restera : personne ne doit avoir à choisir entre lire et payer. Le recueil existe aussi en livre numérique, <a href="{AMAZON}" rel="noopener">sur Amazon</a>. Le site, le matériel pour la musique, les heures : tout cela a un coût, et le premier but est de rentrer dans mes frais. Si un seul poème vous a plu, un don d’un euro — le prix d’un café — me va très bien ; à partir de vingt euros, je vous envoie le livre imprimé et dédicacé, dès qu’il existe sur papier (cela peut prendre plusieurs mois). Vous pouvez aussi proposer de mettre ces textes en musique ou en images, ou simplement m’écrire.</p>
+<p>Ce site est gratuit et le restera : personne ne doit avoir à choisir entre lire et payer. {LIVRE_NUM} Le site, le matériel pour la musique, les heures : tout cela a un coût, et le premier but est de rentrer dans mes frais. Si un seul poème vous a plu, un don d’un euro — le prix d’un café — me va très bien ; à partir de vingt euros, je vous envoie le livre imprimé et dédicacé, dès qu’il existe sur papier (cela peut prendre plusieurs mois). Vous pouvez aussi proposer de mettre ces textes en musique ou en images, ou simplement m’écrire.</p>
 <p class="soutien"><a class="bouton" href="{TIPEEE}" rel="noopener">Soutenir sur Tipeee</a> <a href="soutenir.html">Éditeurs, musiciens, illustrateurs, vidéastes, contact</a></p>
 {partage_html(SITE, "Marcher sur un fil, les poèmes de Delideal", "Partager", "Ce site n’a ni publicité ni algorithme : il va de main en main. Si ces poèmes vous ont touché, envoyez-les à une personne.")}
 """),
@@ -451,9 +456,9 @@ PAGES = {
 <h2>Contribuer</h2>
 <p>Un don, ponctuel ou mensuel, sur Tipeee, plateforme française dédiée aux créateurs. Il sert à faire vivre ce site, à continuer d’écrire, et à réunir les moyens de publier le recueil <em>Marcher sur un fil</em> en vrai livre.</p>
 <p><a class="bouton" href="{TIPEEE}" rel="noopener">Soutenir Delideal sur Tipeee</a></p>
-<p>Le recueil existe aussi en livre numérique, <a href="{AMAZON}" rel="noopener">sur Amazon</a>, pour ceux qui préfèrent le lire sur une liseuse. Mais si vous l’avez lu ici et qu’un seul poème vous a plu, un don d’un euro — le prix d’un café — me va très bien : sur Tipeee, il m’arrive presque entier. À partir de vingt euros, je m’engage à envoyer le livre imprimé et dédicacé aux cinquante premières personnes, dès qu’il existe sur papier — ce qui peut prendre plusieurs mois ; au-delà, je ferai ce que je peux.</p>
+<p>{LIVRE_NUM_LISEUSE} Mais si vous l’avez lu ici et qu’un seul poème vous a plu, un don d’un euro — le prix d’un café — me va très bien : sur Tipeee, il m’arrive presque entier. À partir de vingt euros, je m’engage à envoyer le livre imprimé et dédicacé aux cinquante premières personnes, dès qu’il existe sur papier — ce qui peut prendre plusieurs mois ; au-delà, je ferai ce que je peux.</p>
 <h2>Faire boule de neige</h2>
-<p>Ce recueil n’a ni éditeur ni publicité : il ne circulera que si vous le faites circuler. Si un texte vous a touché, envoyez-le à une personne, une seule, en lui disant pourquoi. Partagez une chanson. Laissez un avis <a href="{AMAZON}" rel="noopener">sur Amazon</a>, même en trois lignes : c’est ce qui rend un livre visible. Parlez-en à un libraire, à un éditeur, à un musicien. Un poème qui passe de main en main, c’est déjà une édition.</p>
+<p>Ce recueil n’a ni éditeur ni publicité : il ne circulera que si vous le faites circuler. Si un texte vous a touché, envoyez-le à une personne, une seule, en lui disant pourquoi. Partagez une chanson. {AVIS_AMAZON} Parlez-en à un libraire, à un éditeur, à un musicien. Un poème qui passe de main en main, c’est déjà une édition.</p>
 <h2>Éditer</h2>
 <p>Je cherche une maison d’édition pour le recueil. Le manuscrit est prêt et se lit en entier sur ce site. Écrivez-moi : <a class="courriel" data-u="sebastien.nadler" data-d="gmail.com" href="#">sebastien.nadler [at] gmail.com</a>.</p>
 <h2>Mettre en musique</h2>

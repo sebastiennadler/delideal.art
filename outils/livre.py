@@ -30,7 +30,7 @@ FONT_FILES = {("400", "normal"): "eb-garamond-latin-400-normal.woff",
 ANNEE = datetime.date.today().year
 SITE = "https://delideal.art"
 TIPEEE = "https://fr.tipeee.com/delideal"
-MODE = {"liens": True, "amazon": False, "manuscrit": False, "editeur": None}   # editeur : dossier pour une maison d’édition (HTML de présentation, pas de préface)   # manuscrit : exemplaire à envoyer à un préfacier (préface et remerciements « à venir »)   # liens : actifs (écran, EPUB) ou non (imprimable) ; amazon : version vendue sur Amazon
+MODE = {"liens": True, "amazon": False, "manuscrit": False, "editeur": None}   # editeur : dossier pour une maison d’édition (HTML de présentation)   # manuscrit : exemplaire à envoyer à un préfacier (remerciements « à venir »)   # liens : actifs (écran, EPUB) ou non (imprimable) ; amazon : version vendue sur Amazon
 PRIX_AMAZON = ('<p>Ce livre se lit aussi gratuitement, en entier, sur delideal.art : personne ne doit avoir à choisir entre lire et payer. '
                'Le site, le matériel pour la musique, les heures : tout cela a un coût, et le premier but est de rentrer dans mes frais. '
                'Si un seul poème vous a plu, un don d’un euro sur Tipeee — le prix d’un café — me va très bien : il m’arrive presque entier. '
@@ -59,30 +59,33 @@ def sources_pdf_html():
             'quarante-sept des quarante-neuf textes y étaient en ligne avant novembre 2022, c’est-à-dire avant que les outils d’écriture par intelligence artificielle existent pour le public. '
             f'Sous chaque texte, une ligne donne sa date de première publication, sa page d’origine et sa copie conservée par Internet Archive.{mots}</p>'
             f'<p>Les mêmes dates et copies d’archive sont réunies sur {lien}.</p>'
-            + ('' if (MODE["manuscrit"] or MODE["editeur"]) else f'<p>Le texte qui ferme le recueil, « {esc(FRONT.get("envoi_titre", "Neuf vers de mon grand amour passé"))} », un acrostiche, est d’Isabelle Jespersen. La préface, à venir, sera de Caroline Wartel, praticienne en psychothérapie et psychanalyste.</p>'))
+            + ('' if (MODE["manuscrit"] or MODE["editeur"]) else f'<p>Le texte qui ferme le recueil, « {esc(FRONT.get("envoi_titre", "Neuf vers de mon grand amour passé"))} », un acrostiche, est d’Isabelle Jespersen.</p>'))
 
 COLOPHON_MANUSCRIT = (f'<p>{esc(FRONT["title"])} — {esc(FRONT["subtitle"])}</p>'
             '<p>Textes de Delideal, écrits à partir de l’an 2000, publiés entre 2014 et 2023 sur poeme-france.com.</p>'
-            f'<p>Manuscrit de travail, {MOIS} {ANNEE} : la préface est à venir.</p>'
+            f'<p>Manuscrit de travail, {MOIS} {ANNEE}.</p>'
             f'<p>© {ANNEE} Delideal. Tous droits réservés.</p>')
-A_VENIR = f'<p class="a-venir">À venir, de {esc(FRONT["prefacier"])}, {esc(FRONT["prefacier_qualite"])}.</p>'
+A_VENIR = '<p class="a-venir">À venir.</p>'
 COLOPHON_EDITEUR = (f'<p>{esc(FRONT["title"])} — {esc(FRONT["subtitle"])}</p>'
             '<p>Textes de Delideal, écrits à partir de l’an 2000, publiés entre 2014 et 2023 sur poeme-france.com.</p>'
-            f'<p>Dossier de présentation à l’intention des maisons d’édition, {MOIS} {ANNEE}. Texte intégral du recueil ; la préface, à venir, sera de {esc(FRONT["prefacier"])}, {esc(FRONT["prefacier_qualite"])}.</p>'
+            f'<p>Dossier de présentation à l’intention des maisons d’édition, {MOIS} {ANNEE}. Texte intégral du recueil.</p>'
             f'<p>© {ANNEE} Delideal. Tous droits réservés.</p>')
 
 def fin_html():
     if MODE["liens"]:
         soutien = (PRIX_AMAZON.replace('sur Tipeee', f'sur <a href="{TIPEEE}">Tipeee</a> ({TIPEEE.replace("https://", "")})')
                    .replace('sur delideal.art', f'sur <a href="{SITE}">delideal.art</a>'))
-        if not MODE.get("amazon"):
+        if MODE.get("amazon"):   # version vendue : pas d’appel au don, l’achat est déjà le soutien
+            soutien = (f'<p>Vous avez acheté ce livre : merci, c’est déjà un soutien. Il se lit aussi gratuitement, en entier, sur <a href="{SITE}">delideal.art</a> : '
+                       'personne ne doit avoir à choisir entre lire et payer. Lire, c’est déjà beaucoup.</p>')
+        else:
             soutien = soutien.replace('Ce livre se lit aussi gratuitement, en entier, sur', 'Ce livre se lit gratuitement, en entier, sur')
         return (soutien
                 + BOULE.replace('Laissez un avis sur Amazon, même en trois lignes. ', 'Laissez un avis sur Amazon, même en trois lignes. ' if MODE.get("amazon") else '')
                 + f'<p>Ce recueil cherche un éditeur. Vous pouvez aussi proposer à l’auteur de mettre un texte en musique, ou lui écrire : '
                 + (f'l’adresse est sur <a href="{SITE}/soutenir.html">delideal.art/soutenir.html</a>.</p>' if MODE.get("amazon")
                    else '<a href="mailto:sebastien.nadler@gmail.com">sebastien.nadler@gmail.com</a>.</p>')
-                + f'<p>Toutes les façons d’aider — un don, une maison d’édition, des musiciens, des illustrateurs, des vidéastes — sont réunies sur '
+                + '<p>Toutes les façons d’aider — ' + ('' if MODE.get("amazon") else 'un don, ') + 'une maison d’édition, des musiciens, des illustrateurs, des vidéastes — sont réunies sur '
                 f'<a href="{SITE}/soutenir.html">delideal.art/soutenir.html</a>.</p>'
                 f'<p>Les musiques : <a href="{SITE}/musique.html">delideal.art/musique.html</a>. Les dates, sources et copies d’archive : '
                 f'<a href="{SITE}/credits.html">delideal.art/credits.html</a>.</p>')
@@ -285,7 +288,7 @@ body.liens .sommaire a,body.liens .titre a{color:inherit}
 .musiques p{font-size:10.5pt}
 """
 
-RECTO = ["dedicace", "preface", "ouverture", "sommaire"] + [f"partie-{P['num']}" for P in PARTS] + ["envoi", "musiques"]
+RECTO = ["dedicace", "ouverture", "sommaire"] + [f"partie-{P['num']}" for P in PARTS] + ["envoi", "musiques"]
 
 ECRAN_CSS = "@page{margin:17mm 18mm 19mm 18mm} @page:left{margin:17mm 18mm 19mm 18mm}"
 
@@ -303,12 +306,9 @@ def book_html(numbers, blanks):
     if MODE["editeur"]:
         h.append(f'<section class="page presentation" id="presentation"><h1>Présentation</h1><div class="fil"></div>{MODE["editeur"]}</section>')
     h.append(blank("dedicace") + f'<section class="page dedicace"><p>{esc(FRONT["dedicace"])}</p></section>')
-    if not MODE["editeur"]:
-        h.append(blank("preface") + f'<section class="page preface-page" id="preface"><h1>Préface</h1><div class="fil"></div>{A_VENIR}</section>')
     h.append(blank("ouverture") + '<section class="page ouverture">' + "".join(f'<p class="citation">{esc(l)}</p>' for l in FRONT["ouverture"]) + '</section>')
     # sommaire
-    s = ['<section class="page sommaire"><h1>Sommaire</h1><div class="fil"></div><ol>'] + ([] if MODE["editeur"] else
-         [f'<li class="autre"><a href="#preface"><span class="t">Préface</span><span class="pts"></span><span class="n">{n("preface")}</span></a></li>'])
+    s = ['<section class="page sommaire"><h1>Sommaire</h1><div class="fil"></div><ol>']
     for P in PARTS:
         k = f'partie-{P["num"]}'
         s.append(f'<li class="part"><a href="#{k}"><span class="t">{P["num"]}. {esc(P["title"])}</span><span class="pts"></span><span class="n">{n(k)}</span></a></li>')
@@ -361,7 +361,7 @@ def measure(pdf_bytes):
     """Retourne clé -> numéro de page (1-based) : signets pour les titres, texte pour dédicace/ouverture."""
     from pypdf import PdfReader
     r = PdfReader(io.BytesIO(pdf_bytes))
-    expected = [("titre", FRONT["title"])] + ([("presentation", "Présentation")] if MODE["editeur"] else [("preface", "Préface")]) + [("sommaire", "Sommaire")]
+    expected = [("titre", FRONT["title"])] + ([("presentation", "Présentation")] if MODE["editeur"] else []) + [("sommaire", "Sommaire")]
     for P in PARTS:
         expected.append((f'partie-{P["num"]}', P["title"]))
         for e in P["poems"]:
@@ -395,7 +395,7 @@ def measure(pdf_bytes):
 def make_pdf(scratch, liens):
     MODE["liens"] = liens; MODE["pdf"] = True
     recto = [] if liens else RECTO          # écran : pas de pages blanches
-    order = ["titre"] + (["presentation"] if MODE["editeur"] else []) + ["dedicace"] + ([] if MODE["editeur"] else ["preface"]) + ["ouverture", "sommaire"]
+    order = ["titre"] + (["presentation"] if MODE["editeur"] else []) + ["dedicace", "ouverture", "sommaire"]
     for P in PARTS:
         order.append(f'partie-{P["num"]}'); order += [e["slug"] for e in P["poems"]]
     order += ["envoi", "remerciements", "musiques", "sources", "fin"]
@@ -439,7 +439,7 @@ def description():
             f"{B.NOMBRES.get(len(B.ALL), len(B.ALL))} textes écrits à partir de l’an 2000, rassemblés en six parties. {parties}\n\n"
             "Des poèmes écrits au plus près de ce qui était vécu — l’émerveillement, le désir, l’hôpital, la colère, puis un chemin — "
             "et laissés tels quels, avec leurs excès. Quasi tous ont été publiés en ligne entre 2014 et 2023, bien avant les outils d’écriture par intelligence artificielle. "
-            "Texte de clôture d’Isabelle Jespersen, en acrostiche ; préface à venir de Caroline Wartel, praticienne en psychothérapie et psychanalyste.\n\n"
+            "Texte de clôture d’Isabelle Jespersen, en acrostiche.\n\n"
             "Delideal est le nom d’artiste de l’auteur. Cinq de ces poèmes sont devenus des chansons, en écoute sur YouTube, Spotify, Deezer et les autres plateformes ; "
             "leurs textes complets et les liens sont en fin de livre. Les paroles sont les poèmes, intégralement de l’auteur ; la musique et la voix ont été produites avec un outil "
             "d’intelligence artificielle, sur ses consignes. Ce sont des maquettes : l’auteur cherche de vrais musiciens pour leur donner encore plus de vie. "
@@ -562,7 +562,7 @@ def epub_sources():
             f'de chaque texte et conserve les commentaires des lecteurs de l’époque.{mots.get(n_ined, f" {n_ined} textes sont inédits.")}</p>'
             '<p>La date de première publication de chaque texte, son adresse sur poeme-france.com et la copie conservée par '
             f'Internet Archive sont réunies sur <a href="{SITE}/credits.html">delideal.art/credits.html</a>.</p>'
-            f'<p>Le texte qui ferme le recueil, « {esc(FRONT.get("envoi_titre", "Neuf vers de mon grand amour passé"))} », un acrostiche, est d’Isabelle Jespersen. La préface, à venir, sera de Caroline Wartel, praticienne en psychothérapie et psychanalyste.</p>')
+            f'<p>Le texte qui ferme le recueil, « {esc(FRONT.get("envoi_titre", "Neuf vers de mon grand amour passé"))} », un acrostiche, est d’Isabelle Jespersen.</p>')
 
 def musiques_html(pdf=False):
     """Page « Les musiques » (PDF et EPUB) : les cinq chansons, chacune avec son écoute, son origine et ses paroles complètes."""
@@ -673,15 +673,13 @@ def make_epub(scratch, amazon=True, bordure=False):
         return href
     add("style.css", EPUB_CSS.encode(), "text/css", in_spine=False)
     add("couverture.jpg", cover_jpg(scratch, bordure), "image/jpeg", props="cover-image", in_spine=False)
-    # page de titre, dédicace, sommaire, préface, ouverture
+    # page de titre, dédicace, sommaire, ouverture
     add("text/titre.xhtml", xhtml(FRONT["title"], f'<section class="titre"><p class="auteur">Delideal</p><h1>{esc(FRONT["title"])}</h1><hr class="fil"/>'
                                                  f'<p class="st">{esc(FRONT["subtitle"])}</p><p class="site">delideal.art</p></section>').encode())
     add("text/dedicace.xhtml", xhtml("Dédicace", f'<section class="dedicace"><p>{esc(FRONT["dedicace"])}</p></section>').encode())
     nav_items.append(("text/dedicace.xhtml", "Dédicace", []))
     spine.append("nav-xhtml")   # le sommaire, dans le flux, juste après la dédicace
     pref = "".join(f'<p class="acro"><b>{esc(l[0])}</b>{esc(l[1:])}</p>' for l in FRONT["preface"]["lines"])
-    add("text/preface.xhtml", xhtml("Préface", f'<section class="preface"><h1>Préface</h1><hr class="fil"/><p class="a-venir">À venir, de {esc(FRONT["prefacier"])}, {esc(FRONT["prefacier_qualite"])}.</p></section>').encode())
-    nav_items.append(("text/preface.xhtml", "Préface", []))
     ouv = FRONT["ouverture"]
     add("text/ouverture.xhtml", xhtml("Exergue", '<section class="ouverture">' + f'<p class="citation">{esc(ouv[0])}</p>'
                                       + "".join(f'<p class="citation-source">{esc(l.lstrip("- ").strip())}</p>' for l in ouv[1:]) + '</section>').encode())
@@ -822,8 +820,8 @@ def check_epub(data):
 def fiche_editeur():
     n = len(B.ALL)
     return (f'<p><b>Le livre.</b> {esc(FRONT["title"])} — {esc(FRONT["subtitle"])}. {B.NOMBRES.get(n, n).capitalize()} textes (poèmes, proses, une pièce en actes) écrits à partir de l’an 2000, '
-            'rassemblés en six parties ; environ 130 pages au format A5, sans illustration. Préface à venir de '
-            f'{esc(FRONT["prefacier"])}, {esc(FRONT["prefacier_qualite"])} ; texte de clôture d’Isabelle Jespersen.</p>'
+            'rassemblés en six parties ; environ 130 pages au format A5, sans illustration. '
+            'Texte de clôture d’Isabelle Jespersen.</p>'
             '<p><b>Authenticité.</b> Quarante-sept des quarante-neuf textes ont été publiés sur poeme-france.com entre 2014 et 2023, chacun à une date fixée par ce site tiers '
             'et conservé par Internet Archive : ils sont antérieurs aux outils d’écriture par intelligence artificielle. Les introductions de parties ont été rédigées avec un tel outil, sur la matière de l’auteur, et validées par lui.</p>'
             '<p><b>Ce qui existe déjà.</b> Le recueil se lit librement sur delideal.art ; une édition numérique autoéditée est en vente sur Amazon (Kindle) depuis octobre 2026. '
@@ -852,14 +850,14 @@ def main():
         global FICHE_EDITEUR; FICHE_EDITEUR = fiche_editeur()
         pdf, npages = make_pdf(scratch, liens=True)
         dest.write_bytes(pdf)
-        print(f"  {dest} : {npages} pages, {len(pdf) / 1e6:.2f} Mo (dossier éditeur, sans préface)")
+        print(f"  {dest} : {npages} pages, {len(pdf) / 1e6:.2f} Mo (dossier éditeur)")
         return
     if "--manuscrit" in sys.argv:
         dest = Path(sys.argv[sys.argv.index("--manuscrit") + 1])
         MODE["manuscrit"] = True
         pdf, npages = make_pdf(scratch, liens=True)
         dest.write_bytes(pdf)
-        print(f"  {dest} : {npages} pages, {len(pdf) / 1e6:.2f} Mo (manuscrit, préface à venir)")
+        print(f"  {dest} : {npages} pages, {len(pdf) / 1e6:.2f} Mo (manuscrit)")
         return
     print("PDF écran (liens actifs)…")
     pdf, npages = make_pdf(scratch, liens=True)
