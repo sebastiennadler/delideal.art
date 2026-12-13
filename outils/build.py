@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261213j"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261213k"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]
@@ -139,7 +139,9 @@ def jsonld_chansons():
         if mq.get("yt"): rec["sameAs"] = mq["yt"]
         if _duree_iso(mq.get("duree")): rec["duration"] = _duree_iso(mq["duree"])
         items.append({"@type": "ListItem", "position": i, "item": rec})
-    return _ld({"@context": "https://schema.org", "@type": "ItemList", "name": "Chansons de Delideal", "itemListElement": items})
+    return _ld({"@context": "https://schema.org", "@type": "MusicAlbum", "name": "Marcher sur un fil", "byArtist": {"@type": "MusicGroup", "name": "Delideal", "url": SITE + "/"},
+                "inLanguage": "fr", "url": SITE + "/musique.html", "numTracks": len(items), "isBasedOn": {"@type": "Book", "name": FRONT["title"], "url": SITE + "/le-livre.html"},
+                "track": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}})
 
 def jsonld_poeme(P, e):
     d = {"@context": "https://schema.org", "@type": "CreativeWork", "additionalType": "Poem", "name": e["title"], "genre": "Poésie", "inLanguage": "fr",
@@ -356,7 +358,7 @@ def chanson_bloc(slug, titre, etiquette, ecoute, origine, paroles_html=None, ren
     if audio:
         h.append(f'<audio controls preload="none" src="{audio}" style="width:100%; margin:.4rem 0 .6rem">Votre navigateur ne lit pas l’audio : <a href="{audio}">télécharger le mp3</a>.</audio>')
     for v in (versions or []):
-        h.append(f'<p class="chanson-meta"><strong>Autre version : {esc(v["label"])}</strong>' + (f' ({esc(v["duree"])})' if v.get("duree") else "") + ', à écouter ici.'
+        h.append(f'<p class="chanson-meta"><strong>Autre version : {esc(v["label"])}</strong>' + (f' ({esc(v["duree"])})' if v.get("duree") else "") + ', à écouter ici' + (f' ou <a href="{v["yt"]}" rel="noopener">sur YouTube</a>' if v.get("yt") else "") + '.'
                  + (f' La première est chantée par une {esc(principale)}.' if principale else "") + ' Laquelle préférez-vous ? <a href="index.html#votre-avis">Donnez votre avis</a>.</p>'
                  f'<audio controls preload="none" src="{v["mp3"]}" style="width:100%; margin:.2rem 0 .6rem">Votre navigateur ne lit pas l’audio : <a href="{v["mp3"]}">télécharger le mp3</a>.</audio>')
     if note:
@@ -373,10 +375,11 @@ def musique_blocs():
     def lien(sl):
         e = by.get(sl); return f'<a href="poemes/{sl}.html">{esc(e["title"])}</a>' if e else esc(sl)
     yt = lambda u, t="écouter sur YouTube": f'<a href="{u}" rel="noopener">{t}</a>'
-    out = [f'<p>{NOMBRES_MIN.get(len(MAQUETTES), len(MAQUETTES))} de mes textes sont devenus des chansons. Elles sont sur <a href="{CHAINE_YT}" rel="noopener">ma chaîne YouTube</a> et, sous le nom Delideal, sur {PLATEFORMES} ; les plus récentes s’écoutent d’abord ici, le temps qu’elles arrivent sur les plateformes. '
+    out = [f'<p>{NOMBRES_MIN.get(len(MAQUETTES), len(MAQUETTES))} de mes textes sont devenus des chansons. Elles forment un même album, « Marcher sur un fil », né du recueil du même nom. Cinq sont déjà en vente et en écoute, sous le nom Delideal, sur {PLATEFORMES} ; les plus récentes s’écoutent d’abord ici et sur <a href="{CHAINE_YT}" rel="noopener">ma chaîne YouTube</a>. '
            'Les paroles sont mes poèmes, mot pour mot, parfois deux ou trois textes assemblés ; la musique et la voix ont été produites avec un outil d’intelligence artificielle, '
            'à partir de consignes de style écrites par moi. Ce sont des maquettes, abouties mais des maquettes : ce que j’espère, c’est que de vrais artistes, musiciennes et musiciens, '
            'chanteuses et chanteurs, s’emparent un jour de ces textes pour les jouer et les chanter. Si l’un d’eux vous parle, <a href="contact.html">écrivez-moi</a>.</p>'
+           f'<p class="note">Pour ne pas manquer la suivante : <a href="{CHAINE_YT}?sub_confirmation=1" rel="noopener">s’abonner à la chaîne YouTube</a>.</p>'
            '<p class="note">En bas de page, deux enregistrements plus anciens, joués par moi, sans IA.</p>']
     for mq in MAQUETTES:
         n = len(mq["sources"])
@@ -388,6 +391,7 @@ def musique_blocs():
         ici = "à écouter ici" + (f' ({mq["duree"]})' if mq.get("duree") else "")
         ecoute = (ici + " · " + yt(mq["yt"], "voir la vidéo sur YouTube")) if (lecteur and mq.get("yt")) else (yt(mq["yt"]) if mq.get("yt") else ici)
         if mq.get("genre"): ecoute = f'{esc(mq["genre"])} · {ecoute}'
+        if mq.get("plateformes"): ecoute += " · en vente et en écoute sur les plateformes"
         out.append(chanson_bloc(mq["slug"], mq["title"], 'Maquette <span class="etiquette">musique IA</span>', ecoute, origine, paroles_html=paroles, note=note, audio=lecteur, versions=mq.get("versions"), principale=mq.get("version_principale")))
     enregs = R.get("enregistrements_auteur", [])
     if enregs:
@@ -536,9 +540,9 @@ def accueil_v2(rel="../", avis=False):
 
 <section class="v2-bloc">
   <h2>Les chansons</h2>
-  <p class="v2-chapo">Les paroles sont mes poèmes, mot pour mot. La musique et la voix ont été produites avec un outil d’intelligence artificielle, sur mes consignes : ce sont des maquettes, en attendant de vrais artistes.</p>
+  <p class="v2-chapo">Ces chansons forment un même album, « Marcher sur un fil », né du recueil. Les paroles sont mes poèmes, mot pour mot. La musique et la voix ont été produites avec un outil d’intelligence artificielle, sur mes consignes : ce sont des maquettes, en attendant de vrais artistes.</p>
   <div class="v2-chansons">{chansons}</div>
-  <p class="v2-entrees">Par l’auteur, sans IA : {enregs}.</p>
+  <p class="v2-entrees">Par l’auteur, sans IA : {enregs}. Pour ne pas manquer la suivante : <a href="{CHAINE_YT}?sub_confirmation=1" rel="noopener">s’abonner à la chaîne YouTube</a>.</p>
 </section>
 
 {AVIS}
