@@ -448,7 +448,12 @@
        "mais le vrai sens de la vie."
       ]
      ],
-     "src": "prose"
+     "src": "prose",
+     "music": {
+      "kind": "ia",
+      "label": "Chanson « Oulà… », composée à partir de ce texte et de quelques vers d’« Animal »",
+      "chanson": "oula"
+     }
     },
     {
      "title": "Concerto pour Hall de Gare",
@@ -4760,6 +4765,95 @@
    "genre": "rock alternatif, punk",
    "date": "2026-12",
    "lecteur": true
+  },
+  {
+   "slug": "oula",
+   "title": "Oulà…",
+   "mp3": "audio/oula.mp3",
+   "duree": "3 min 29",
+   "sources": [
+    "oula",
+    "animal"
+   ],
+   "note": "Texte composé à partir de « Oulà … » et de quelques vers d’« Animal ».",
+   "date": "2026-12",
+   "lecteur": true,
+   "paroles": [
+    {
+     "label": "Couplet 1",
+     "lines": [
+      "Ulla me sourit, et je redeviens vivant.",
+      "Des petites fossettes se forment et creusent ses joues.",
+      "Un abîme, un gouffre, un vertige enivrant.",
+      "J’y plonge et dévore avec délice ses sublimes vingt ans."
+     ]
+    },
+    {
+     "label": "Refrain",
+     "lines": [
+      "Ulla danse pour moi. La vie transparaît dans ses mouvements.",
+      "Des rayons d’étoiles jaillissent de ses yeux et me parcourent jusqu’au fond des os.",
+      "Je suis transformé, purifié ; je me retrouve enfant."
+     ]
+    },
+    {
+     "label": "Couplet 2",
+     "lines": [
+      "Ulla m’embrasse d’un goût salé et métallique.",
+      "Sa langue est un aimant de velours.",
+      "Comme de la coke, ses lèvres enflamment mes sens et je ressens le tic-tac de son cœur,",
+      "qui résonne aussi entre mes côtes."
+     ]
+    },
+    {
+     "label": "Refrain",
+     "lines": [
+      "Ulla danse pour moi. La vie transparaît dans ses mouvements.",
+      "Des rayons d’étoiles jaillissent de ses yeux et me parcourent jusqu’au fond des os.",
+      "Je suis transformé, purifié ; je me retrouve enfant."
+     ]
+    },
+    {
+     "label": "Couplet 3",
+     "lines": [
+      "Ulla m’enserre, et je me sens comme une éponge",
+      "trop gonflée d’ennui et d’hypocrisie.",
+      "Le fiel s’écoule. Une libération : quelques larmes purificatrices, et je songe",
+      "que j’ai touché la vie cette nuit et accédé au ciel.",
+      "Revenu de cette aventure, je comprends, avec effroi, le sens de « paradis ».",
+      "Habitudes, fidélité, artificielle moralité pour nous tenir :",
+      "une contention des impulsions, un habit à revêtir",
+      "pour oublier la vraie nature, animale et sensible, de la vie."
+     ]
+    },
+    {
+     "label": "Pont",
+     "lines": [
+      "Dans ma tête, j’enferme des cris.",
+      "Des cris de plaisir et des cris de rage",
+      "rêvés, il y a longtemps,",
+      "par un adolescent,",
+      "trop timide et trop sage."
+     ]
+    },
+    {
+     "label": "Refrain",
+     "lines": [
+      "Ulla danse pour moi. La vie transparaît dans ses mouvements.",
+      "Des rayons d’étoiles jaillissent de ses yeux et me parcourent jusqu’au fond des os.",
+      "Je suis transformé, purifié ; je me retrouve enfant."
+     ]
+    },
+    {
+     "label": "Final",
+     "lines": [
+      "Ulla, c’est une promesse, un détonateur.",
+      "En moi, il y a une bombe qui me fait peur.",
+      "Ce n’est pas une maladie,",
+      "mais le vrai sens de la vie."
+     ]
+    }
+   ]
   },
   {
    "slug": "marcher-sur-un-fil",

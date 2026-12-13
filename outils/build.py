@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261213e"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261213f"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]
@@ -432,7 +432,7 @@ first = ALL[0][1]
 TITRE = [e for _, e in ALL if e["slug"] == "marcher-sur-un-fil"][0]
 
 # ---------------------------------------------------------------- maquette du nouvel accueil (aperçu, non référencé)
-GENRES = {"le-lac-en-hiver": "chanson", "nuit-divresse": "rock", "marcher-sur-un-fil": "rap", "ma-muse-onirique": "musique du monde",
+GENRES = {"oula": "chanson", "le-lac-en-hiver": "chanson", "nuit-divresse": "rock", "marcher-sur-un-fil": "rap", "ma-muse-onirique": "musique du monde",
           "meditations": "méditation", "ame-rebelle": "punk", "delirusion": "opérette romantique"}
 
 def accueil_v2(rel="../"):
