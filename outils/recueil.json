@@ -255,7 +255,12 @@
        "trop timide et trop sage."
       ]
      ],
-     "src": "pf"
+     "src": "pf",
+     "music": {
+      "kind": "ia",
+      "label": "Chanson « Nuit d’ivresse », composée à partir de deux textes : « Animal » et « Nuit d’Ivresse »",
+      "chanson": "nuit-divresse"
+     }
     },
     {
      "title": "Nuit d’Ivresse",
@@ -345,7 +350,12 @@
        "Suis-je déjà mort ?"
       ]
      ],
-     "src": "aligné"
+     "src": "aligné",
+     "music": {
+      "kind": "ia",
+      "label": "Chanson « Nuit d’ivresse », composée à partir de deux textes : « Animal » et « Nuit d’Ivresse »",
+      "chanson": "nuit-divresse"
+     }
     },
     {
      "title": "Oulà …",
@@ -487,7 +497,14 @@
       ]
      ],
      "src": "aligné",
-     "corroboration": "La chanson tirée de ce texte a été mise en ligne sur YouTube en 2015 (la date est affichée par YouTube) : une seconde source indépendante pour sa date."
+     "corroboration": "La chanson tirée de ce texte a été mise en ligne sur YouTube en 2015 (la date est affichée par YouTube) : une seconde source indépendante pour sa date.",
+     "music": {
+      "kind": "piano",
+      "yt": "https://www.youtube.com/watch?v=gunECfrHhX0",
+      "mp3": "audio/concerto-pour-hall-de-gare.mp3",
+      "label": "Improvisation au piano, jouée et chantée par l’auteur (2015)",
+      "chanson": "concerto-pour-hall-de-gare"
+     }
     },
     {
      "title": "Une perle",
@@ -2118,7 +2135,7 @@
        "Et le pire, c’est le blanc,",
        "quand le soleil brille trop fort :",
        "sur la neige, son reflet aveuglant -",
-       "ô mes yeux ! Dans le noir pleure mon sort."
+       "ô mes yeux ! Dans le noir pleurent mon sort."
       ],
       [
        "Parfois une vision laisse mon cœur palpitant :",
@@ -2127,7 +2144,12 @@
        "ou alors du chemin vers ma dernière place."
       ]
      ],
-     "src": "pf"
+     "src": "pf",
+     "music": {
+      "kind": "ia",
+      "label": "Chanson « Le Lac en Hiver », composée à partir de trois textes : « Miroir brisé », « Un Trou dans la Glace » et « Rêve banal »",
+      "chanson": "le-lac-en-hiver"
+     }
     },
     {
      "title": "Lorsque je fuis à l’ombre du miroir",
@@ -2227,7 +2249,12 @@
        "dans son fort d’indolence et d’ennui."
       ]
      ],
-     "src": "pf"
+     "src": "pf",
+     "music": {
+      "kind": "ia",
+      "label": "Chanson « Le Lac en Hiver », composée à partir de trois textes : « Miroir brisé », « Un Trou dans la Glace » et « Rêve banal »",
+      "chanson": "le-lac-en-hiver"
+     }
     },
     {
      "title": "Marcher sur un fil",
@@ -2495,7 +2522,12 @@
        "les déraisons ont goût amer."
       ]
      ],
-     "src": "pf"
+     "src": "pf",
+     "music": {
+      "kind": "ia",
+      "label": "Chanson « Le Lac en Hiver », composée à partir de trois textes : « Miroir brisé », « Un Trou dans la Glace » et « Rêve banal »",
+      "chanson": "le-lac-en-hiver"
+     }
     },
     {
      "title": "Civilisé ?",
@@ -4406,6 +4438,318 @@
  ],
  "maquettes": [
   {
+   "slug": "le-lac-en-hiver",
+   "title": "Le Lac en Hiver",
+   "mp3": "audio/le-lac-en-hiver.mp3",
+   "duree": "5 min 32",
+   "sources": [
+    "miroir-brise",
+    "un-trou-dans-la-glace",
+    "reve-banal"
+   ],
+   "paroles": [
+    {
+     "label": "Strophe 1",
+     "lines": [
+      "Le monstre en moi s’effraie",
+      "d’apercevoir son reflet.",
+      "L’idée de suicide gagne,",
+      "lucidité qui l’accompagne.",
+      "Mes dix calmants dissipent le brouillard :",
+      "un visage apeuré émerge de la brume,",
+      "c’est un enfant à l’école battu -",
+      "le début de mes espoirs déçus.",
+      "Et l’innocence, consumée dans l’amertume,",
+      "le maquille des traits d’un aigri vieillard."
+     ]
+    },
+    {
+     "label": "Strophe 2",
+     "lines": [
+      "Je voudrais une vie juste et sans fard,",
+      "mais la haine est une douce putain",
+      "née de la souffrance d’un gamin.",
+      "On la jette au visage du social.",
+      "Éconduite, nous revient la fatale :",
+      "une amante démente qui ne rêve que du noir.",
+      "Et un jour, les yeux tout injectés de sang,",
+      "on se dit : aujourd’hui, c’est bien moi le méchant.",
+      "Et l’on brise son destin pour venger l’innocent ;",
+      "ou l’on se fait crétin pour ne voir ses tourments."
+     ]
+    },
+    {
+     "label": "Refrain",
+     "lines": [
+      "Je regardais, un soir d’étoiles,",
+      "vers l’autre rive : rêve d’idéal",
+      "qui m’éclairait comme un fanal !",
+      "Il m’éblouit - c’en fut fatal…"
+     ]
+    },
+    {
+     "label": "Strophe 3",
+     "lines": [
+      "Risperdal, ô toi belle saloperie,",
+      "empoisonne la succube qui me fait roi !",
+      "Je te l’offre - oui, son cœur est à toi.",
+      "Prends soin d’elle, c’est un peu toute ma vie :",
+      "né d’une mère trop fragile pour se jouer de sa folie,",
+      "et d’un père dévasté, moquant même jusqu’à son doux génie.",
+      "Apprends-lui à sourire du mépris.",
+      "Et répare ce miroir brisé,",
+      "cette image de mon moi déformé.",
+      "Mais surtout ne lui ôte pas la vie !"
+     ]
+    },
+    {
+     "label": "Strophe 4",
+     "lines": [
+      "Oui, ce mal j’aime encore aujourd’hui ;",
+      "cette muraille qui m’a tant isolé",
+      "est devenue comme ma carapace.",
+      "Il se peut que sans elle je trépasse.",
+      "Sache qu’elle m’a aussi protégé",
+      "dans son fort d’indolence et d’ennui."
+     ]
+    },
+    {
+     "label": "Refrain",
+     "lines": [
+      "Oui, j’ai bien cru à mon destin",
+      "et je l’ai bu comme du bon vin,",
+      "la douce ivresse d’une putain",
+      "qui baise et blesse de son dessein."
+     ]
+    },
+    {
+     "label": "Strophe 5",
+     "lines": [
+      "Partir, vers le pire,",
+      "pour oublier le passé.",
+      "Partir, vers le néant,",
+      "pour oublier mon présent.",
+      "L’avenir s’est figé.",
+      "Tristement, je m’y mire."
+     ]
+    },
+    {
+     "label": "Strophe 6",
+     "lines": [
+      "C’est un lac en hiver.",
+      "C’est la honte de mon père.",
+      "Le printemps n’est pas venu,",
+      "comme un espoir déçu.",
+      "On rêvait d’un été,",
+      "un miroir d’eau nacrée.",
+      "La sérénité de l’innocence",
+      "s’est perdue dans mon enfance.",
+      "J’ai vécu mon automne -",
+      "trente ans, avant l’heure pour un homme.",
+      "Mon bateau est parti",
+      "s’échouer sur la rive.",
+      "La tempête : ma famille, sa folie ;",
+      "a précipité sa dérive."
+     ]
+    },
+    {
+     "label": "Refrain",
+     "lines": [
+      "Ô toi bonheur, facile, docile,",
+      "qui se vendrait d’un battement de cil -",
+      "mais tu nous pompes jusqu’à la moelle",
+      "ce qu’il nous reste de force vitale."
+     ]
+    },
+    {
+     "label": "Strophe 7",
+     "lines": [
+      "Une eau claire : mon futur ;",
+      "a été prise par son froid.",
+      "S’y reflétait le ciel :",
+      "la douceur de l’éternel.",
+      "Mon sang glacé d’effroi,",
+      "je ne rêve plus que d’impur.",
+      "Il y a des rires qui résonnent :",
+      "d’agiles patineurs fanfaronnent.",
+      "On me prédisait tant d’exploits.",
+      "Mes parents ne rêvaient que de moi.",
+      "Maintenant, je m’étale sur la glace.",
+      "Puis je rampe, comme le phoque se déplace.",
+      "Et le pire, c’est le blanc,",
+      "quand le soleil brille trop fort :",
+      "sur la neige, son reflet aveuglant -",
+      "ô mes yeux ! Dans le noir pleurent mon sort."
+     ]
+    },
+    {
+     "label": "Refrain",
+     "lines": [
+      "L’âme n’a que faire des illusions.",
+      "Pour que nous porte notre passion,",
+      "il faut combattre sur cette Terre :",
+      "les déraisons ont goût amer."
+     ]
+    },
+    {
+     "label": "Strophe 8",
+     "lines": [
+      "Parfois une vision laisse mon cœur palpitant :",
+      "un mirage, comme un trou dans la glace.",
+      "Je ne sais s’il s’agit du début du printemps",
+      "ou alors du chemin vers ma dernière place."
+     ]
+    }
+   ],
+   "note": "Texte composé à partir de « Miroir brisé », « Un Trou dans la Glace » et « Rêve banal » : les strophes des deux premiers, le troisième en refrain.",
+   "genre": "chanson",
+   "date": "2026-12"
+  },
+  {
+   "slug": "nuit-divresse",
+   "title": "Nuit d’ivresse",
+   "mp3": "audio/nuit-divresse.mp3",
+   "duree": "4 min 37",
+   "sources": [
+    "animal",
+    "nuit-divresse"
+   ],
+   "paroles": [
+    {
+     "label": "Verse 1",
+     "lines": [
+      "Quand l’instinct s’éveille et me transforme,",
+      "gonflé d’alcool et d’un désir hypnotique ;",
+      "ces corps dansants et la musique :",
+      "les plaisirs polis m’apparaissent mornes.",
+      "Dans mes songes, ces filles sont nues et frissonnent,",
+      "parcourues de soubresauts frénétiques.",
+      "Je cherche cette passion extatique",
+      "pour oublier ce silence qui résonne."
+     ]
+    },
+    {
+     "label": "Verse 2",
+     "lines": [
+      "L’assourdissante mélodie",
+      "des petits pas feutrés et pragmatiques,",
+      "Sur le chemin d’un idéal familial et moral, hypothétique.",
+      "Dans ma tête, j’enferme des cris.",
+      "Des cris de plaisir et des cris de rage",
+      "rêvés, il y a longtemps,",
+      "par un adolescent,",
+      "trop timide et trop sage."
+     ]
+    },
+    {
+     "label": "Chorus",
+     "lines": [
+      "Nuit d’ivresse où l’on dansait,",
+      "des yeux globuleux nous scrutaient,",
+      "et tout le bar nous jalousait",
+      "à nous foutre du malheur",
+      "et puis même du bonheur.",
+      "Une nuit pour toujours,",
+      "un amour de quelques jours",
+      "s’était blotti contre mon corps."
+     ]
+    },
+    {
+     "label": "Verse 3",
+     "lines": [
+      "Pour ce corps, je vends mon âme,",
+      "le diable me mord, les anges se pâment,",
+      "et elle se montre sans aucune honte -",
+      "privilège de diablesse, ou caste des déesses.",
+      "Le soleil ne brille que pour lui brûler les ailes.",
+      "Elle se crame dans un caveau,",
+      "se saoule, boit au goulot :",
+      "c’est une folle, qui est belle -",
+      "un génie de la vie et de l’envie."
+     ]
+    },
+    {
+     "label": "Chorus",
+     "lines": [
+      "Nuit d’ivresse où l’on dansait,",
+      "des yeux globuleux nous scrutaient,",
+      "et tout le bar nous jalousait",
+      "à nous foutre du malheur",
+      "et puis même du bonheur.",
+      "Une nuit pour toujours,",
+      "un amour de quelques jours",
+      "s’était blotti contre mon corps."
+     ]
+    },
+    {
+     "label": "Verse 4",
+     "lines": [
+      "Et puis cette douce soirée",
+      "où j’ai bu comme Bacchus",
+      "pour faire rire ma Vénus,",
+      "et j’ai acheté toutes les fleurs",
+      "de ce petit Indien, offusqué",
+      "de me voir perdre la pesanteur.",
+      "Pour le mépris d’une ivresse,",
+      "et rire à faire de l’ombre à Hadès.",
+      "Fallait jouer au fou ;",
+      "j’étais, cette nuit, le plus casse-cou.",
+      "Un piercing sur sa langue me pique :",
+      "elle avait un goût de fleur métallique."
+     ]
+    },
+    {
+     "label": "Chorus",
+     "lines": [
+      "Nuit d’ivresse où l’on dansait,",
+      "des yeux globuleux nous scrutaient,",
+      "et tout le bar nous jalousait",
+      "à nous foutre du malheur",
+      "et puis même du bonheur.",
+      "Une nuit pour toujours,",
+      "un amour de quelques jours",
+      "s’était blotti contre mon corps."
+     ]
+    },
+    {
+     "label": "Bridge",
+     "lines": [
+      "Je suis rangé… et je m’ennuie",
+      "de ces soirées sans contrainte,",
+      "et mon aliénation qui m’éreinte.",
+      "Souvenirs de paradis artificiels",
+      "où l’enfer m’est promis",
+      "et pourtant je planais jusqu’au ciel."
+     ]
+    },
+    {
+     "label": "Chorus",
+     "lines": [
+      "Nuit d’ivresse où l’on dansait,",
+      "des yeux globuleux nous scrutaient,",
+      "et tout le bar nous jalousait",
+      "à nous foutre du malheur",
+      "et puis même du bonheur.",
+      "Une nuit pour toujours,",
+      "un amour de quelques jours",
+      "s’était blotti contre mon corps."
+     ]
+    },
+    {
+     "label": "Outro",
+     "lines": [
+      "à jamais respirer",
+      "le vent de la liberté,",
+      "être un doux animal,",
+      "fébrile devant une femme fatale."
+     ]
+    }
+   ],
+   "note": "Texte composé à partir de « Animal » et « Nuit d’Ivresse ».",
+   "genre": "rock alternatif, punk",
+   "date": "2026-12"
+  },
+  {
    "slug": "marcher-sur-un-fil",
    "title": "Marcher sur un fil",
    "yt": "https://www.youtube.com/watch?v=EJr4KC2jq6E",
@@ -4948,12 +5292,19 @@
    "label": "Chanson de l’auteur",
    "yt2": "https://www.youtube.com/watch?v=oufArkLT7kM",
    "label2": "Version acoustique"
-  },
-  "concerto-pour-hall-de-gare": {
-   "kind": "piano",
+  }
+ },
+ "enregistrements_auteur": [
+  {
+   "slug": "concerto-pour-hall-de-gare",
+   "title": "Concerto pour Hall de Gare",
    "mp3": "audio/concerto-pour-hall-de-gare.mp3",
    "yt": "https://www.youtube.com/watch?v=gunECfrHhX0",
-   "label": "Improvisation au piano, jouée par l’auteur"
+   "sources": [
+    "concerto-pour-hall-de-gare"
+   ],
+   "annee": "2015",
+   "label": "Improvisation au piano, jouée et chantée par l’auteur"
   }
- }
+ ]
 }

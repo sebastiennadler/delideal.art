@@ -125,6 +125,7 @@ FRONT, PARTS = R["front"], R["parts"]
 for _P in PARTS:                       # les textes marqués "retired" restent dans les données mais ne sont pas publiés
     _P["poems"] = [e for e in _P["poems"] if not e.get("retired")]
 ALL = [(P, e) for P in PARTS for e in P["poems"]]
+NOMBRES_MIN = {5: "Cinq", 6: "Six", 7: "Sept", 8: "Huit", 9: "Neuf", 10: "Dix"}
 NOMBRES = {49: "Quarante-neuf", 50: "Cinquante", 51: "Cinquante et un", 52: "Cinquante-deux", 53: "Cinquante-trois", 54: "Cinquante-quatre", 55: "Cinquante-cinq", 56: "Cinquante-six", 57: "Cinquante-sept", 58: "Cinquante-huit"}
 
 def pf_url(e):
@@ -186,7 +187,13 @@ def music_block(e, rel=""):
     m = e.get("music")
     if not m:
         return ""
-    t = (f'{esc(m["label"])} : <a href="{m["yt"]}" rel="noopener">écouter sur YouTube</a> · '
+    if m.get("kind") == "piano":
+        t = (f'{esc(m["label"])} : <a href="{rel}musique.html#chanson-{m["chanson"]}">écouter</a> · '
+             f'<a href="{m["yt"]}" rel="noopener">voir sur YouTube</a>.')
+        return f'<p class="musique-ligne">♪ {t}</p>'
+    ecoute = (f'<a href="{m["yt"]}" rel="noopener">écouter sur YouTube</a>' if m.get("yt")
+              else f'<a href="{rel}musique.html#chanson-{m["chanson"]}">écouter ici</a>')
+    t = (f'{esc(m["label"])} : {ecoute} · '
          f'<a href="{rel}musique.html#chanson-{m["chanson"]}">le texte de la chanson</a>. <span class="etiquette">maquette</span> {NOTE_MAQUETTE}')
     return f'<p class="musique-ligne">♪ {t}</p>'
 
@@ -247,7 +254,7 @@ def credits_page():
             f'<p class="note">La première page de la liste de l’auteur sur poeme-france.com est conservée par Internet Archive depuis <a href="{ARCHIVE}" rel="noopener">septembre 2025</a> ; les pages des textes sont archivées depuis octobre 2026.</p>',
             '<h2>Neuf vers</h2>', f'<p>Le texte qui ferme le recueil, « {esc(FRONT["envoi_titre"])} », un acrostiche, est d’Isabelle Jespersen.</p>',
             '<h2>Les musiques</h2>',
-            '<p>Les chansons « Marcher sur un fil », « Ma Muse Onirique », « Méditations », « Âme rebelle » et « Délirusions » (2026) ont été produites avec des outils d’intelligence artificielle sur les textes de l’auteur, mot pour mot, à partir de consignes de style écrites par lui : ce sont des maquettes, présentées comme telles, en attendant de vrais artistes. '
+            '<p>Les chansons « Le Lac en Hiver », « Nuit d’ivresse », « Marcher sur un fil », « Ma Muse Onirique », « Méditations », « Âme rebelle » et « Délirusions » (2026) ont été produites avec des outils d’intelligence artificielle sur les textes de l’auteur, mot pour mot, à partir de consignes de style écrites par lui : ce sont des maquettes, présentées comme telles, en attendant de vrais artistes. '
             f'Elles sont diffusées sous le nom Delideal sur <a href="{CHAINE_YT}" rel="noopener">YouTube</a> et sur {PLATEFORMES}, et réunies avec leurs textes sur la page <a href="musique.html">Musique</a>. '
             'L’auteur a aussi chanté lui-même deux de ses poèmes et improvisé au piano ; ces enregistrements plus anciens ne sont pas mis en avant ici.</p>',
             '<h2>Le livre</h2>',
@@ -317,19 +324,38 @@ def musique_blocs():
     def lien(sl):
         e = by.get(sl); return f'<a href="poemes/{sl}.html">{esc(e["title"])}</a>' if e else esc(sl)
     yt = lambda u, t="écouter sur YouTube": f'<a href="{u}" rel="noopener">{t}</a>'
-    out = [f'<p>Cinq de mes textes sont devenus des chansons. Elles sont sur <a href="{CHAINE_YT}" rel="noopener">ma chaîne YouTube</a> et, sous le nom Delideal, sur {PLATEFORMES}. '
+    out = [f'<p>{NOMBRES_MIN.get(len(MAQUETTES), len(MAQUETTES))} de mes textes sont devenus des chansons. Elles sont sur <a href="{CHAINE_YT}" rel="noopener">ma chaîne YouTube</a> et, sous le nom Delideal, sur {PLATEFORMES} ; les plus récentes s’écoutent d’abord ici, le temps qu’elles arrivent sur les plateformes. '
            'Les paroles sont mes poèmes, mot pour mot, parfois deux ou trois textes assemblés ; la musique et la voix ont été produites avec un outil d’intelligence artificielle, '
            'à partir de consignes de style écrites par moi. Ce sont des maquettes, abouties mais des maquettes : ce que j’espère, c’est que de vrais artistes, musiciennes et musiciens, '
            'chanteuses et chanteurs, s’emparent un jour de ces textes pour les jouer et les chanter. Si l’un d’eux vous parle, <a href="soutenir.html">écrivez-moi</a>.</p>'
-           '<p class="note">J’ai aussi chanté moi-même deux de ces poèmes, et improvisé au piano ; ces enregistrements plus anciens existent, mais ce sont les cinq chansons ci-dessous que je mets en avant.</p>']
+           '<p class="note">En bas de page, un enregistrement plus ancien, joué et chanté par moi.</p>']
     for mq in MAQUETTES:
         n = len(mq["sources"])
         origine = ("sur le texte intégral de " if n == 1 else "à partir de deux textes : " if n == 2 else "à partir de trois textes : ") + ", ".join(lien(sl) for sl in mq["sources"])
         src_e = by.get(mq["sources"][0]) if n == 1 else None
         paroles = paroles_blocs(mq["paroles"]) if mq.get("paroles") else (render_blocks(src_e).replace('class="poeme', 'class="poeme paroles-poeme') if src_e else None)
         note = src_e["note"] if (mq.get("note") and src_e and src_e.get("note")) else None
-        out.append(chanson_bloc(mq["slug"], mq["title"], 'Maquette <span class="etiquette">musique IA</span>', yt(mq["yt"]), origine, paroles_html=paroles, note=note))
+        ecoute = yt(mq["yt"]) if mq.get("yt") else "à écouter ici" + (f' ({mq["duree"]})' if mq.get("duree") else "")
+        if mq.get("genre"): ecoute = f'{esc(mq["genre"])} · {ecoute}'
+        out.append(chanson_bloc(mq["slug"], mq["title"], 'Maquette <span class="etiquette">musique IA</span>', ecoute, origine, paroles_html=paroles, note=note, audio=mq.get("mp3") if not mq.get("yt") else None))
+    for en in R.get("enregistrements_auteur", []):
+        out.append('<h2 id="enregistrements">Joué et chanté par l’auteur</h2>'
+                   '<p>Un enregistrement plus ancien, amateur et sans artifice : la voix, le piano et le texte sont de moi.</p>')
+        src_e = by.get(en["sources"][0])
+        paroles = render_blocks(src_e).replace('class="poeme', 'class="poeme paroles-poeme') if src_e else None
+        out.append(chanson_bloc(en["slug"], en["title"], f'{esc(en["label"])} <span class="etiquette">{esc(en["annee"])}</span>', yt(en["yt"], "voir sur YouTube"), "sur le texte intégral de " + lien(en["sources"][0]), paroles_html=paroles, audio=en["mp3"]))
     return "".join(out)
+
+def a_ecouter_html():
+    """Accueil : la chanson mise en avant (la première des maquettes), avec son lecteur."""
+    mq = MAQUETTES[0]
+    by = {e["slug"]: e for _, e in ALL}
+    srcs = ", ".join(f'<a href="poemes/{sl}.html">{esc(by[sl]["title"])}</a>' for sl in mq["sources"] if sl in by)
+    audio = (f'<audio controls preload="none" src="{mq["mp3"]}" style="width:100%; margin:.5rem 0 .4rem">Votre navigateur ne lit pas l’audio : <a href="{mq["mp3"]}">télécharger le mp3</a>.</audio>'
+             if mq.get("mp3") else f'<p><a href="{mq["yt"]}" rel="noopener">Écouter sur YouTube</a></p>')
+    return (f'<div class="a-ecouter"><p class="a-ecouter-titre">« {esc(mq["title"])} »' + (f' <span class="etiquette">{esc(mq["duree"])}</span>' if mq.get("duree") else "") + '</p>'
+            f'{audio}<p class="a-ecouter-note">Trois poèmes réunis en une chanson : {srcs}. '
+            f'<a href="musique.html#chanson-{mq["slug"]}">Le texte complet</a>. {NOTE_MAQUETTE}</p></div>')
 
 def chansons_accueil():
     """Liste courte des chansons pour l'accueil."""
@@ -425,8 +451,11 @@ PAGES = {
 {sommaire_livre_html()}
 <p class="entrees">Pour entrer par le début : <a href="poemes/{first["slug"]}.html">{esc(first["title"])}</a>. Par le cœur : <a href="poemes/marcher-sur-un-fil.html">Marcher sur un fil</a> ou <a href="poemes/dsm-story.html">DSM Story</a>. Par la musique : <a href="musique.html">les chansons et leurs textes</a>.</p>
 
+<h2>À écouter</h2>
+{a_ecouter_html()}
+
 <h2>Les chansons</h2>
-<p>Cinq de ces poèmes sont devenus des chansons — des maquettes, en attendant de vrais artistes. Leurs textes complets et les liens pour les écouter sont sur la page <a href="musique.html">Musique</a>.</p>
+<p>{NOMBRES_MIN.get(len(MAQUETTES), len(MAQUETTES))} de ces poèmes sont devenus des chansons, des maquettes, en attendant de vrais artistes. Leurs textes complets et les liens pour les écouter sont sur la page <a href="musique.html">Musique</a>.</p>
 {chansons_accueil()}
 
 <h2>Emporter</h2>
@@ -439,7 +468,7 @@ PAGES = {
 """),
 "musique.html": dict(
   title="Musique — Delideal",
-  description="Les cinq chansons nées des poèmes de Delideal, avec leurs textes complets et les liens pour les écouter : des maquettes, en attendant de vrais artistes.",
+  description="Les chansons nées des poèmes de Delideal, avec leurs textes complets et les liens pour les écouter : des maquettes, en attendant de vrais artistes.",
   body=f"""
 <h1 class="titre-fil">Musique</h1>
 <div class="fil" aria-hidden="true"></div>

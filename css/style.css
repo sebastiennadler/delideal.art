@@ -237,3 +237,9 @@ details.paroles .paroles-label{font-size:.78rem; letter-spacing:.14em; text-tran
 p.source{font-size:.86rem; color:var(--muted); margin:1.6rem 0 0}
 p.source a{color:var(--muted)}
 .a-venir{font-style:italic; color:var(--muted)}
+
+/* accueil : chanson mise en avant */
+.a-ecouter{margin:.4rem 0 1.6rem; padding:1rem 1.1rem; border:1px solid var(--panel-border); border-radius:10px; background:var(--panel)}
+.a-ecouter-titre{margin:0; font-size:1.25rem}
+.a-ecouter audio{display:block; max-width:var(--mesure)}
+.a-ecouter-note{margin:.3rem 0 0; color:var(--muted); font-size:.95rem; line-height:1.55}

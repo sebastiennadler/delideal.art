@@ -458,7 +458,7 @@ def description():
             "Des poèmes écrits au plus près de ce qui était vécu — l’émerveillement, le désir, l’hôpital, la colère, puis un chemin — "
             "et laissés tels quels, avec leurs excès. Quasi tous ont été publiés en ligne entre 2014 et 2023, bien avant les outils d’écriture par intelligence artificielle. "
             "Texte de clôture d’Isabelle Jespersen, en acrostiche.\n\n"
-            "Delideal est le nom d’artiste de l’auteur. Cinq de ces poèmes sont devenus des chansons, en écoute sur YouTube, Spotify, Deezer et les autres plateformes ; "
+            "Delideal est le nom d’artiste de l’auteur. Sept de ces poèmes sont devenus des chansons, en écoute sur YouTube, Spotify, Deezer et les autres plateformes ; "
             "leurs textes complets et les liens sont en fin de livre. Les paroles sont les poèmes, intégralement de l’auteur ; la musique et la voix ont été produites avec un outil "
             "d’intelligence artificielle, sur ses consignes. Ce sont des maquettes : l’auteur cherche de vrais musiciens pour leur donner encore plus de vie. "
             "Le recueil se lit aussi librement sur delideal.art.")
@@ -613,14 +613,15 @@ def musiques_html(pdf=False):
             out.append('<div class="strophe">' + "".join(f'<p class="v">{esc(l)}</p>' for l in lines) + '</div>')
         return "".join(out)
     chaine = ext(B.CHAINE_YT, "ma chaîne YouTube")
-    h = [f'<p>Cinq textes de ce recueil sont devenus des chansons. Elles sont sur {chaine} et, sous le nom Delideal, sur {B.PLATEFORMES}. '
+    h = [f'<p>{B.NOMBRES_MIN.get(len(B.MAQUETTES), len(B.MAQUETTES))} textes de ce recueil sont devenus des chansons. Elles sont sur {chaine} et, sous le nom Delideal, sur {B.PLATEFORMES} ; les plus récentes s’écoutent d’abord sur {ext(B.SITE + "/musique.html", "delideal.art")}. '
          'Les paroles sont mes poèmes, mot pour mot, parfois deux ou trois textes assemblés ; la musique et la voix ont été produites avec un outil d’intelligence artificielle, '
          'à partir de consignes de style écrites par moi. Ce sont des maquettes, abouties mais des maquettes : ce que j’espère, c’est que de vrais artistes, musiciennes et musiciens, '
          'chanteuses et chanteurs, s’emparent un jour de ces textes pour les jouer et les chanter. Voici, pour chacune, le texte complet et le lien pour l’écouter.</p>']
     for mq in B.MAQUETTES:
         n = len(mq["sources"]); srcs = ", ".join(lien_poeme(s) for s in mq["sources"])
         base = "sur le texte intégral du poème" if n == 1 else ("à partir de deux textes" if n == 2 else "à partir de trois textes")
-        h.append(f'<h2 id="chanson-{mq["slug"]}">{esc(mq["title"])}</h2><p class="mus-item">{ext(mq["yt"], "Écouter sur YouTube")} · {base} : {srcs}.</p>')
+        ecoute = ext(mq["yt"], "Écouter sur YouTube") if mq.get("yt") else ext(B.SITE + "/musique.html#chanson-" + mq["slug"], "Écouter sur delideal.art")
+        h.append(f'<h2 id="chanson-{mq["slug"]}">{esc(mq["title"])}</h2><p class="mus-item">{ecoute} · {base} : {srcs}.</p>')
         if mq.get("paroles"):
             h.append('<div class="paroles">' + paroles_html(mq["paroles"]) + '</div>')
         else:
@@ -638,7 +639,7 @@ def epub_quatrieme():
             f'<p class="st">{esc(FRONT["subtitle"])}</p>'
             f'<div class="strophe ouv">{ouv}</div>'
             f'<p>{B.NOMBRES.get(len(B.ALL), len(B.ALL))} textes écrits à partir de l’an 2000, rassemblés en six parties.</p>{seuils}'
-            '<p>Des poèmes écrits au plus près de ce qui était vécu, et laissés tels quels, avec leurs excès. Cinq d’entre eux sont devenus des chansons : leurs textes et les liens sont en fin de livre.</p>'
+            '<p>Des poèmes écrits au plus près de ce qui était vécu, et laissés tels quels, avec leurs excès. Sept d’entre eux sont devenus des chansons : leurs textes et les liens sont en fin de livre.</p>'
             f'<p class="site">delideal.art</p></section>')
 
 def epub_credits():
@@ -843,7 +844,7 @@ def fiche_editeur():
             '<p><b>Authenticité.</b> Quarante-sept des quarante-neuf textes ont été publiés sur poeme-france.com entre 2014 et 2023, chacun à une date fixée par ce site tiers '
             'et conservé par Internet Archive : ils sont antérieurs aux outils d’écriture par intelligence artificielle. Les introductions de parties ont été rédigées avec un tel outil, sur la matière de l’auteur, et validées par lui.</p>'
             '<p><b>Ce qui existe déjà.</b> Le recueil se lit librement sur delideal.art ; une édition numérique autoéditée est en vente sur Amazon (Kindle) depuis octobre 2026. '
-            'Cinq poèmes sont devenus des chansons, diffusées sous le nom Delideal sur YouTube, Spotify, Deezer et les autres plateformes : les paroles sont les poèmes, mot pour mot ; '
+            'Sept poèmes sont devenus des chansons, diffusées sous le nom Delideal sur YouTube, Spotify, Deezer et les autres plateformes : les paroles sont les poèmes, mot pour mot ; '
             'musique et voix ont été produites avec un outil d’intelligence artificielle, comme des maquettes. L’auteur a aussi une page sur poeme-france.com (plus de cent textes, près de six cents commentaires de lecteurs).</p>'
             '<p><b>Les droits.</b> Entièrement libres : aucun contrat signé, aucun ISBN papier. L’auteur retirera l’édition numérique à la demande de l’éditeur. Il souhaite publier sous son nom d’artiste, Delideal.</p>'
             '<p><b>L’auteur.</b> Ingénieur, docteur, bipolaire ; il écrit depuis l’an 2000. Disponible pour des lectures, des rencontres, des salons, et pour toute discussion sur le texte. '
