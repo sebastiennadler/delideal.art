@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261213h"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261213i"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]
@@ -480,7 +480,7 @@ TITRE = [e for _, e in ALL if e["slug"] == "marcher-sur-un-fil"][0]
 GENRES = {"oula": "chanson", "le-lac-en-hiver": "chanson", "nuit-divresse": "rock", "marcher-sur-un-fil": "rap", "ma-muse-onirique": "musique du monde",
           "meditations": "méditation", "ame-rebelle": "punk", "delirusion": "opérette romantique"}
 
-def accueil_v2(rel="../"):
+def accueil_v2(rel="../", avis=False):
     by = {e["slug"]: e for _, e in ALL}
     first = ALL[0][1]; une = MAQUETTES[0]
     n_txt = NOMBRES.get(len(ALL), str(len(ALL))); n_ch = NOMBRES_MIN.get(len(MAQUETTES), str(len(MAQUETTES)))
@@ -490,6 +490,16 @@ def accueil_v2(rel="../"):
                        f'<strong>{esc(mq["title"])}</strong><span>{esc(GENRES.get(mq["slug"], "chanson"))}</span></a>' for mq in MAQUETTES)
     enregs = " · ".join(f'<a href="{rel}musique.html#chanson-{en["slug"]}">{esc(en["title"])}</a>' for en in R.get("enregistrements_auteur", []))
     srcs = ", ".join(f'<a href="{rel}poemes/{sl}.html">{esc(by[sl]["title"])}</a>' for sl in une["sources"])
+    AVIS = f"""<section class="v2-bloc v2-avis">
+  <h2>Votre avis</h2>
+  <p class="v2-chapo">Certaines chansons existent en plusieurs versions. Dites-moi laquelle vous préférez : votre choix comptera pour la suite.</p>
+  <div class="v2-versions">
+    <div class="v2-version"><strong>Délirusions, voix de femme</strong><span><a href="{rel}musique.html#chanson-delirusion">Écouter</a></span><button type="button" class="v2-btn" data-vote="Délirusions, voix de femme" data-goatcounter-click="avis-delirusions-voix-de-femme">Je préfère celle-ci</button></div>
+    <div class="v2-version"><strong>Délirusions, voix d’homme</strong><span>Bientôt ici</span><button type="button" class="v2-btn" data-vote="Délirusions, voix d’homme" data-goatcounter-click="avis-delirusions-voix-d-homme">Je préfère celle-ci</button></div>
+  </div>
+  <p class="v2-merci" id="v2-merci" hidden>Merci, c’est noté.</p>
+  <p class="v2-entrees">Vous pouvez aussi le dire en commentaire sur YouTube, ou <a href="{rel}contact.html">m’écrire</a>.</p>
+</section>""" if avis else ""
     return f"""
 <div class="v2">
 <section class="v2-hero">
@@ -511,7 +521,7 @@ def accueil_v2(rel="../"):
 <section class="v2-portes" aria-label="Par où commencer">
   <a class="v2-porte" href="{rel}poemes.html"><span class="v2-porte-titre">Lire</span><span>{len(ALL)} poèmes en six parties, de l’enfance à la dernière sagesse. Chacun avec sa date et sa source.</span><span class="v2-lien">Le sommaire</span></a>
   <a class="v2-porte" href="{rel}musique.html"><span class="v2-porte-titre">Écouter</span><span>{n_ch} chansons nées des poèmes, avec leurs paroles complètes. Et deux enregistrements de l’auteur, sans IA.</span><span class="v2-lien">La musique</span></a>
-  <a class="v2-porte" href="{rel}le-livre.html"><span class="v2-porte-titre">Emporter</span><span>Le recueil en PDF à lire, en PDF à imprimer, et en livre numérique pour Kindle et liseuses.</span><span class="v2-lien">Le livre</span></a>
+  <a class="v2-porte" href="{rel}le-livre.html"><span class="v2-porte-titre">Emporter</span><span>Le recueil en PDF à lire ou à imprimer, gratuitement, et en livre numérique Kindle sur Amazon.</span><span class="v2-lien">Le livre</span></a>
 </section>
 
 <section class="v2-bloc">
@@ -527,17 +537,7 @@ def accueil_v2(rel="../"):
   <p class="v2-entrees">Par l’auteur, sans IA : {enregs}.</p>
 </section>
 
-<section class="v2-bloc v2-avis">
-  <h2>Votre avis</h2>
-  <p class="v2-chapo">Certaines chansons existent en plusieurs versions. Dites-moi laquelle vous préférez : votre choix comptera pour la suite.</p>
-  <div class="v2-versions">
-    <div class="v2-version"><strong>Délirusions, voix de femme</strong><span><a href="{rel}musique.html#chanson-delirusion">Écouter</a></span><button type="button" class="v2-btn" data-vote="Délirusions, voix de femme" data-goatcounter-click="avis-delirusions-voix-de-femme">Je préfère celle-ci</button></div>
-    <div class="v2-version"><strong>Délirusions, voix d’homme</strong><span>Bientôt ici</span><button type="button" class="v2-btn" data-vote="Délirusions, voix d’homme" data-goatcounter-click="avis-delirusions-voix-d-homme">Je préfère celle-ci</button></div>
-  </div>
-  <p class="v2-merci" id="v2-merci" hidden>Merci, c’est noté.</p>
-  <p class="v2-entrees">Vous pouvez aussi le dire en commentaire sur YouTube, ou <a href="{rel}contact.html">m’écrire</a>.</p>
-</section>
-
+{AVIS}
 <section class="v2-duo">
   <div class="v2-bloc"><h2>Soutenir</h2><p>Ce site est gratuit et le restera. Si un poème vous a plu, un don d’un euro me va très bien ; à partir de vingt euros, je vous envoie le livre imprimé et dédicacé dès qu’il existe sur papier. Et le plus simple : envoyez un poème à une personne.</p>
     <p class="v2-boutons"><a class="v2-btn plein" href="{TIPEEE}" rel="noopener">Soutenir sur Tipeee</a> <a class="v2-btn" href="{rel}soutenir.html">Toutes les façons d’aider</a></p></div>
@@ -553,43 +553,7 @@ PAGES = {
 "index.html": dict(
   title="Delideal : poèmes et chansons, Marcher sur un fil",
   description="Marcher sur un fil, fragments de sensibilité bipolaire : les poèmes de Delideal en lecture libre, les chansons qui en sont nées (rap, rock, punk, chanson), le livre en PDF et sur Kindle.",
-  body=f"""
-<header class="couv">
-<p class="marque">Delideal · poèmes</p>
-<h1>Marcher sur un fil</h1>
-<div class="fil" aria-hidden="true"></div>
-<p class="sous-titre">{esc(FRONT["subtitle"])}</p>
-</header>
-
-<section class="ouverture-poeme">
-<p class="etiquette-section">Ouverture</p>
-<div class="poeme">
-<p class="strophe">{"<br>".join(esc(l) for l in TITRE["blocks"][0])}</p>
-</div>
-<p class="source">Début de « <a href="poemes/marcher-sur-un-fil.html">Marcher sur un fil</a> », le poème qui donne son titre au recueil.</p>
-</section>
-
-<p class="intro-site">Des poèmes écrits à partir de l’an 2000, publiés entre 2014 et 2023, rassemblés en six parties. À lire ici, librement, ou à emporter.</p>
-
-<h2>Les six parties</h2>
-{sommaire_livre_html()}
-<p class="entrees">Pour entrer par le début : <a href="poemes/{first["slug"]}.html">{esc(first["title"])}</a>. Par le cœur : <a href="poemes/marcher-sur-un-fil.html">Marcher sur un fil</a> ou <a href="poemes/dsm-story.html">DSM Story</a>. Par la musique : <a href="musique.html">les chansons et leurs textes</a>.</p>
-
-<h2>À écouter</h2>
-{a_ecouter_html()}
-
-<h2>Les chansons</h2>
-<p>{NOMBRES_MIN.get(len(MAQUETTES), len(MAQUETTES))} de ces poèmes sont devenus des chansons, des maquettes, en attendant de vrais artistes. Leurs textes complets et les liens pour les écouter sont sur la page <a href="musique.html">Musique</a>.</p>
-{chansons_accueil()}
-
-<h2>Emporter</h2>
-{cartes_html()}
-
-<h2>Soutenir</h2>
-<p>Ce site est gratuit et le restera : personne ne doit avoir à choisir entre lire et payer. {LIVRE_NUM} Le site, le matériel pour la musique, les heures : tout cela a un coût, et le premier but est de rentrer dans mes frais. Si un seul poème vous a plu, un don d’un euro — le prix d’un café — me va très bien ; à partir de vingt euros, je vous envoie le livre imprimé et dédicacé, dès qu’il existe sur papier (cela peut prendre plusieurs mois). Vous pouvez aussi proposer de mettre ces textes en musique ou en images, ou simplement m’écrire.</p>
-<p class="soutien"><a class="bouton" href="{TIPEEE}" rel="noopener">Soutenir sur Tipeee</a> <a href="contact.html">Éditeurs, musiciens, illustrateurs, vidéastes : me contacter</a></p>
-{partage_html(SITE, "Marcher sur un fil, les poèmes de Delideal", "Partager", "Ce site n’a ni publicité ni algorithme : il va de main en main. Si ces poèmes vous ont touché, envoyez-les à une personne.")}
-"""),
+  body=accueil_v2("")),
 "musique.html": dict(
   title="Chansons de Delideal : poèmes mis en musique, paroles complètes",
   description="Les chansons nées des poèmes de Delideal (chanson, rock, rap, punk, musique du monde), à écouter ici ou sur YouTube, avec leurs paroles complètes. Des maquettes, en attendant de vrais artistes.",
@@ -635,7 +599,7 @@ PAGES = {
 <p>Le plus simple, et ce qui compte le plus : faire lire. Un lien envoyé à une personne vaut mieux qu’une publicité.</p>
 {partage_html(SITE, "Marcher sur un fil, les poèmes de Delideal", "Partager", "Une personne à qui vous l’envoyez, c’est déjà beaucoup.")}
 <h2>Illustrer, filmer</h2>
-<p>Ce site est volontairement sans image. Le livre, lui, pourrait en avoir : dessin, peinture, gravure, photographie. Et les chansons mériteraient des clips. Si vous illustrez, si vous filmez ou montez des images, et qu’un texte ou une musique vous inspire, <a href="contact.html">écrivez-moi</a> : on en parle, sans engagement de part et d’autre.</p>
+<p>Ce site a peu d’images. Le livre, lui, pourrait en avoir : dessin, peinture, gravure, photographie. Et les chansons mériteraient des clips. Si vous illustrez, si vous filmez ou montez des images, et qu’un texte ou une musique vous inspire, <a href="contact.html">écrivez-moi</a> : on en parle, sans engagement de part et d’autre.</p>
 """),
 "404.html": dict(
   title="Page introuvable — Delideal", robots="noindex,nofollow",
@@ -669,7 +633,7 @@ def build():
         (ROOT / name).write_text(page(name, p["title"], p["description"], p["body"], robots=p.get("robots", "index,follow")), encoding="utf-8")
         written.append(name)
     (ROOT / "apercu").mkdir(exist_ok=True)   # maquette du nouvel accueil : non référencée, hors sitemap
-    (ROOT / "apercu" / "index.html").write_text(page("apercu/index.html", "Aperçu du nouvel accueil — Delideal", "Maquette de travail.", accueil_v2("../"), rel="../", robots="noindex,nofollow"), encoding="utf-8")
+    (ROOT / "apercu" / "index.html").write_text('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="' + SITE + '/"><title>Delideal</title></head><body><p><a href="../">Aller à l’accueil</a></p></body></html>', encoding="utf-8")
     (ROOT / "poemes.html").write_text(sommaire_page(), encoding="utf-8"); written.append("poemes.html")
     (ROOT / "le-livre.html").write_text(livre_page(), encoding="utf-8"); written.append("le-livre.html")
     (ROOT / "credits.html").write_text(credits_page(), encoding="utf-8"); written.append("credits.html")
