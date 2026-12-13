@@ -259,7 +259,8 @@
      "music": {
       "kind": "ia",
       "label": "Chanson « Nuit d’ivresse », composée à partir de deux textes : « Animal » et « Nuit d’Ivresse »",
-      "chanson": "nuit-divresse"
+      "chanson": "nuit-divresse",
+      "yt": "https://www.youtube.com/watch?v=NhubMQIoypk"
      }
     },
     {
@@ -354,7 +355,8 @@
      "music": {
       "kind": "ia",
       "label": "Chanson « Nuit d’ivresse », composée à partir de deux textes : « Animal » et « Nuit d’Ivresse »",
-      "chanson": "nuit-divresse"
+      "chanson": "nuit-divresse",
+      "yt": "https://www.youtube.com/watch?v=NhubMQIoypk"
      }
     },
     {
@@ -4764,7 +4766,8 @@
    "note": "Texte composé à partir de « Animal » et « Nuit d’Ivresse ».",
    "genre": "rock alternatif, punk",
    "date": "2026-12",
-   "lecteur": true
+   "lecteur": true,
+   "yt": "https://www.youtube.com/watch?v=NhubMQIoypk"
   },
   {
    "slug": "oula",
