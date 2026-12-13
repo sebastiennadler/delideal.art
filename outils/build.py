@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261213l"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261213n"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]
@@ -140,7 +140,7 @@ def jsonld_chansons():
         if _duree_iso(mq.get("duree")): rec["duration"] = _duree_iso(mq["duree"])
         items.append({"@type": "ListItem", "position": i, "item": rec})
     return _ld({"@context": "https://schema.org", "@type": "MusicAlbum", "name": "Marcher sur un fil", "byArtist": {"@type": "MusicGroup", "name": "Delideal", "url": SITE + "/"},
-                "inLanguage": "fr", "url": SITE + "/musique.html", "numTracks": len(items), "isBasedOn": {"@type": "Book", "name": FRONT["title"], "url": SITE + "/le-livre.html"},
+                "inLanguage": "fr", "url": SITE + "/musique.html", "sameAs": ALBUM_YT, "numTracks": len(items), "isBasedOn": {"@type": "Book", "name": FRONT["title"], "url": SITE + "/le-livre.html"},
                 "track": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}})
 
 def jsonld_poeme(P, e):
@@ -224,6 +224,7 @@ def render_blocks(e):
 
 NOTE_MAQUETTE = "Texte de l’auteur, mot pour mot ; musique et voix produites avec un outil d’intelligence artificielle, sur ses consignes de style. Une maquette, en attendant de vrais artistes."
 NB_ENREG = {2: "deux", 3: "trois", 4: "quatre"}.get(len(R.get("enregistrements_auteur", [])), str(len(R.get("enregistrements_auteur", []))))
+ALBUM_YT = R.get("album_youtube", "")
 CHAINE_YT = R.get("chaine_youtube", "https://www.youtube.com/channel/UChkfuRji-BmuCQgQiuygCog")
 PLATEFORMES = "YouTube Music, Spotify, Deezer, Apple Music, Amazon Music"
 
@@ -377,7 +378,7 @@ def musique_blocs():
     def lien(sl):
         e = by.get(sl); return f'<a href="poemes/{sl}.html">{esc(e["title"])}</a>' if e else esc(sl)
     yt = lambda u, t="écouter sur YouTube": f'<a href="{u}" rel="noopener">{t}</a>'
-    out = [f'<p>{NOMBRES_MIN.get(len(MAQUETTES), len(MAQUETTES))} de mes textes sont devenus des chansons. Elles forment un même album, « Marcher sur un fil », né du recueil du même nom. Cinq sont déjà en vente et en écoute, sous le nom Delideal, sur {PLATEFORMES} ; les plus récentes s’écoutent d’abord ici et sur <a href="{CHAINE_YT}" rel="noopener">ma chaîne YouTube</a>. '
+    out = [f'<p>{NOMBRES_MIN.get(len(MAQUETTES), len(MAQUETTES))} de mes textes sont devenus des chansons. Elles forment un même album, « Marcher sur un fil », né du recueil du même nom, à écouter d’une traite <a href="{ALBUM_YT}" rel="noopener">sur YouTube</a>. Cinq sont déjà en vente et en écoute, sous le nom Delideal, sur {PLATEFORMES} ; les plus récentes s’écoutent d’abord ici et sur <a href="{CHAINE_YT}" rel="noopener">ma chaîne YouTube</a>. '
            'Les paroles sont mes poèmes, mot pour mot, parfois deux ou trois textes assemblés ; la musique et la voix ont été produites avec un outil d’intelligence artificielle, '
            'à partir de consignes de style écrites par moi. Ce sont des maquettes, abouties mais des maquettes : ce que j’espère, c’est que de vrais artistes, musiciennes et musiciens, '
            'chanteuses et chanteurs, s’emparent un jour de ces textes pour les jouer et les chanter. Si l’un d’eux vous parle, <a href="contact.html">écrivez-moi</a>.</p>'
@@ -487,7 +488,7 @@ first = ALL[0][1]
 TITRE = [e for _, e in ALL if e["slug"] == "marcher-sur-un-fil"][0]
 
 # ---------------------------------------------------------------- maquette du nouvel accueil (aperçu, non référencé)
-GENRES = {"oula": "chanson", "le-lac-en-hiver": "chanson", "nuit-divresse": "rock", "marcher-sur-un-fil": "rap", "ma-muse-onirique": "musique du monde",
+GENRES = {"oula": "punk rock", "le-lac-en-hiver": "chanson", "nuit-divresse": "rock", "marcher-sur-un-fil": "rap", "ma-muse-onirique": "musique du monde",
           "meditations": "méditation", "ame-rebelle": "punk", "delirusion": "opérette romantique"}
 
 def accueil_v2(rel="../", avis=False):
@@ -542,7 +543,7 @@ def accueil_v2(rel="../", avis=False):
 
 <section class="v2-bloc">
   <h2>Les chansons</h2>
-  <p class="v2-chapo">Ces chansons forment un même album, « Marcher sur un fil », né du recueil. Les paroles sont mes poèmes, mot pour mot. La musique et la voix ont été produites avec un outil d’intelligence artificielle, sur mes consignes : ce sont des maquettes, en attendant de vrais artistes.</p>
+  <p class="v2-chapo">Ces chansons forment un même album, « Marcher sur un fil », né du recueil, à écouter d’une traite <a href="{ALBUM_YT}" rel="noopener">sur YouTube</a>. Les paroles sont mes poèmes, mot pour mot. La musique et la voix ont été produites avec un outil d’intelligence artificielle, sur mes consignes : ce sont des maquettes, en attendant de vrais artistes.</p>
   <div class="v2-chansons">{chansons}</div>
   <p class="v2-entrees">Par l’auteur, sans IA : {enregs}. Pour ne pas manquer la suivante : <a href="{CHAINE_YT}?sub_confirmation=1" rel="noopener">s’abonner à la chaîne YouTube</a>.</p>
 </section>

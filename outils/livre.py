@@ -622,7 +622,7 @@ def musiques_html(pdf=False):
             out.append('<div class="strophe">' + "".join(f'<p class="v">{esc(l)}</p>' for l in lines) + '</div>')
         return "".join(out)
     chaine = ext(B.CHAINE_YT, "ma chaîne YouTube")
-    h = [f'<p>{B.NOMBRES_MIN.get(len(B.MAQUETTES), len(B.MAQUETTES))} textes de ce recueil sont devenus des chansons. Elles forment un même album, « Marcher sur un fil ». Cinq sont déjà en vente et en écoute, sous le nom Delideal, sur {B.PLATEFORMES} ; les plus récentes s’écoutent d’abord sur {ext(B.SITE + "/musique.html", "delideal.art")} et sur {chaine}. '
+    h = [f'<p>{B.NOMBRES_MIN.get(len(B.MAQUETTES), len(B.MAQUETTES))} textes de ce recueil sont devenus des chansons. Elles forment un même album, « Marcher sur un fil », à écouter d’une traite {ext(B.ALBUM_YT, "sur YouTube")}. Cinq sont déjà en vente et en écoute, sous le nom Delideal, sur {B.PLATEFORMES} ; les plus récentes s’écoutent d’abord sur {ext(B.SITE + "/musique.html", "delideal.art")} et sur {chaine}. '
          'Les paroles sont mes poèmes, mot pour mot, parfois deux ou trois textes assemblés ; la musique et la voix ont été produites avec un outil d’intelligence artificielle, '
          'à partir de consignes de style écrites par moi. Ce sont des maquettes, abouties mais des maquettes : ce que j’espère, c’est que de vrais artistes, musiciennes et musiciens, '
          'chanteuses et chanteurs, s’emparent un jour de ces textes pour les jouer et les chanter. Voici, pour chacune, le texte complet et le lien pour l’écouter.</p>']

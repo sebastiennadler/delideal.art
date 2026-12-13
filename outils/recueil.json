@@ -4866,7 +4866,8 @@
      ]
     }
    ],
-   "yt": "https://www.youtube.com/watch?v=0rTRYOgg4Qs"
+   "yt": "https://www.youtube.com/watch?v=0rTRYOgg4Qs",
+   "genre": "punk rock"
   },
   {
    "slug": "marcher-sur-un-fil",
@@ -5456,5 +5457,6 @@
    "texte": true
   }
  ],
- "album": "Marcher sur un fil"
+ "album": "Marcher sur un fil",
+ "album_youtube": "https://www.youtube.com/playlist?list=PLN7D8z1ra5qA"
 }
