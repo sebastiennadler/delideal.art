@@ -187,9 +187,9 @@ def music_block(e, rel=""):
     m = e.get("music")
     if not m:
         return ""
-    if m.get("kind") == "piano":
-        t = (f'{esc(m["label"])} : <a href="{rel}musique.html#chanson-{m["chanson"]}">écouter</a> · '
-             f'<a href="{m["yt"]}" rel="noopener">voir sur YouTube</a>.')
+    if m.get("kind") in ("piano", "auteur"):
+        ici = f'<a href="{rel}musique.html#chanson-{m["chanson"]}">écouter ici</a> · ' if m.get("mp3") else ""
+        t = f'{esc(m["label"])} : {ici}<a href="{m["yt"]}" rel="noopener">écouter sur YouTube</a>.'
         return f'<p class="musique-ligne">♪ {t}</p>'
     ecoute = (f'<a href="{m["yt"]}" rel="noopener">écouter sur YouTube</a>' if m.get("yt")
               else f'<a href="{rel}musique.html#chanson-{m["chanson"]}">écouter ici</a>')
@@ -328,20 +328,27 @@ def musique_blocs():
            'Les paroles sont mes poèmes, mot pour mot, parfois deux ou trois textes assemblés ; la musique et la voix ont été produites avec un outil d’intelligence artificielle, '
            'à partir de consignes de style écrites par moi. Ce sont des maquettes, abouties mais des maquettes : ce que j’espère, c’est que de vrais artistes, musiciennes et musiciens, '
            'chanteuses et chanteurs, s’emparent un jour de ces textes pour les jouer et les chanter. Si l’un d’eux vous parle, <a href="contact.html">écrivez-moi</a>.</p>'
-           '<p class="note">En bas de page, une improvisation au piano plus ancienne, jouée par moi, sans IA.</p>']
+           '<p class="note">En bas de page, deux enregistrements plus anciens, joués par moi, sans IA.</p>']
     for mq in MAQUETTES:
         n = len(mq["sources"])
         origine = ("sur le texte intégral de " if n == 1 else "à partir de deux textes : " if n == 2 else "à partir de trois textes : ") + ", ".join(lien(sl) for sl in mq["sources"])
         src_e = by.get(mq["sources"][0]) if n == 1 else None
         paroles = paroles_blocs(mq["paroles"]) if mq.get("paroles") else (render_blocks(src_e).replace('class="poeme', 'class="poeme paroles-poeme') if src_e else None)
         note = src_e["note"] if (mq.get("note") and src_e and src_e.get("note")) else None
-        ecoute = yt(mq["yt"]) if mq.get("yt") else "à écouter ici" + (f' ({mq["duree"]})' if mq.get("duree") else "")
+        lecteur = mq.get("mp3") if mq.get("lecteur") else None
+        ici = "à écouter ici" + (f' ({mq["duree"]})' if mq.get("duree") else "")
+        ecoute = (ici + " · " + yt(mq["yt"], "voir la vidéo sur YouTube")) if (lecteur and mq.get("yt")) else (yt(mq["yt"]) if mq.get("yt") else ici)
         if mq.get("genre"): ecoute = f'{esc(mq["genre"])} · {ecoute}'
-        out.append(chanson_bloc(mq["slug"], mq["title"], 'Maquette <span class="etiquette">musique IA</span>', ecoute, origine, paroles_html=paroles, note=note, audio=mq.get("mp3") if not mq.get("yt") else None))
-    for en in R.get("enregistrements_auteur", []):
-        out.append('<h2 id="enregistrements">Au piano, par l’auteur</h2>'
-                   '<p>Une improvisation plus ancienne, jouée par moi au piano, sans intelligence artificielle.</p>')
-        out.append(chanson_bloc(en["slug"], en["title"], f'{esc(en["label"])} <span class="etiquette">{esc(en["annee"])}</span> <span class="etiquette">sans IA</span>', yt(en["yt"], "voir sur YouTube"), "autour du poème " + lien(en["sources"][0]), audio=en["mp3"]))
+        out.append(chanson_bloc(mq["slug"], mq["title"], 'Maquette <span class="etiquette">musique IA</span>', ecoute, origine, paroles_html=paroles, note=note, audio=lecteur))
+    enregs = R.get("enregistrements_auteur", [])
+    if enregs:
+        out.append('<h2 id="enregistrements">Par l’auteur, sans IA</h2>'
+                   '<p>Des enregistrements plus anciens, amateurs, joués par moi, sans intelligence artificielle.</p>')
+    for en in enregs:
+        src_e = by.get(en["sources"][0])
+        paroles = render_blocks(src_e).replace('class="poeme', 'class="poeme paroles-poeme') if (en.get("texte") and src_e) else None
+        origine = ("sur le texte intégral de " if en.get("texte") else "autour du poème ") + lien(en["sources"][0])
+        out.append(chanson_bloc(en["slug"], en["title"], f'{esc(en["label"])} <span class="etiquette">{esc(en["annee"])}</span> <span class="etiquette">sans IA</span>', yt(en["yt"]), origine, paroles_html=paroles, audio=en.get("mp3")))
     return "".join(out)
 
 def a_ecouter_html():
@@ -353,7 +360,7 @@ def a_ecouter_html():
              if mq.get("mp3") else f'<p><a href="{mq["yt"]}" rel="noopener">Écouter sur YouTube</a></p>')
     return (f'<div class="a-ecouter"><p class="a-ecouter-titre">« {esc(mq["title"])} »' + (f' <span class="etiquette">{esc(mq["duree"])}</span>' if mq.get("duree") else "") + '</p>'
             f'{audio}<p class="a-ecouter-note">Trois poèmes réunis en une chanson : {srcs}. '
-            f'<a href="musique.html#chanson-{mq["slug"]}">Le texte complet</a>. {NOTE_MAQUETTE}</p></div>')
+            f'<a href="musique.html#chanson-{mq["slug"]}">Le texte complet</a>' + (f' · <a href="{mq["yt"]}" rel="noopener">la vidéo avec les paroles, sur YouTube</a>' if mq.get("yt") else "") + f'. {NOTE_MAQUETTE}</p></div>')
 
 def chansons_accueil():
     """Liste courte des chansons pour l'accueil."""

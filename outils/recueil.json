@@ -2148,7 +2148,8 @@
      "music": {
       "kind": "ia",
       "label": "Chanson « Le Lac en Hiver », composée à partir de trois textes : « Miroir brisé », « Un Trou dans la Glace » et « Rêve banal »",
-      "chanson": "le-lac-en-hiver"
+      "chanson": "le-lac-en-hiver",
+      "yt": "https://www.youtube.com/watch?v=dNRBBU1dQZQ"
      }
     },
     {
@@ -2253,7 +2254,8 @@
      "music": {
       "kind": "ia",
       "label": "Chanson « Le Lac en Hiver », composée à partir de trois textes : « Miroir brisé », « Un Trou dans la Glace » et « Rêve banal »",
-      "chanson": "le-lac-en-hiver"
+      "chanson": "le-lac-en-hiver",
+      "yt": "https://www.youtube.com/watch?v=dNRBBU1dQZQ"
      }
     },
     {
@@ -2526,7 +2528,8 @@
      "music": {
       "kind": "ia",
       "label": "Chanson « Le Lac en Hiver », composée à partir de trois textes : « Miroir brisé », « Un Trou dans la Glace » et « Rêve banal »",
-      "chanson": "le-lac-en-hiver"
+      "chanson": "le-lac-en-hiver",
+      "yt": "https://www.youtube.com/watch?v=dNRBBU1dQZQ"
      }
     },
     {
@@ -2969,7 +2972,13 @@
       ]
      ],
      "src": "pf-1",
-     "corroboration": "La chanson tirée de ce texte a été mise en ligne sur YouTube en 2015 (la date est affichée par YouTube) : une seconde source indépendante pour sa date."
+     "corroboration": "La chanson tirée de ce texte a été mise en ligne sur YouTube en 2015 (la date est affichée par YouTube) : une seconde source indépendante pour sa date.",
+     "music": {
+      "kind": "auteur",
+      "yt": "https://www.youtube.com/watch?v=0cXd1CGXFjQ",
+      "label": "Chanson écrite, jouée et chantée par l’auteur (2015), sans IA",
+      "chanson": "le-coeur-assoiffe"
+     }
     }
    ],
    "chapeau_court": "Quand tout se fracture, il reste les mots. Colères, sarcasmes, adresses à ceux que j’ai aimés ou détestés : écrire pour ne pas exploser.",
@@ -4603,7 +4612,9 @@
    ],
    "note": "Texte composé à partir de « Miroir brisé », « Un Trou dans la Glace » et « Rêve banal » : les strophes des deux premiers, le troisième en refrain.",
    "genre": "chanson",
-   "date": "2026-12"
+   "date": "2026-12",
+   "yt": "https://www.youtube.com/watch?v=dNRBBU1dQZQ",
+   "lecteur": true
   },
   {
    "slug": "nuit-divresse",
@@ -4747,7 +4758,8 @@
    ],
    "note": "Texte composé à partir de « Animal » et « Nuit d’Ivresse ».",
    "genre": "rock alternatif, punk",
-   "date": "2026-12"
+   "date": "2026-12",
+   "lecteur": true
   },
   {
    "slug": "marcher-sur-un-fil",
@@ -5281,11 +5293,6 @@
  ],
  "chaine_youtube": "https://www.youtube.com/channel/UChkfuRji-BmuCQgQiuygCog",
  "enregistrements_retires_2026-12": {
-  "le-coeur-assoiffe": {
-   "kind": "auteur",
-   "yt": "https://www.youtube.com/watch?v=0cXd1CGXFjQ",
-   "label": "Chanson de l’auteur"
-  },
   "re-pas-sage": {
    "kind": "auteur",
    "yt": "https://www.youtube.com/watch?v=a-SMOUOUEdY",
@@ -5305,6 +5312,17 @@
    ],
    "annee": "2015",
    "label": "Improvisation au piano, jouée par l’auteur"
+  },
+  {
+   "slug": "le-coeur-assoiffe",
+   "title": "Le Coeur assoiffé",
+   "yt": "https://www.youtube.com/watch?v=0cXd1CGXFjQ",
+   "sources": [
+    "le-coeur-assoiffe"
+   ],
+   "annee": "2015",
+   "label": "Chanson écrite, jouée et chantée par l’auteur",
+   "texte": true
   }
  ]
 }

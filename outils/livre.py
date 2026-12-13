@@ -102,15 +102,15 @@ def music_html(e):
         return ""
     if MODE["liens"]:
         texte = "#chanson-" + m["chanson"] if MODE.get("pdf") else "musiques.xhtml#chanson-" + m["chanson"]
-        if m.get("kind") == "piano":
-            t = f'{esc(m["label"])} : <a href="{B.SITE}/musique.html#chanson-{m["chanson"]}">écouter sur delideal.art</a> · <a href="{m["yt"]}">voir sur YouTube</a>.'
+        if m.get("kind") in ("piano", "auteur"):
+            t = f'{esc(m["label"])} : <a href="{m["yt"]}">écouter sur YouTube</a> · <a href="{B.SITE}/musique.html#chanson-{m["chanson"]}">delideal.art</a>.'
         else:
             ecoute = (f'<a href="{m["yt"]}">écouter sur YouTube</a>' if m.get("yt")
                       else f'<a href="{B.SITE}/musique.html#chanson-{m["chanson"]}">écouter sur delideal.art</a>')
             t = (f'{esc(m["label"])} : {ecoute} · <a href="{texte}">le texte de la chanson</a>. '
                  'Une maquette : texte de l’auteur, mot pour mot, musique et voix produites avec un outil d’intelligence artificielle.')
-    elif m.get("kind") == "piano":
-        t = f'{esc(m["label"])} ; à écouter sur delideal.art/musique.html.'
+    elif m.get("kind") in ("piano", "auteur"):
+        t = f'{esc(m["label"])} ; à écouter sur delideal.art/musique.html ({m["yt"].replace("https://", "")}).'
     else:
         t = f'{esc(m["label"])} — une maquette, texte de l’auteur mot pour mot ; voir « Les musiques » en fin de livre.'
     return f'<p class="musique">♪ {t}</p>'
@@ -634,6 +634,14 @@ def musiques_html(pdf=False):
             h.append('<div class="paroles">' + paroles_html(mq["paroles"]) + '</div>')
         else:
             h.append('<div class="paroles">' + poeme_paroles(by_slug[mq["sources"][0]]) + '</div>')
+    enregs = B.R.get("enregistrements_auteur", [])
+    if enregs:
+        h.append('<h2 id="enregistrements">Par l’auteur, sans IA</h2><p>Des enregistrements plus anciens, amateurs, joués par moi, sans intelligence artificielle.</p>')
+    for en in enregs:
+        base = "sur le texte intégral du poème" if en.get("texte") else "autour du poème"
+        h.append(f'<h2 id="chanson-{en["slug"]}">{esc(en["title"])}</h2><p class="mus-item">{esc(en["label"])} ({esc(en["annee"])}) · {ext(en["yt"], "Écouter sur YouTube")} · {base} : {lien_poeme(en["sources"][0])}.</p>')
+        if en.get("texte"):
+            h.append('<div class="paroles">' + poeme_paroles(by_slug[en["sources"][0]]) + '</div>')
     return "".join(h)
 
 def epub_musiques():
