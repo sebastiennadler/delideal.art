@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261209a"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261213c"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]
@@ -430,6 +430,80 @@ def livre_page():
 # ---------------------------------------------------------------- pages fixes
 first = ALL[0][1]
 TITRE = [e for _, e in ALL if e["slug"] == "marcher-sur-un-fil"][0]
+
+# ---------------------------------------------------------------- maquette du nouvel accueil (aperçu, non référencé)
+GENRES = {"le-lac-en-hiver": "chanson", "nuit-divresse": "rock", "marcher-sur-un-fil": "rap", "ma-muse-onirique": "musique du monde",
+          "meditations": "méditation", "ame-rebelle": "punk", "delirusion": "opérette romantique"}
+
+def accueil_v2(rel="../"):
+    by = {e["slug"]: e for _, e in ALL}
+    first = ALL[0][1]; une = MAQUETTES[0]
+    n_txt = NOMBRES.get(len(ALL), str(len(ALL))); n_ch = NOMBRES_MIN.get(len(MAQUETTES), str(len(MAQUETTES)))
+    parties = "".join(f'<a class="v2-partie" href="{rel}poemes.html#partie-{P["num"]}"><span class="num">{P["num"]}</span>'
+                      f'<strong>{esc(P["title"])}</strong><span>{esc(P.get("chapeau", "").split(chr(10))[0])}</span></a>' for P in PARTS)
+    chansons = "".join(f'<a class="v2-chanson" href="{rel}musique.html#chanson-{mq["slug"]}"><img src="{rel}img/{mq["slug"]}.jpg" alt="" loading="lazy" width="480" height="480">'
+                       f'<strong>{esc(mq["title"])}</strong><span>{esc(GENRES.get(mq["slug"], "chanson"))}</span></a>' for mq in MAQUETTES)
+    enregs = " · ".join(f'<a href="{rel}musique.html#chanson-{en["slug"]}">{esc(en["title"])}</a>' for en in R.get("enregistrements_auteur", []))
+    srcs = ", ".join(f'<a href="{rel}poemes/{sl}.html">{esc(by[sl]["title"])}</a>' for sl in une["sources"])
+    return f"""
+<div class="v2">
+<section class="v2-hero">
+  <div class="v2-hero-texte">
+    <p class="v2-surtitre">Delideal · poèmes et chansons</p>
+    <h1>{esc(FRONT["title"])}</h1>
+    <div class="fil" aria-hidden="true"></div>
+    <p class="v2-sous-titre">{esc(FRONT["subtitle"])}</p>
+    <p class="v2-accroche">{n_txt} textes écrits à partir de l’an 2000, à lire ici librement. {n_ch} sont devenus des chansons.</p>
+    <p class="v2-boutons"><a class="v2-btn plein" href="{rel}poemes.html">Lire les poèmes</a> <a class="v2-btn" href="{rel}musique.html">Écouter les chansons</a></p>
+  </div>
+  <figure class="v2-une">
+    <a href="{une["yt"]}" rel="noopener" aria-label="Voir « {esc(une["title"])} » sur YouTube"><img src="{rel}img/{une["slug"]}-large.jpg" alt="« {esc(une["title"])} », la vidéo avec les paroles" width="1280" height="720"><span class="v2-play" aria-hidden="true">▶</span></a>
+    <figcaption><span class="v2-etiquette">À la une</span> « {esc(une["title"])} », trois poèmes réunis en une chanson : {srcs}.</figcaption>
+    <audio controls preload="none" src="{rel}{une["mp3"]}">Votre navigateur ne lit pas l’audio : <a href="{rel}{une["mp3"]}">télécharger le mp3</a>.</audio>
+  </figure>
+</section>
+
+<section class="v2-portes" aria-label="Par où commencer">
+  <a class="v2-porte" href="{rel}poemes.html"><span class="v2-porte-titre">Lire</span><span>{len(ALL)} poèmes en six parties, de l’enfance à la dernière sagesse. Chacun avec sa date et sa source.</span><span class="v2-lien">Le sommaire</span></a>
+  <a class="v2-porte" href="{rel}musique.html"><span class="v2-porte-titre">Écouter</span><span>{n_ch} chansons nées des poèmes, avec leurs paroles complètes. Et deux enregistrements de l’auteur, sans IA.</span><span class="v2-lien">La musique</span></a>
+  <a class="v2-porte" href="{rel}le-livre.html"><span class="v2-porte-titre">Emporter</span><span>Le recueil en PDF à lire, en PDF à imprimer, et en livre numérique pour Kindle et liseuses.</span><span class="v2-lien">Le livre</span></a>
+</section>
+
+<section class="v2-bloc">
+  <h2>Les six parties</h2>
+  <div class="v2-parties">{parties}</div>
+  <p class="v2-entrees">Par le début : <a href="{rel}poemes/{first["slug"]}.html">{esc(first["title"])}</a>. Par le cœur : <a href="{rel}poemes/marcher-sur-un-fil.html">Marcher sur un fil</a> ou <a href="{rel}poemes/dsm-story.html">DSM Story</a>.</p>
+</section>
+
+<section class="v2-bloc">
+  <h2>Les chansons</h2>
+  <p class="v2-chapo">Les paroles sont mes poèmes, mot pour mot. La musique et la voix ont été produites avec un outil d’intelligence artificielle, sur mes consignes : ce sont des maquettes, en attendant de vrais artistes.</p>
+  <div class="v2-chansons">{chansons}</div>
+  <p class="v2-entrees">Par l’auteur, sans IA : {enregs}.</p>
+</section>
+
+<section class="v2-bloc v2-avis">
+  <h2>Votre avis</h2>
+  <p class="v2-chapo">Certaines chansons existent en plusieurs versions. Dites-moi laquelle vous préférez : votre choix comptera pour la suite.</p>
+  <div class="v2-versions">
+    <div class="v2-version"><strong>Délirusions, voix de femme</strong><span><a href="{rel}musique.html#chanson-delirusion">Écouter</a></span><button type="button" class="v2-btn" data-vote="Délirusions, voix de femme" data-goatcounter-click="avis-delirusions-voix-de-femme">Je préfère celle-ci</button></div>
+    <div class="v2-version"><strong>Délirusions, voix d’homme</strong><span>Bientôt ici</span><button type="button" class="v2-btn" data-vote="Délirusions, voix d’homme" data-goatcounter-click="avis-delirusions-voix-d-homme">Je préfère celle-ci</button></div>
+  </div>
+  <p class="v2-merci" id="v2-merci" hidden>Merci, c’est noté.</p>
+  <p class="v2-entrees">Vous pouvez aussi le dire en commentaire sur YouTube, ou <a href="{rel}contact.html">m’écrire</a>.</p>
+</section>
+
+<section class="v2-duo">
+  <div class="v2-bloc"><h2>Soutenir</h2><p>Ce site est gratuit et le restera. Si un poème vous a plu, un don d’un euro me va très bien ; à partir de vingt euros, je vous envoie le livre imprimé et dédicacé dès qu’il existe sur papier. Et le plus simple : envoyez un poème à une personne.</p>
+    <p class="v2-boutons"><a class="v2-btn plein" href="{TIPEEE}" rel="noopener">Soutenir sur Tipeee</a> <a class="v2-btn" href="{rel}soutenir.html">Toutes les façons d’aider</a></p></div>
+  <div class="v2-bloc"><h2>Collaborer</h2><p>Je cherche une maison d’édition pour le recueil, des musiciens et des voix pour les chansons, des illustrateurs, des vidéastes. Les textes et les chansons sont tous droits réservés : écrivez-moi d’abord, on en parle.</p>
+    <p class="v2-boutons"><a class="v2-btn plein" href="{rel}contact.html">Me contacter</a></p></div>
+</section>
+{partage_html(SITE, "Marcher sur un fil, les poèmes de Delideal", "Partager", "Ce site n’a ni publicité ni algorithme : il va de main en main.")}
+</div>
+<script>document.querySelectorAll("[data-vote]").forEach(function(b){{b.addEventListener("click",function(){{document.querySelectorAll("[data-vote]").forEach(function(x){{x.classList.remove("plein");x.textContent="Je préfère celle-ci";}});b.classList.add("plein");b.textContent="Votre choix";var m=document.getElementById("v2-merci");if(m)m.hidden=false;}});}});</script>
+"""
+
 PAGES = {
 "index.html": dict(
   title="Delideal — Marcher sur un fil, poèmes",
@@ -549,6 +623,8 @@ def build():
     for name, p in PAGES.items():
         (ROOT / name).write_text(page(name, p["title"], p["description"], p["body"], robots=p.get("robots", "index,follow")), encoding="utf-8")
         written.append(name)
+    (ROOT / "apercu").mkdir(exist_ok=True)   # maquette du nouvel accueil : non référencée, hors sitemap
+    (ROOT / "apercu" / "index.html").write_text(page("apercu/index.html", "Aperçu du nouvel accueil — Delideal", "Maquette de travail.", accueil_v2("../"), rel="../", robots="noindex,nofollow"), encoding="utf-8")
     (ROOT / "poemes.html").write_text(sommaire_page(), encoding="utf-8"); written.append("poemes.html")
     (ROOT / "le-livre.html").write_text(livre_page(), encoding="utf-8"); written.append("le-livre.html")
     (ROOT / "credits.html").write_text(credits_page(), encoding="utf-8"); written.append("credits.html")
