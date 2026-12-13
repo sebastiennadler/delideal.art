@@ -328,7 +328,7 @@ def musique_blocs():
            'Les paroles sont mes poèmes, mot pour mot, parfois deux ou trois textes assemblés ; la musique et la voix ont été produites avec un outil d’intelligence artificielle, '
            'à partir de consignes de style écrites par moi. Ce sont des maquettes, abouties mais des maquettes : ce que j’espère, c’est que de vrais artistes, musiciennes et musiciens, '
            'chanteuses et chanteurs, s’emparent un jour de ces textes pour les jouer et les chanter. Si l’un d’eux vous parle, <a href="contact.html">écrivez-moi</a>.</p>'
-           '<p class="note">En bas de page, un enregistrement plus ancien, joué et chanté par moi.</p>']
+           '<p class="note">En bas de page, une improvisation au piano plus ancienne, jouée par moi, sans IA.</p>']
     for mq in MAQUETTES:
         n = len(mq["sources"])
         origine = ("sur le texte intégral de " if n == 1 else "à partir de deux textes : " if n == 2 else "à partir de trois textes : ") + ", ".join(lien(sl) for sl in mq["sources"])
@@ -339,11 +339,9 @@ def musique_blocs():
         if mq.get("genre"): ecoute = f'{esc(mq["genre"])} · {ecoute}'
         out.append(chanson_bloc(mq["slug"], mq["title"], 'Maquette <span class="etiquette">musique IA</span>', ecoute, origine, paroles_html=paroles, note=note, audio=mq.get("mp3") if not mq.get("yt") else None))
     for en in R.get("enregistrements_auteur", []):
-        out.append('<h2 id="enregistrements">Joué et chanté par l’auteur</h2>'
-                   '<p>Un enregistrement plus ancien, amateur et sans artifice : la voix, le piano et le texte sont de moi.</p>')
-        src_e = by.get(en["sources"][0])
-        paroles = render_blocks(src_e).replace('class="poeme', 'class="poeme paroles-poeme') if src_e else None
-        out.append(chanson_bloc(en["slug"], en["title"], f'{esc(en["label"])} <span class="etiquette">{esc(en["annee"])}</span>', yt(en["yt"], "voir sur YouTube"), "sur le texte intégral de " + lien(en["sources"][0]), paroles_html=paroles, audio=en["mp3"]))
+        out.append('<h2 id="enregistrements">Au piano, par l’auteur</h2>'
+                   '<p>Une improvisation plus ancienne, jouée par moi au piano, sans intelligence artificielle.</p>')
+        out.append(chanson_bloc(en["slug"], en["title"], f'{esc(en["label"])} <span class="etiquette">{esc(en["annee"])}</span> <span class="etiquette">sans IA</span>', yt(en["yt"], "voir sur YouTube"), "autour du poème " + lien(en["sources"][0]), audio=en["mp3"]))
     return "".join(out)
 
 def a_ecouter_html():

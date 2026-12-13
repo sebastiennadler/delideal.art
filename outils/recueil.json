@@ -502,7 +502,7 @@
       "kind": "piano",
       "yt": "https://www.youtube.com/watch?v=gunECfrHhX0",
       "mp3": "audio/concerto-pour-hall-de-gare.mp3",
-      "label": "Improvisation au piano, jouée et chantée par l’auteur (2015)",
+      "label": "Improvisation au piano, jouée par l’auteur (2015), sans IA",
       "chanson": "concerto-pour-hall-de-gare"
      }
     },
@@ -5304,7 +5304,7 @@
     "concerto-pour-hall-de-gare"
    ],
    "annee": "2015",
-   "label": "Improvisation au piano, jouée et chantée par l’auteur"
+   "label": "Improvisation au piano, jouée par l’auteur"
   }
  ]
 }
