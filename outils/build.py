@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261213f"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261213g"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]
@@ -111,9 +111,50 @@ def jsonld_livre():
         d["offers"] = {"@type": "Offer", "url": AMAZON, "price": "9.70", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"}
     return '<script type="application/ld+json">' + _json.dumps(d, ensure_ascii=False) + '</script>\n'
 
-def page(name, title, description, body, rel="", robots="index,follow", ogtype="website"):
+def _ld(d):
+    import json as _json
+    return '<script type="application/ld+json">' + _json.dumps(d, ensure_ascii=False) + '</script>\n'
+
+AUTEUR_LD = {"@type": "Person", "name": "Delideal", "url": SITE + "/"}
+
+def jsonld_auteur():
+    """Qui est Delideal et où le trouver : aide les moteurs à relier le site, les chaînes et les pages de l'auteur."""
+    return _ld({"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "name": "Delideal", "alternateName": "Delideal, poèmes et chansons", "url": SITE + "/", "inLanguage": "fr"},
+        {"@type": "Person", "name": "Delideal", "url": SITE + "/", "jobTitle": "Poète, parolier", "description": "Auteur du recueil de poèmes Marcher sur un fil, fragments de sensibilité bipolaire, et des chansons qui en sont tirées.",
+         "sameAs": ["https://www.youtube.com/@delideal", CHAINE_YT, "https://www.instagram.com/delideal.art/", "https://www.facebook.com/sebichouEstDelideal", TIPEEE, PF_AUTEUR]}]})
+
+def _duree_iso(d):
+    import re as _re
+    m = _re.match(r"(\d+) min (\d+)", d or "")
+    return f"PT{int(m.group(1))}M{int(m.group(2))}S" if m else None
+
+def jsonld_chansons():
+    items = []
+    for i, mq in enumerate(MAQUETTES, 1):
+        rec = {"@type": "MusicRecording", "name": mq["title"], "byArtist": {"@type": "MusicGroup", "name": "Delideal", "url": SITE + "/"},
+               "inLanguage": "fr", "url": f'{SITE}/musique.html#chanson-{mq["slug"]}', "isAccessibleForFree": True,
+               "recordingOf": {"@type": "MusicComposition", "name": mq["title"], "lyricist": AUTEUR_LD}}
+        if mq.get("genre"): rec["genre"] = mq["genre"]
+        if mq.get("yt"): rec["sameAs"] = mq["yt"]
+        if _duree_iso(mq.get("duree")): rec["duration"] = _duree_iso(mq["duree"])
+        items.append({"@type": "ListItem", "position": i, "item": rec})
+    return _ld({"@context": "https://schema.org", "@type": "ItemList", "name": "Chansons de Delideal", "itemListElement": items})
+
+def jsonld_poeme(P, e):
+    d = {"@context": "https://schema.org", "@type": "CreativeWork", "additionalType": "Poem", "name": e["title"], "genre": "Poésie", "inLanguage": "fr",
+         "author": AUTEUR_LD, "copyrightHolder": AUTEUR_LD, "url": f'{SITE}/poemes/{e["slug"]}.html', "isAccessibleForFree": True,
+         "isPartOf": {"@type": "Book", "name": FRONT["title"], "url": SITE + "/le-livre.html"}}
+    if e.get("date") and len(e["date"]) == 10:
+        j, m, a = e["date"].split("/"); d["datePublished"] = f"{a}-{m}-{j}"
+    return _ld(d)
+
+def page(name, title, description, body, rel="", robots="index,follow", ogtype="website", head_plus=""):
     canonical = SITE + "/" + ("" if name == "index.html" else name)
     head_extra = jsonld_livre() if name in ("index.html", "le-livre.html") else ""
+    if name == "index.html": head_extra += jsonld_auteur()
+    if name == "musique.html": head_extra += jsonld_chansons()
+    head_extra += head_plus
     return (HEAD.format(title=esc(title), description=esc(description), robots=robots, ogtype=ogtype,
                         canonical=canonical, rel=rel, v=VERSION, nav=nav_html(rel), head_extra=head_extra)
             + body.strip("\n") + "\n"
@@ -220,8 +261,12 @@ def poem_page(i):
     nav.append(f'<a class="suiv" href="{rel}poemes/{next_[1]["slug"]}.html">{esc(next_[1]["title"])} →</a>' if next_ else "<span></span>")
     nav.append("</nav>")
     body.append("\n".join(nav))
-    desc = f'« {e["title"]} », poème de Delideal' + (f' publié le {e["date"]}' if e.get("date") else "") + f' — {P["title"]}.'
-    return page(f'poemes/{e["slug"]}.html', f'{e["title"]} — Delideal', desc, "\n".join(body), rel=rel, ogtype="article")
+    debut = " ".join(l.strip() for l in e["blocks"][0][:2]) if e.get("blocks") else ""
+    if len(debut) > 120: debut = debut[:118].rsplit(" ", 1)[0] + "…"
+    annee = e["date"][-4:] if e.get("date") else ""
+    desc = (f'« {e["title"]} », poème de Delideal' + (f' ({annee})' if annee else "") + (f' : « {debut} »' if debut else "")
+            + f' Recueil Marcher sur un fil, {P["title"]}.' + (" Aussi en chanson." if e.get("music") else ""))
+    return page(f'poemes/{e["slug"]}.html', f'{e["title"]}, poème de Delideal', desc, "\n".join(body), rel=rel, ogtype="article", head_plus=jsonld_poeme(P, e))
 
 def sommaire_page():
     body = ['<h1 class="titre-fil">Les poèmes</h1>', '<div class="fil" aria-hidden="true"></div>',
@@ -506,8 +551,8 @@ def accueil_v2(rel="../"):
 
 PAGES = {
 "index.html": dict(
-  title="Delideal — Marcher sur un fil, poèmes",
-  description="Marcher sur un fil, fragments de sensibilité bipolaire : les poèmes de Delideal, écrits depuis 2000, en lecture libre, à télécharger en PDF ; en EPUB sur Amazon.",
+  title="Delideal : poèmes et chansons, Marcher sur un fil",
+  description="Marcher sur un fil, fragments de sensibilité bipolaire : les poèmes de Delideal en lecture libre, les chansons qui en sont nées (rap, rock, punk, chanson), le livre en PDF et sur Kindle.",
   body=f"""
 <header class="couv">
 <p class="marque">Delideal · poèmes</p>
@@ -546,8 +591,8 @@ PAGES = {
 {partage_html(SITE, "Marcher sur un fil, les poèmes de Delideal", "Partager", "Ce site n’a ni publicité ni algorithme : il va de main en main. Si ces poèmes vous ont touché, envoyez-les à une personne.")}
 """),
 "musique.html": dict(
-  title="Musique — Delideal",
-  description="Les chansons nées des poèmes de Delideal, avec leurs textes complets et les liens pour les écouter : des maquettes, en attendant de vrais artistes.",
+  title="Chansons de Delideal : poèmes mis en musique, paroles complètes",
+  description="Les chansons nées des poèmes de Delideal (chanson, rock, rap, punk, musique du monde), à écouter ici ou sur YouTube, avec leurs paroles complètes. Des maquettes, en attendant de vrais artistes.",
   body=f"""
 <h1 class="titre-fil">Musique</h1>
 <div class="fil" aria-hidden="true"></div>
@@ -642,7 +687,7 @@ def build():
     urls = [SITE + "/" + ("" if n == "index.html" else n) for n in written if PAGES.get(n, {}).get("robots", "index").startswith("index")]
     urls += [f'{SITE}/poemes/{e["slug"]}.html' for _, e in ALL]
     sm = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+          + "".join(f"  <url><loc>{u}</loc><lastmod>{date.today().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")
     print(f"Pages générées : {len(written)} pages fixes + {len(ALL)} poèmes + sitemap.xml")
 
