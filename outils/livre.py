@@ -629,7 +629,8 @@ def musiques_html(pdf=False):
         n = len(mq["sources"]); srcs = ", ".join(lien_poeme(s) for s in mq["sources"])
         base = "sur le texte intégral du poème" if n == 1 else ("à partir de deux textes" if n == 2 else "à partir de trois textes")
         ecoute = ext(mq["yt"], "Écouter sur YouTube") if mq.get("yt") else ext(B.SITE + "/musique.html#chanson-" + mq["slug"], "Écouter sur delideal.art")
-        h.append(f'<h2 id="chanson-{mq["slug"]}">{esc(mq["title"])}</h2><p class="mus-item">{ecoute} · {base} : {srcs}.</p>')
+        style = (esc(mq["genre"][0].upper() + mq["genre"][1:]) + " · ") if mq.get("genre") else ""
+        h.append(f'<h2 id="chanson-{mq["slug"]}">{esc(mq["title"])}</h2><p class="mus-item">{style}{ecoute} · {base} : {srcs}.</p>')
         if mq.get("paroles"):
             h.append('<div class="paroles">' + paroles_html(mq["paroles"]) + '</div>')
         else:

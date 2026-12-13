@@ -4872,7 +4872,8 @@
       "Car je vais encore me casser la gueule"
      ]
     }
-   ]
+   ],
+   "genre": "rap"
   },
   {
    "slug": "ma-muse-onirique",
@@ -4960,7 +4961,8 @@
       "D’un univers qui nous dépasse et nous guide."
      ]
     }
-   ]
+   ],
+   "genre": "musique du monde"
   },
   {
    "slug": "meditations",
@@ -5095,7 +5097,8 @@
       "La première des sagesses, elle commence par là."
      ]
     }
-   ]
+   ],
+   "genre": "méditation"
   },
   {
    "slug": "ame-rebelle",
@@ -5107,7 +5110,8 @@
    ],
    "texte_integral": true,
    "note": true,
-   "yt": "https://www.youtube.com/watch?v=sbnVLNBoIt0"
+   "yt": "https://www.youtube.com/watch?v=sbnVLNBoIt0",
+   "genre": "punk"
   },
   {
    "slug": "delirusion",
@@ -5231,7 +5235,8 @@
     }
    ],
    "note": "Texte composé à partir de « Souvenirs du futur » et « Éclaire mes nuits ! »",
-   "yt": "https://www.youtube.com/watch?v=t44U2Jm27t8"
+   "yt": "https://www.youtube.com/watch?v=t44U2Jm27t8",
+   "genre": "opérette romantique"
   }
  ],
  "chansons_retirees_2026-10-31": [

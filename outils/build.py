@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261213d"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261213e"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]
@@ -364,7 +364,7 @@ def a_ecouter_html():
 
 def chansons_accueil():
     """Liste courte des chansons pour l'accueil."""
-    items = [f'<li><a href="musique.html#chanson-{mq["slug"]}">{esc(mq["title"])}</a> <span class="etiquette">maquette</span></li>' for mq in MAQUETTES]
+    items = [f'<li><a href="musique.html#chanson-{mq["slug"]}">{esc(mq["title"])}</a> <span class="etiquette">{esc(mq.get("genre") or "maquette")}</span></li>' for mq in MAQUETTES]
     return '<ul class="liste-poemes deux chansons-accueil">' + "".join(items) + '</ul>'
 
 def partage_html(url, texte, label="Partager", mot=""):
