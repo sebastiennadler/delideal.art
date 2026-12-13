@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261213k"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261213l"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]
@@ -223,6 +223,7 @@ def render_blocks(e):
     raise ValueError(kind)
 
 NOTE_MAQUETTE = "Texte de l’auteur, mot pour mot ; musique et voix produites avec un outil d’intelligence artificielle, sur ses consignes de style. Une maquette, en attendant de vrais artistes."
+NB_ENREG = {2: "deux", 3: "trois", 4: "quatre"}.get(len(R.get("enregistrements_auteur", [])), str(len(R.get("enregistrements_auteur", []))))
 CHAINE_YT = R.get("chaine_youtube", "https://www.youtube.com/channel/UChkfuRji-BmuCQgQiuygCog")
 PLATEFORMES = "YouTube Music, Spotify, Deezer, Apple Music, Amazon Music"
 
@@ -232,7 +233,8 @@ def music_block(e, rel=""):
         return ""
     if m.get("kind") in ("piano", "auteur"):
         ici = f'<a href="{rel}musique.html#chanson-{m["chanson"]}">écouter ici</a> · ' if m.get("mp3") else ""
-        t = f'{esc(m["label"])} : {ici}<a href="{m["yt"]}" rel="noopener">écouter sur YouTube</a>.'
+        autre = f' · <a href="{m["yt2"]}" rel="noopener">{esc(m.get("label2", "autre version"))}</a>' if m.get("yt2") else ""
+        t = f'{esc(m["label"])} : {ici}<a href="{m["yt"]}" rel="noopener">écouter sur YouTube</a>{autre}.'
         return f'<p class="musique-ligne">♪ {t}</p>'
     ecoute = (f'<a href="{m["yt"]}" rel="noopener">écouter sur YouTube</a>' if m.get("yt")
               else f'<a href="{rel}musique.html#chanson-{m["chanson"]}">écouter ici</a>')
@@ -380,7 +382,7 @@ def musique_blocs():
            'à partir de consignes de style écrites par moi. Ce sont des maquettes, abouties mais des maquettes : ce que j’espère, c’est que de vrais artistes, musiciennes et musiciens, '
            'chanteuses et chanteurs, s’emparent un jour de ces textes pour les jouer et les chanter. Si l’un d’eux vous parle, <a href="contact.html">écrivez-moi</a>.</p>'
            f'<p class="note">Pour ne pas manquer la suivante : <a href="{CHAINE_YT}?sub_confirmation=1" rel="noopener">s’abonner à la chaîne YouTube</a>.</p>'
-           '<p class="note">En bas de page, deux enregistrements plus anciens, joués par moi, sans IA.</p>']
+           f'<p class="note">En bas de page, {NB_ENREG} enregistrements plus anciens, joués par moi, sans IA.</p>']
     for mq in MAQUETTES:
         n = len(mq["sources"])
         origine = ("sur le texte intégral de " if n == 1 else "à partir de deux textes : " if n == 2 else "à partir de trois textes : ") + ", ".join(lien(sl) for sl in mq["sources"])
@@ -401,7 +403,7 @@ def musique_blocs():
         src_e = by.get(en["sources"][0])
         paroles = render_blocks(src_e).replace('class="poeme', 'class="poeme paroles-poeme') if (en.get("texte") and src_e) else None
         origine = ("sur le texte intégral de " if en.get("texte") else "autour du poème ") + lien(en["sources"][0])
-        out.append(chanson_bloc(en["slug"], en["title"], f'{esc(en["label"])} <span class="etiquette">{esc(en["annee"])}</span> <span class="etiquette">sans IA</span>', yt(en["yt"]), origine, paroles_html=paroles, audio=en.get("mp3")))
+        out.append(chanson_bloc(en["slug"], en["title"], f'{esc(en["label"])} <span class="etiquette">{esc(en["annee"])}</span> <span class="etiquette">sans IA</span>', yt(en["yt"]) + (f' · <a href="{en["yt2"]}" rel="noopener">{esc(en.get("label2", "autre version"))}</a>' if en.get("yt2") else ""), origine, paroles_html=paroles, audio=en.get("mp3")))
     return "".join(out)
 
 def a_ecouter_html():
@@ -528,7 +530,7 @@ def accueil_v2(rel="../", avis=False):
 
 <section class="v2-portes" aria-label="Par où commencer">
   <a class="v2-porte" href="{rel}poemes.html"><span class="v2-porte-titre">Lire</span><span>{len(ALL)} poèmes en six parties, de l’enfance à la dernière sagesse. Chacun avec sa date et sa source.</span><span class="v2-lien">Le sommaire</span></a>
-  <a class="v2-porte" href="{rel}musique.html"><span class="v2-porte-titre">Écouter</span><span>{n_ch} chansons nées des poèmes, avec leurs paroles complètes. Et deux enregistrements de l’auteur, sans IA.</span><span class="v2-lien">La musique</span></a>
+  <a class="v2-porte" href="{rel}musique.html"><span class="v2-porte-titre">Écouter</span><span>{n_ch} chansons nées des poèmes, avec leurs paroles complètes. Et {NB_ENREG} enregistrements de l’auteur, sans IA.</span><span class="v2-lien">La musique</span></a>
   <a class="v2-porte" href="{rel}le-livre.html"><span class="v2-porte-titre">Emporter</span><span>Le recueil en PDF à lire ou à imprimer, gratuitement, et en livre numérique Kindle sur Amazon.</span><span class="v2-lien">Le livre</span></a>
 </section>
 

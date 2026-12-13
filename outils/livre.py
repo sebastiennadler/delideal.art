@@ -103,7 +103,8 @@ def music_html(e):
     if MODE["liens"]:
         texte = "#chanson-" + m["chanson"] if MODE.get("pdf") else "musiques.xhtml#chanson-" + m["chanson"]
         if m.get("kind") in ("piano", "auteur"):
-            t = f'{esc(m["label"])} : <a href="{m["yt"]}">écouter sur YouTube</a> · <a href="{B.SITE}/musique.html#chanson-{m["chanson"]}">delideal.art</a>.'
+            autre = f' · <a href="{m["yt2"]}">{esc(m.get("label2", "autre version"))}</a>' if m.get("yt2") else ""
+            t = f'{esc(m["label"])} : <a href="{m["yt"]}">écouter sur YouTube</a>{autre} · <a href="{B.SITE}/musique.html#chanson-{m["chanson"]}">delideal.art</a>.'
         else:
             ecoute = (f'<a href="{m["yt"]}">écouter sur YouTube</a>' if m.get("yt")
                       else f'<a href="{B.SITE}/musique.html#chanson-{m["chanson"]}">écouter sur delideal.art</a>')
@@ -640,7 +641,7 @@ def musiques_html(pdf=False):
         h.append('<h2 id="enregistrements">Par l’auteur, sans IA</h2><p>Des enregistrements plus anciens, amateurs, joués par moi, sans intelligence artificielle.</p>')
     for en in enregs:
         base = "sur le texte intégral du poème" if en.get("texte") else "autour du poème"
-        h.append(f'<h2 id="chanson-{en["slug"]}">{esc(en["title"])}</h2><p class="mus-item">{esc(en["label"])} ({esc(en["annee"])}) · {ext(en["yt"], "Écouter sur YouTube")} · {base} : {lien_poeme(en["sources"][0])}.</p>')
+        h.append(f'<h2 id="chanson-{en["slug"]}">{esc(en["title"])}</h2><p class="mus-item">{esc(en["label"])} ({esc(en["annee"])}) · {ext(en["yt"], "Écouter sur YouTube")}{(" · " + ext(en["yt2"], en.get("label2", "autre version"))) if en.get("yt2") else ""} · {base} : {lien_poeme(en["sources"][0])}.</p>')
         if en.get("texte"):
             h.append('<div class="paroles">' + poeme_paroles(by_slug[en["sources"][0]]) + '</div>')
     return "".join(h)
