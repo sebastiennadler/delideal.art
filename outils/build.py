@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 VERSION = "20261209a"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
-       ("musique.html", "Musique"), ("soutenir.html", "Soutenir")]
+       ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]
 # ("a-propos.html", "À propos") : page retirée du menu le 29/10/2026 à la demande de l'auteur, à réécrire par lui.
 PF_AUTEUR = "https://www.poeme-france.com/auteur/delideal/"
 TIPEEE = "https://fr.tipeee.com/delideal"
@@ -86,8 +86,8 @@ HEAD = """<!DOCTYPE html>
 
 FOOT = """</main>
 <footer>
-<p>© {year} Delideal — textes écrits depuis 2000, publiés depuis 2014. Tous droits réservés.</p>
-<p><a href="{rel}credits.html">Crédits</a> · <a href="{rel}soutenir.html">Soutenir</a> · <a href="{TIPEEE}" rel="noopener">Tipeee</a> · <a href="{rel}mentions-legales.html">Mentions légales</a></p>
+<p>© {year} Delideal. Textes écrits depuis 2000, publiés depuis 2014. Textes, chansons et enregistrements : tous droits réservés.</p>
+<p><a href="{rel}contact.html">Contact</a> · <a href="{rel}credits.html">Crédits</a> · <a href="{rel}soutenir.html">Soutenir</a> · <a href="{TIPEEE}" rel="noopener">Tipeee</a> · <a href="{rel}mentions-legales.html">Mentions légales</a></p>
 </footer>
 </body>
 </html>
@@ -327,7 +327,7 @@ def musique_blocs():
     out = [f'<p>{NOMBRES_MIN.get(len(MAQUETTES), len(MAQUETTES))} de mes textes sont devenus des chansons. Elles sont sur <a href="{CHAINE_YT}" rel="noopener">ma chaîne YouTube</a> et, sous le nom Delideal, sur {PLATEFORMES} ; les plus récentes s’écoutent d’abord ici, le temps qu’elles arrivent sur les plateformes. '
            'Les paroles sont mes poèmes, mot pour mot, parfois deux ou trois textes assemblés ; la musique et la voix ont été produites avec un outil d’intelligence artificielle, '
            'à partir de consignes de style écrites par moi. Ce sont des maquettes, abouties mais des maquettes : ce que j’espère, c’est que de vrais artistes, musiciennes et musiciens, '
-           'chanteuses et chanteurs, s’emparent un jour de ces textes pour les jouer et les chanter. Si l’un d’eux vous parle, <a href="soutenir.html">écrivez-moi</a>.</p>'
+           'chanteuses et chanteurs, s’emparent un jour de ces textes pour les jouer et les chanter. Si l’un d’eux vous parle, <a href="contact.html">écrivez-moi</a>.</p>'
            '<p class="note">En bas de page, un enregistrement plus ancien, joué et chanté par moi.</p>']
     for mq in MAQUETTES:
         n = len(mq["sources"])
@@ -463,7 +463,7 @@ PAGES = {
 
 <h2>Soutenir</h2>
 <p>Ce site est gratuit et le restera : personne ne doit avoir à choisir entre lire et payer. {LIVRE_NUM} Le site, le matériel pour la musique, les heures : tout cela a un coût, et le premier but est de rentrer dans mes frais. Si un seul poème vous a plu, un don d’un euro — le prix d’un café — me va très bien ; à partir de vingt euros, je vous envoie le livre imprimé et dédicacé, dès qu’il existe sur papier (cela peut prendre plusieurs mois). Vous pouvez aussi proposer de mettre ces textes en musique ou en images, ou simplement m’écrire.</p>
-<p class="soutien"><a class="bouton" href="{TIPEEE}" rel="noopener">Soutenir sur Tipeee</a> <a href="soutenir.html">Éditeurs, musiciens, illustrateurs, vidéastes, contact</a></p>
+<p class="soutien"><a class="bouton" href="{TIPEEE}" rel="noopener">Soutenir sur Tipeee</a> <a href="contact.html">Éditeurs, musiciens, illustrateurs, vidéastes : me contacter</a></p>
 {partage_html(SITE, "Marcher sur un fil, les poèmes de Delideal", "Partager", "Ce site n’a ni publicité ni algorithme : il va de main en main. Si ces poèmes vous ont touché, envoyez-les à une personne.")}
 """),
 "musique.html": dict(
@@ -474,6 +474,21 @@ PAGES = {
 <div class="fil" aria-hidden="true"></div>
 <p class="intro-site">Les chansons nées de <em>Marcher sur un fil</em>, avec leurs textes complets et les liens pour les écouter.</p>
 {musique_blocs()}
+"""),
+"contact.html": dict(
+  title="Contact — Delideal",
+  description="Écrire à Delideal : lecteurs, éditeurs, musiciens, chanteurs, illustrateurs, vidéastes. Collaborations et droits.",
+  body=f"""
+<h1 class="titre-fil">Contact</h1>
+<div class="fil" aria-hidden="true"></div>
+<p>Pour m’écrire : <a class="courriel" data-u="sebastien.nadler" data-d="gmail.com" href="#">sebastien.nadler [at] gmail.com</a>.</p>
+<p>Je lis tout et je réponds : lecteurs, éditeurs, musiciens, chanteurs, illustrateurs, vidéastes, journalistes.</p>
+<p>On me trouve aussi sur <a href="https://www.instagram.com/delideal.art/" rel="noopener">Instagram</a>, sur <a href="https://www.facebook.com/sebichouEstDelideal" rel="noopener">Facebook</a> et sur <a href="{CHAINE_YT}" rel="noopener">YouTube</a>.</p>
+<h2>Collaborations</h2>
+<p>Je cherche des collaborations : une maison d’édition pour le recueil, des musiciennes et des musiciens, des chanteuses et des chanteurs pour jouer et chanter ces textes, des illustrateurs, des vidéastes. Si un texte ou une chanson vous parle, écrivez-moi : on en discute, sans engagement de part et d’autre.</p>
+<h2>Droits</h2>
+<p>Tous droits réservés. Les poèmes, les paroles, les chansons et les enregistrements de ce site ne peuvent pas être reproduits, diffusés, adaptés, mis en musique ou utilisés commercialement sans mon accord écrit. Cela vaut pour tout : ce que j’ai joué et chanté moi-même comme les maquettes produites avec un outil d’intelligence artificielle, puisque leurs paroles sont mes poèmes, mot pour mot.</p>
+<p>Chercher des collaborations ne veut pas dire que tout est libre : demandez-moi d’abord. Partager le lien d’une page ou d’une chanson, en revanche, est toujours bienvenu.</p>
 """),
 "soutenir.html": dict(
   title="Soutenir — Delideal",
@@ -489,14 +504,14 @@ PAGES = {
 <h2>Faire boule de neige</h2>
 <p>Ce recueil n’a ni éditeur ni publicité : il ne circulera que si vous le faites circuler. Si un texte vous a touché, envoyez-le à une personne, une seule, en lui disant pourquoi. Partagez une chanson. {AVIS_AMAZON} Parlez-en à un libraire, à un éditeur, à un musicien. Un poème qui passe de main en main, c’est déjà une édition.</p>
 <h2>Éditer</h2>
-<p>Je cherche une maison d’édition pour le recueil. Le manuscrit est prêt et se lit en entier sur ce site. Écrivez-moi : <a class="courriel" data-u="sebastien.nadler" data-d="gmail.com" href="#">sebastien.nadler [at] gmail.com</a>.</p>
+<p>Je cherche une maison d’édition pour le recueil. Le manuscrit est prêt et se lit en entier sur ce site. <a href="contact.html">Écrivez-moi</a>.</p>
 <h2>Mettre en musique</h2>
-<p>Plusieurs poèmes sont déjà des chansons, d’autres n’existent qu’en maquette : la page <a href="musique.html">Musique</a> montre la direction. Si vous êtes musicienne ou musicien et qu’un texte vous parle, même adresse.</p>
+<p>Plusieurs poèmes sont déjà des chansons, d’autres n’existent qu’en maquette : la page <a href="musique.html">Musique</a> montre la direction. Si vous êtes musicienne ou musicien et qu’un texte vous parle, <a href="contact.html">écrivez-moi</a>.</p>
 <h2>Faire connaître</h2>
 <p>Le plus simple, et ce qui compte le plus : faire lire. Un lien envoyé à une personne vaut mieux qu’une publicité.</p>
 {partage_html(SITE, "Marcher sur un fil, les poèmes de Delideal", "Partager", "Une personne à qui vous l’envoyez, c’est déjà beaucoup.")}
 <h2>Illustrer, filmer</h2>
-<p>Ce site est volontairement sans image. Le livre, lui, pourrait en avoir : dessin, peinture, gravure, photographie. Et les chansons mériteraient des clips. Si vous illustrez, si vous filmez ou montez des images, et qu’un texte ou une musique vous inspire, écrivez-moi, même adresse — on en parle, sans engagement de part et d’autre.</p>
+<p>Ce site est volontairement sans image. Le livre, lui, pourrait en avoir : dessin, peinture, gravure, photographie. Et les chansons mériteraient des clips. Si vous illustrez, si vous filmez ou montez des images, et qu’un texte ou une musique vous inspire, <a href="contact.html">écrivez-moi</a> : on en parle, sans engagement de part et d’autre.</p>
 """),
 "404.html": dict(
   title="Page introuvable — Delideal", robots="noindex,nofollow",

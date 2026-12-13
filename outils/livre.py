@@ -101,8 +101,16 @@ def music_html(e):
     if not m:
         return ""
     if MODE["liens"]:
-        t = (f'{esc(m["label"])} : <a href="{m["yt"]}">écouter sur YouTube</a> · <a href="{"#chanson-" + m["chanson"] if MODE.get("pdf") else "musiques.xhtml#chanson-" + m["chanson"]}">le texte de la chanson</a>. '
-             'Une maquette : texte de l’auteur, mot pour mot, musique et voix produites avec un outil d’intelligence artificielle.')
+        texte = "#chanson-" + m["chanson"] if MODE.get("pdf") else "musiques.xhtml#chanson-" + m["chanson"]
+        if m.get("kind") == "piano":
+            t = f'{esc(m["label"])} : <a href="{B.SITE}/musique.html#chanson-{m["chanson"]}">écouter sur delideal.art</a> · <a href="{m["yt"]}">voir sur YouTube</a>.'
+        else:
+            ecoute = (f'<a href="{m["yt"]}">écouter sur YouTube</a>' if m.get("yt")
+                      else f'<a href="{B.SITE}/musique.html#chanson-{m["chanson"]}">écouter sur delideal.art</a>')
+            t = (f'{esc(m["label"])} : {ecoute} · <a href="{texte}">le texte de la chanson</a>. '
+                 'Une maquette : texte de l’auteur, mot pour mot, musique et voix produites avec un outil d’intelligence artificielle.')
+    elif m.get("kind") == "piano":
+        t = f'{esc(m["label"])} ; à écouter sur delideal.art/musique.html.'
     else:
         t = f'{esc(m["label"])} — une maquette, texte de l’auteur mot pour mot ; voir « Les musiques » en fin de livre.'
     return f'<p class="musique">♪ {t}</p>'
