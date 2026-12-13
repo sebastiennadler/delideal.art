@@ -5333,7 +5333,15 @@
    ],
    "note": "Texte composé à partir de « Souvenirs du futur » et « Éclaire mes nuits ! »",
    "yt": "https://www.youtube.com/watch?v=t44U2Jm27t8",
-   "genre": "opérette romantique"
+   "genre": "opérette romantique",
+   "versions": [
+    {
+     "label": "voix d’homme",
+     "mp3": "audio/delirusions-homme.mp3",
+     "duree": "5 min 32"
+    }
+   ],
+   "version_principale": "voix de femme"
   }
  ],
  "chansons_retirees_2026-10-31": [

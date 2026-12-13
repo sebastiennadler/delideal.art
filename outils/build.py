@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261213i"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261213j"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]
@@ -349,12 +349,16 @@ def paroles_blocs(secs):
         if strophe: out.append('<p class="strophe">' + "<br>".join(strophe) + '</p>')
     return "".join(out)
 
-def chanson_bloc(slug, titre, etiquette, ecoute, origine, paroles_html=None, renvoi=None, note=None, audio=None):
+def chanson_bloc(slug, titre, etiquette, ecoute, origine, paroles_html=None, renvoi=None, note=None, audio=None, versions=None, principale=None):
     """Un bloc par chanson : titre, nature, écoute, origine, puis le texte complet (ou le renvoi au poème)."""
     h = [f'<article class="chanson" id="chanson-{slug}"><h3>{esc(titre)}</h3>',
          f'<p class="chanson-meta">{etiquette} · {ecoute}' + (f' · {origine}' if origine else "") + '</p>']
     if audio:
         h.append(f'<audio controls preload="none" src="{audio}" style="width:100%; margin:.4rem 0 .6rem">Votre navigateur ne lit pas l’audio : <a href="{audio}">télécharger le mp3</a>.</audio>')
+    for v in (versions or []):
+        h.append(f'<p class="chanson-meta"><strong>Autre version : {esc(v["label"])}</strong>' + (f' ({esc(v["duree"])})' if v.get("duree") else "") + ', à écouter ici.'
+                 + (f' La première est chantée par une {esc(principale)}.' if principale else "") + ' Laquelle préférez-vous ? <a href="index.html#votre-avis">Donnez votre avis</a>.</p>'
+                 f'<audio controls preload="none" src="{v["mp3"]}" style="width:100%; margin:.2rem 0 .6rem">Votre navigateur ne lit pas l’audio : <a href="{v["mp3"]}">télécharger le mp3</a>.</audio>')
     if note:
         h.append(f'<p class="note-auteur">{esc(note)}</p>')
     if paroles_html:
@@ -384,7 +388,7 @@ def musique_blocs():
         ici = "à écouter ici" + (f' ({mq["duree"]})' if mq.get("duree") else "")
         ecoute = (ici + " · " + yt(mq["yt"], "voir la vidéo sur YouTube")) if (lecteur and mq.get("yt")) else (yt(mq["yt"]) if mq.get("yt") else ici)
         if mq.get("genre"): ecoute = f'{esc(mq["genre"])} · {ecoute}'
-        out.append(chanson_bloc(mq["slug"], mq["title"], 'Maquette <span class="etiquette">musique IA</span>', ecoute, origine, paroles_html=paroles, note=note, audio=lecteur))
+        out.append(chanson_bloc(mq["slug"], mq["title"], 'Maquette <span class="etiquette">musique IA</span>', ecoute, origine, paroles_html=paroles, note=note, audio=lecteur, versions=mq.get("versions"), principale=mq.get("version_principale")))
     enregs = R.get("enregistrements_auteur", [])
     if enregs:
         out.append('<h2 id="enregistrements">Par l’auteur, sans IA</h2>'
@@ -490,12 +494,12 @@ def accueil_v2(rel="../", avis=False):
                        f'<strong>{esc(mq["title"])}</strong><span>{esc(GENRES.get(mq["slug"], "chanson"))}</span></a>' for mq in MAQUETTES)
     enregs = " · ".join(f'<a href="{rel}musique.html#chanson-{en["slug"]}">{esc(en["title"])}</a>' for en in R.get("enregistrements_auteur", []))
     srcs = ", ".join(f'<a href="{rel}poemes/{sl}.html">{esc(by[sl]["title"])}</a>' for sl in une["sources"])
-    AVIS = f"""<section class="v2-bloc v2-avis">
+    AVIS = f"""<section class="v2-bloc v2-avis" id="votre-avis">
   <h2>Votre avis</h2>
-  <p class="v2-chapo">Certaines chansons existent en plusieurs versions. Dites-moi laquelle vous préférez : votre choix comptera pour la suite.</p>
+  <p class="v2-chapo">« Délirusions » existe en deux versions, chantées par une voix de femme et par une voix d’homme. Dites-moi laquelle vous préférez : votre choix comptera pour la suite.</p>
   <div class="v2-versions">
     <div class="v2-version"><strong>Délirusions, voix de femme</strong><span><a href="{rel}musique.html#chanson-delirusion">Écouter</a></span><button type="button" class="v2-btn" data-vote="Délirusions, voix de femme" data-goatcounter-click="avis-delirusions-voix-de-femme">Je préfère celle-ci</button></div>
-    <div class="v2-version"><strong>Délirusions, voix d’homme</strong><span>Bientôt ici</span><button type="button" class="v2-btn" data-vote="Délirusions, voix d’homme" data-goatcounter-click="avis-delirusions-voix-d-homme">Je préfère celle-ci</button></div>
+    <div class="v2-version"><strong>Délirusions, voix d’homme</strong><span><a href="{rel}musique.html#chanson-delirusion">Écouter</a></span><button type="button" class="v2-btn" data-vote="Délirusions, voix d’homme" data-goatcounter-click="avis-delirusions-voix-d-homme">Je préfère celle-ci</button></div>
   </div>
   <p class="v2-merci" id="v2-merci" hidden>Merci, c’est noté.</p>
   <p class="v2-entrees">Vous pouvez aussi le dire en commentaire sur YouTube, ou <a href="{rel}contact.html">m’écrire</a>.</p>
@@ -553,7 +557,7 @@ PAGES = {
 "index.html": dict(
   title="Delideal : poèmes et chansons, Marcher sur un fil",
   description="Marcher sur un fil, fragments de sensibilité bipolaire : les poèmes de Delideal en lecture libre, les chansons qui en sont nées (rap, rock, punk, chanson), le livre en PDF et sur Kindle.",
-  body=accueil_v2("")),
+  body=accueil_v2("", avis=True)),
 "musique.html": dict(
   title="Chansons de Delideal : poèmes mis en musique, paroles complètes",
   description="Les chansons nées des poèmes de Delideal (chanson, rock, rap, punk, musique du monde), à écouter ici ou sur YouTube, avec leurs paroles complètes. Des maquettes, en attendant de vrais artistes.",
