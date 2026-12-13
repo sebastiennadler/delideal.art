@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261213c"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261213d"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]
@@ -441,7 +441,7 @@ def accueil_v2(rel="../"):
     n_txt = NOMBRES.get(len(ALL), str(len(ALL))); n_ch = NOMBRES_MIN.get(len(MAQUETTES), str(len(MAQUETTES)))
     parties = "".join(f'<a class="v2-partie" href="{rel}poemes.html#partie-{P["num"]}"><span class="num">{P["num"]}</span>'
                       f'<strong>{esc(P["title"])}</strong><span>{esc(P.get("chapeau", "").split(chr(10))[0])}</span></a>' for P in PARTS)
-    chansons = "".join(f'<a class="v2-chanson" href="{rel}musique.html#chanson-{mq["slug"]}"><img src="{rel}img/{mq["slug"]}.jpg" alt="" loading="lazy" width="480" height="480">'
+    chansons = "".join(f'<a class="v2-chanson" href="{rel}musique.html#chanson-{mq["slug"]}"><img src="{rel}img/{mq["slug"]}.jpg?v={VERSION}" alt="" loading="lazy" width="480" height="480">'
                        f'<strong>{esc(mq["title"])}</strong><span>{esc(GENRES.get(mq["slug"], "chanson"))}</span></a>' for mq in MAQUETTES)
     enregs = " · ".join(f'<a href="{rel}musique.html#chanson-{en["slug"]}">{esc(en["title"])}</a>' for en in R.get("enregistrements_auteur", []))
     srcs = ", ".join(f'<a href="{rel}poemes/{sl}.html">{esc(by[sl]["title"])}</a>' for sl in une["sources"])
