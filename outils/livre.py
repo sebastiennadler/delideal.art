@@ -31,7 +31,7 @@ ANNEE = datetime.date.today().year
 SITE = "https://delideal.art"
 TIPEEE = "https://fr.tipeee.com/delideal"
 MODE = {"liens": True, "amazon": False, "manuscrit": False, "editeur": None}   # editeur : dossier pour une maison d’édition (HTML de présentation)   # manuscrit : exemplaire à envoyer à un préfacier (remerciements « à venir »)   # liens : actifs (écran, EPUB) ou non (imprimable) ; amazon : version vendue sur Amazon
-PRIX_AMAZON = ('<p>Ce livre se lit aussi gratuitement, en entier, sur delideal.art : personne ne doit avoir à choisir entre lire et payer. '
+PRIX_AMAZON = ('<p>Ce livre se lit aussi gratuitement, en entier, sur delideal.art. '
                'Le site, le matériel pour la musique, les heures : tout cela a un coût, et le premier but est de rentrer dans mes frais. '
                'Si un seul poème vous a plu, un don d’un euro sur Tipeee — le prix d’un café — me va très bien : il m’arrive presque entier. '
                'À partir de vingt euros, je m’engage à envoyer le livre imprimé et dédicacé aux cinquante premières personnes, dès qu’il existe sur papier, '
@@ -76,8 +76,8 @@ def fin_html():
         soutien = (PRIX_AMAZON.replace('sur Tipeee', f'sur <a href="{TIPEEE}">Tipeee</a> ({TIPEEE.replace("https://", "")})')
                    .replace('sur delideal.art', f'sur <a href="{SITE}">delideal.art</a>'))
         if MODE.get("amazon"):   # version vendue : pas d’appel au don, l’achat est déjà le soutien
-            soutien = (f'<p>Vous avez acheté ce livre : merci, c’est déjà un soutien. Il se lit aussi gratuitement, en entier, sur <a href="{SITE}">delideal.art</a> : '
-                       'personne ne doit avoir à choisir entre lire et payer. Lire, c’est déjà beaucoup.</p>')
+            soutien = (f'<p>Vous avez acheté ce livre : merci, c’est déjà un soutien. Il se lit aussi gratuitement, en entier, sur <a href="{SITE}">delideal.art</a>. '
+                       'Lire, c’est déjà beaucoup.</p>')
         else:
             soutien = soutien.replace('Ce livre se lit aussi gratuitement, en entier, sur', 'Ce livre se lit gratuitement, en entier, sur')
         return (soutien

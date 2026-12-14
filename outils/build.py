@@ -341,6 +341,9 @@ MAQUETTES = R.get("maquettes", [])
 SOURCES_CHANSONS = sorted({sl for mq in MAQUETTES for sl in mq.get("sources", [])})
 NOMBRES_SOURCES = {11: "Onze", 12: "Douze", 13: "Treize", 14: "Quatorze", 15: "Quinze", 16: "Seize", 17: "Dix-sept", 18: "Dix-huit", 19: "Dix-neuf", 20: "Vingt"}
 N_SOURCES = NOMBRES_SOURCES.get(len(SOURCES_CHANSONS), NOMBRES_MIN.get(len(SOURCES_CHANSONS), str(len(SOURCES_CHANSONS))))
+# La chanson mise à la une de l'accueil : clé "a_la_une" de recueil.json (à défaut, la première). Il lui faut img/<slug>-large.jpg (1280 × 720), un mp3 et un lien YouTube.
+UNE = next((mq for mq in MAQUETTES if mq["slug"] == R.get("a_la_une")), MAQUETTES[0])
+UNE_ORIGINE = {1: "un poème devenu chanson", 2: "deux poèmes réunis en une chanson", 3: "trois poèmes réunis en une chanson"}[len(UNE["sources"])]
 TITRES = {e["slug"]: e["title"] for _, e in ALL}
 
 CHANSONS = R.get("chansons", [])
@@ -500,7 +503,7 @@ GENRES = {"oula": "punk rock", "le-lac-en-hiver": "chanson", "nuit-divresse": "r
 
 def accueil_v2(rel="../", avis=False):
     by = {e["slug"]: e for _, e in ALL}
-    first = ALL[0][1]; une = MAQUETTES[0]
+    first = ALL[0][1]; une = UNE
     n_txt = NOMBRES.get(len(ALL), str(len(ALL))); n_ch = NOMBRES_MIN.get(len(MAQUETTES), str(len(MAQUETTES)))
     parties = "".join(f'<a class="v2-partie" href="{rel}poemes.html#partie-{P["num"]}"><span class="num">{P["num"]}</span>'
                       f'<strong>{esc(P["title"])}</strong><span>{esc(P.get("chapeau", "").split(chr(10))[0])}</span></a>' for P in PARTS)
@@ -531,7 +534,7 @@ def accueil_v2(rel="../", avis=False):
   </div>
   <figure class="v2-une">
     <a href="{une["yt"]}" rel="noopener" aria-label="Voir « {esc(une["title"])} » sur YouTube"><img src="{rel}img/{une["slug"]}-large.jpg" alt="« {esc(une["title"])} », la vidéo avec les paroles" width="1280" height="720"><span class="v2-play" aria-hidden="true">▶</span></a>
-    <figcaption><span class="v2-etiquette">À la une</span> « {esc(une["title"])} », trois poèmes réunis en une chanson : {srcs}.</figcaption>
+    <figcaption><span class="v2-etiquette">À la une</span> « {esc(une["title"])} », {UNE_ORIGINE} : {srcs}.</figcaption>
     <audio controls preload="none" src="{rel}{une["mp3"]}">Votre navigateur ne lit pas l’audio : <a href="{rel}{une["mp3"]}">télécharger le mp3</a>.</audio>
   </figure>
 </section>
@@ -557,7 +560,7 @@ def accueil_v2(rel="../", avis=False):
 
 {AVIS}
 <section class="v2-duo">
-  <div class="v2-bloc"><h2>Soutenir</h2><p>Ce site est gratuit et le restera. Si un poème vous a plu, un don d’un euro me va très bien ; à partir de vingt euros, je vous envoie le livre imprimé et dédicacé dès qu’il existe sur papier. Et le plus simple : envoyez un poème à une personne.</p>
+  <div class="v2-bloc"><h2>Soutenir</h2><p>Ce site est gratuit. Si un poème vous a plu, un don d’un euro me va très bien ; à partir de vingt euros, je vous envoie le livre imprimé et dédicacé dès qu’il existe sur papier. Et le plus simple : envoyez un poème à une personne.</p>
     <p class="v2-boutons"><a class="v2-btn plein" href="{TIPEEE}" rel="noopener">Soutenir sur Tipeee</a> <a class="v2-btn" href="{rel}soutenir.html">Toutes les façons d’aider</a></p></div>
   <div class="v2-bloc"><h2>Collaborer</h2><p>Je cherche une maison d’édition pour le recueil, des musiciens et des voix pour les chansons, des illustrateurs, des vidéastes. Les textes et les chansons sont tous droits réservés : écrivez-moi d’abord, on en parle.</p>
     <p class="v2-boutons"><a class="v2-btn plein" href="{rel}contact.html">Me contacter</a></p></div>
@@ -602,7 +605,7 @@ PAGES = {
   body=f"""
 <h1 class="titre-fil">Soutenir</h1>
 <div class="fil" aria-hidden="true"></div>
-<p>Écrire, publier, mettre en musique : tout cela prend du temps et un peu d’argent — le site et son nom de domaine, le matériel pour enregistrer, les heures. Ce site est gratuit et sans publicité, et il le restera. Le premier but est simple : rentrer dans mes frais. Voici cinq façons d’aider.</p>
+<p>Écrire, publier, mettre en musique : tout cela prend du temps et un peu d’argent — le site et son nom de domaine, le matériel pour enregistrer, les heures. Ce site est gratuit et sans publicité. Le premier but est simple : rentrer dans mes frais. Voici cinq façons d’aider.</p>
 <h2>Contribuer</h2>
 <p>Un don, ponctuel ou mensuel, sur Tipeee, plateforme française dédiée aux créateurs. Il sert à faire vivre ce site, à continuer d’écrire, et à réunir les moyens de publier le recueil <em>Marcher sur un fil</em> en vrai livre.</p>
 <p><a class="bouton" href="{TIPEEE}" rel="noopener">Soutenir Delideal sur Tipeee</a></p>
