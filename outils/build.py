@@ -23,6 +23,8 @@ NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", 
 # ("a-propos.html", "À propos") : page retirée du menu le 29/10/2026 à la demande de l'auteur, à réécrire par lui.
 PF_AUTEUR = "https://www.poeme-france.com/auteur/delideal/"
 TIPEEE = "https://fr.tipeee.com/delideal"
+INSTAGRAM = "https://www.instagram.com/delideal.art/"
+FACEBOOK = "https://www.facebook.com/sebichouEstDelideal"   # si le nom d'utilisateur de la page change, c'est la seule ligne à modifier
 AMAZON = "https://www.amazon.fr/dp/B0HPXCFGB5"   # fiche Amazon de l’EPUB (ASIN B0HPXCFGB5, 9,70 €) ; v5 republiée le 10/12/2026 ; mettre "" pour afficher « à paraître »
 PRIX = "9,70 €"
 LIVRE_NUM = (f'Le recueil existe aussi en livre numérique, <a href="{AMAZON}" rel="noopener">sur Amazon</a>.' if AMAZON
@@ -88,6 +90,7 @@ FOOT = """</main>
 <footer>
 <p>© {year} Delideal. Textes écrits depuis 2000, publiés depuis 2014. Textes, chansons et enregistrements : tous droits réservés.</p>
 <p><a href="{rel}contact.html">Contact</a> · <a href="{rel}credits.html">Crédits</a> · <a href="{rel}soutenir.html">Soutenir</a> · <a href="{TIPEEE}" rel="noopener">Tipeee</a> · <a href="{rel}mentions-legales.html">Mentions légales</a></p>
+<p><a href="{INSTAGRAM}" rel="noopener">Instagram</a> · <a href="{FACEBOOK}" rel="noopener">Facebook</a> · <a href="{CHAINE_YT}" rel="noopener">YouTube</a></p>
 </footer>
 </body>
 </html>
@@ -122,7 +125,7 @@ def jsonld_auteur():
     return _ld({"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "name": "Delideal", "alternateName": "Delideal, poèmes et chansons", "url": SITE + "/", "inLanguage": "fr"},
         {"@type": "Person", "name": "Delideal", "url": SITE + "/", "jobTitle": "Poète, parolier", "description": "Auteur du recueil de poèmes Marcher sur un fil, fragments de sensibilité bipolaire, et des chansons qui en sont tirées.",
-         "sameAs": ["https://www.youtube.com/@delideal", CHAINE_YT, "https://www.instagram.com/delideal.art/", "https://www.facebook.com/sebichouEstDelideal", TIPEEE, PF_AUTEUR]}]})
+         "sameAs": ["https://www.youtube.com/@delideal", CHAINE_YT, INSTAGRAM, FACEBOOK, TIPEEE, PF_AUTEUR]}]})
 
 def _duree_iso(d):
     import re as _re
@@ -160,7 +163,7 @@ def page(name, title, description, body, rel="", robots="index,follow", ogtype="
     return (HEAD.format(title=esc(title), description=esc(description), robots=robots, ogtype=ogtype,
                         canonical=canonical, rel=rel, v=VERSION, nav=nav_html(rel), head_extra=head_extra)
             + body.strip("\n") + "\n"
-            + FOOT.format(year=date.today().year, rel=rel, pf=PF_AUTEUR, TIPEEE=TIPEEE))
+            + FOOT.format(year=date.today().year, rel=rel, pf=PF_AUTEUR, TIPEEE=TIPEEE, INSTAGRAM=INSTAGRAM, FACEBOOK=FACEBOOK, CHAINE_YT=CHAINE_YT))
 
 # ---------------------------------------------------------------- recueil
 R = json.loads((ROOT / "outils" / "recueil.json").read_text(encoding="utf-8"))
@@ -582,7 +585,7 @@ PAGES = {
 <div class="fil" aria-hidden="true"></div>
 <p>Pour m’écrire : <a class="courriel" data-u="sebastien.nadler" data-d="gmail.com" href="#">sebastien.nadler [at] gmail.com</a>.</p>
 <p>Je lis tout et je réponds : lecteurs, éditeurs, musiciens, chanteurs, illustrateurs, vidéastes, journalistes.</p>
-<p>On me trouve aussi sur <a href="https://www.instagram.com/delideal.art/" rel="noopener">Instagram</a>, sur <a href="https://www.facebook.com/sebichouEstDelideal" rel="noopener">Facebook</a> et sur <a href="{CHAINE_YT}" rel="noopener">YouTube</a>.</p>
+<p>On me trouve aussi sur <a href="{INSTAGRAM}" rel="noopener">Instagram</a>, sur <a href="{FACEBOOK}" rel="noopener">Facebook</a> et sur <a href="{CHAINE_YT}" rel="noopener">YouTube</a>.</p>
 <h2>Collaborations</h2>
 <p>Je cherche des collaborations : une maison d’édition pour le recueil, des musiciennes et des musiciens, des chanteuses et des chanteurs pour jouer et chanter ces textes, des illustrateurs, des vidéastes. Si un texte ou une chanson vous parle, écrivez-moi : on en discute, sans engagement de part et d’autre.</p>
 <h2>Droits</h2>
