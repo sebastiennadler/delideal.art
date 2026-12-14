@@ -337,6 +337,10 @@ def chapeau_html(P):
     return "<br>\n".join(esc(l) for l in P.get("chapeau", "").split("\n"))
 
 MAQUETTES = R.get("maquettes", [])
+# Les textes devenus chansons : chaque texte est compté une seule fois, même s'il nourrit deux chansons.
+SOURCES_CHANSONS = sorted({sl for mq in MAQUETTES for sl in mq.get("sources", [])})
+NOMBRES_SOURCES = {11: "Onze", 12: "Douze", 13: "Treize", 14: "Quatorze", 15: "Quinze", 16: "Seize", 17: "Dix-sept", 18: "Dix-huit", 19: "Dix-neuf", 20: "Vingt"}
+N_SOURCES = NOMBRES_SOURCES.get(len(SOURCES_CHANSONS), NOMBRES_MIN.get(len(SOURCES_CHANSONS), str(len(SOURCES_CHANSONS))))
 TITRES = {e["slug"]: e["title"] for _, e in ALL}
 
 CHANSONS = R.get("chansons", [])
@@ -381,7 +385,7 @@ def musique_blocs():
     def lien(sl):
         e = by.get(sl); return f'<a href="poemes/{sl}.html">{esc(e["title"])}</a>' if e else esc(sl)
     yt = lambda u, t="écouter sur YouTube": f'<a href="{u}" rel="noopener">{t}</a>'
-    out = [f'<p>{NOMBRES_MIN.get(len(MAQUETTES), len(MAQUETTES))} de mes textes sont devenus des chansons. Elles forment un même album, « Marcher sur un fil », né du recueil du même nom, à écouter d’une traite <a href="{ALBUM_YT}" rel="noopener">sur YouTube</a>. Cinq sont déjà en vente et en écoute, sous le nom Delideal, sur {PLATEFORMES} ; les plus récentes s’écoutent d’abord ici et sur <a href="{CHAINE_YT}" rel="noopener">ma chaîne YouTube</a>. '
+    out = [f'<p>{N_SOURCES} de mes textes sont devenus des chansons. Elles forment un même album, « Marcher sur un fil », né du recueil du même nom, à écouter d’une traite <a href="{ALBUM_YT}" rel="noopener">sur YouTube</a>. Cinq sont déjà en vente et en écoute, sous le nom Delideal, sur {PLATEFORMES} ; les plus récentes s’écoutent d’abord ici et sur <a href="{CHAINE_YT}" rel="noopener">ma chaîne YouTube</a>. '
            'Les paroles sont mes poèmes, mot pour mot, parfois deux ou trois textes assemblés ; la musique et la voix ont été produites avec un outil d’intelligence artificielle, '
            'à partir de consignes de style écrites par moi. Ce sont des maquettes, abouties mais des maquettes : ce que j’espère, c’est que de vrais artistes, musiciennes et musiciens, '
            'chanteuses et chanteurs, s’emparent un jour de ces textes pour les jouer et les chanter. Si l’un d’eux vous parle, <a href="contact.html">écrivez-moi</a>.</p>'
@@ -522,7 +526,7 @@ def accueil_v2(rel="../", avis=False):
     <h1>{esc(FRONT["title"])}</h1>
     <div class="fil" aria-hidden="true"></div>
     <p class="v2-sous-titre">{esc(FRONT["subtitle"])}</p>
-    <p class="v2-accroche">{n_txt} textes écrits à partir de l’an 2000, à lire ici librement. {n_ch} sont devenus des chansons.</p>
+    <p class="v2-accroche">{n_txt} textes écrits à partir de l’an 2000, à lire ici librement. {N_SOURCES} sont devenus des chansons.</p>
     <p class="v2-boutons"><a class="v2-btn plein" href="{rel}poemes.html">Lire les poèmes</a> <a class="v2-btn" href="{rel}musique.html">Écouter les chansons</a></p>
   </div>
   <figure class="v2-une">
