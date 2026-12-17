@@ -471,8 +471,8 @@ def description():
             "leurs textes complets et les liens sont en fin de livre. Les paroles sont les poèmes, intégralement de l’auteur ; la musique et la voix ont été produites avec un outil "
             "d’intelligence artificielle, sur ses consignes. Ce sont des maquettes : l’auteur cherche de vrais musiciens pour leur donner encore plus de vie. "
             "Le recueil se lit aussi librement sur delideal.art.")
-MOTS_CLES = ["poésie", "trouble bipolaire", "santé mentale", "recueil de poèmes", "poésie contemporaine française",
-             "folie et création", "hôpital psychiatrique"]
+MOTS_CLES = ["poésie", "bipolarité", "créativité et folie", "recueil de poèmes", "poésie contemporaine française",
+             "bipolarité et créativité", "sensibilité bipolaire", "ombre et lumière", "funambule"]
 
 EPUB_CSS = """
 body{margin:0; padding:0}
