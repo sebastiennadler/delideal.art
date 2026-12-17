@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261213p"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261217a"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]
@@ -307,7 +307,7 @@ def credits_page():
             f'<p class="note">La première page de la liste de l’auteur sur poeme-france.com est conservée par Internet Archive depuis <a href="{ARCHIVE}" rel="noopener">septembre 2025</a> ; les pages des textes sont archivées depuis octobre 2026.</p>',
             '<h2>Neuf vers</h2>', f'<p>Le texte qui ferme le recueil, « {esc(FRONT["envoi_titre"])} », un acrostiche, est d’Isabelle Jespersen.</p>',
             '<h2>Les musiques</h2>',
-            '<p>Les chansons « Le Lac en Hiver », « Nuit d’ivresse », « Marcher sur un fil », « Ma Muse Onirique », « Méditations », « Âme rebelle » et « Délirusions » (2026) ont été produites avec des outils d’intelligence artificielle sur les textes de l’auteur, mot pour mot, à partir de consignes de style écrites par lui : ce sont des maquettes, présentées comme telles, en attendant de vrais artistes. '
+            '<p>Les chansons « Le Lac en Hiver », « Ma Muse Onirique », « Éclaire mes nuits ! », « Méditations », « Marcher sur un fil », « Oulà… », « Nuit d’ivresse », « Âme rebelle » et « Émetteur ? » (2026) ont été produites avec des outils d’intelligence artificielle sur les textes de l’auteur, mot pour mot, à partir de consignes de style écrites par lui : ce sont des maquettes, présentées comme telles, en attendant de vrais artistes. '
             f'Elles sont diffusées sous le nom Delideal sur <a href="{CHAINE_YT}" rel="noopener">YouTube</a> et sur {PLATEFORMES}, et réunies avec leurs textes sur la page <a href="musique.html">Musique</a>. '
             'L’auteur a aussi chanté lui-même deux de ses poèmes et improvisé au piano ; ces enregistrements plus anciens ne sont pas mis en avant ici.</p>',
             '<h2>Le livre</h2>',
@@ -371,9 +371,15 @@ def chanson_bloc(slug, titre, etiquette, ecoute, origine, paroles_html=None, ren
     if audio:
         h.append(f'<audio controls preload="none" src="{audio}" style="width:100%; margin:.4rem 0 .6rem">Votre navigateur ne lit pas l’audio : <a href="{audio}">télécharger le mp3</a>.</audio>')
     for v in (versions or []):
-        h.append(f'<p class="chanson-meta"><strong>Autre version : {esc(v["label"])}</strong>' + (f' ({esc(v["duree"])})' if v.get("duree") else "") + ', à écouter ici' + (f' ou <a href="{v["yt"]}" rel="noopener">sur YouTube</a>' if v.get("yt") else "") + '.'
+        # une version sans mp3 sur le site s'écoute sur YouTube ; "mention" : une phrase de l'auteur sur cette version
+        if v.get("mp3"):
+            ou = ', à écouter ici' + (f' ou <a href="{v["yt"]}" rel="noopener">sur YouTube</a>' if v.get("yt") else "") + '.'
+        else:
+            ou = f', à écouter <a href="{v["yt"]}" rel="noopener">sur YouTube</a>' + (' · en vente et en écoute sur les plateformes' if v.get("plateformes") else "") + '.'
+        h.append(f'<p class="chanson-meta"><strong>Autre version : {esc(v["label"])}</strong>' + (f' ({esc(v["duree"])})' if v.get("duree") else "") + ou
+                 + (f' {esc(v["mention"])}' if v.get("mention") else "")
                  + (f' La première est chantée par une {esc(principale)}.' if principale else "") + ' Laquelle préférez-vous ? <a href="index.html#votre-avis">Donnez votre avis</a>.</p>'
-                 f'<audio controls preload="none" src="{v["mp3"]}" style="width:100%; margin:.2rem 0 .6rem">Votre navigateur ne lit pas l’audio : <a href="{v["mp3"]}">télécharger le mp3</a>.</audio>')
+                 + (f'<audio controls preload="none" src="{v["mp3"]}" style="width:100%; margin:.2rem 0 .6rem">Votre navigateur ne lit pas l’audio : <a href="{v["mp3"]}">télécharger le mp3</a>.</audio>' if v.get("mp3") else ""))
     if note:
         h.append(f'<p class="note-auteur">{esc(note)}</p>')
     if paroles_html:
@@ -499,7 +505,7 @@ TITRE = [e for _, e in ALL if e["slug"] == "marcher-sur-un-fil"][0]
 
 # ---------------------------------------------------------------- maquette du nouvel accueil (aperçu, non référencé)
 GENRES = {"oula": "punk rock", "le-lac-en-hiver": "chanson", "nuit-divresse": "rock", "marcher-sur-un-fil": "rap", "ma-muse-onirique": "musique du monde",
-          "meditations": "méditation", "ame-rebelle": "punk", "delirusion": "opérette romantique"}
+          "meditations": "méditation", "ame-rebelle": "punk", "delirusion": "opérette romantique", "emetteur": "rock"}
 
 def accueil_v2(rel="../", avis=False):
     by = {e["slug"]: e for _, e in ALL}
@@ -513,10 +519,10 @@ def accueil_v2(rel="../", avis=False):
     srcs = ", ".join(f'<a href="{rel}poemes/{sl}.html">{esc(by[sl]["title"])}</a>' for sl in une["sources"])
     AVIS = f"""<section class="v2-bloc v2-avis" id="votre-avis">
   <h2>Votre avis</h2>
-  <p class="v2-chapo">« Délirusions » existe en deux versions, chantées par une voix de femme et par une voix d’homme. Dites-moi laquelle vous préférez : votre choix comptera pour la suite.</p>
+  <p class="v2-chapo">« Éclaire mes nuits ! » existe en deux versions, chantées par une voix de femme et par une voix d’homme. Dites-moi laquelle vous préférez : votre choix comptera pour la suite.</p>
   <div class="v2-versions">
-    <div class="v2-version"><strong>Délirusions, voix de femme</strong><span><a href="{rel}musique.html#chanson-delirusion">Écouter</a></span><button type="button" class="v2-btn" data-vote="Délirusions, voix de femme" data-goatcounter-click="avis-delirusions-voix-de-femme">Je préfère celle-ci</button></div>
-    <div class="v2-version"><strong>Délirusions, voix d’homme</strong><span><a href="{rel}musique.html#chanson-delirusion">Écouter</a></span><button type="button" class="v2-btn" data-vote="Délirusions, voix d’homme" data-goatcounter-click="avis-delirusions-voix-d-homme">Je préfère celle-ci</button></div>
+    <div class="v2-version"><strong>« Éclaire mes nuits ! », voix de femme</strong><span><a href="{rel}musique.html#chanson-delirusion">Écouter</a></span><button type="button" class="v2-btn" data-vote="Éclaire mes nuits !, voix de femme" data-goatcounter-click="avis-delirusions-voix-de-femme">Je préfère celle-ci</button></div>
+    <div class="v2-version"><strong>« Éclaire mes nuits ! », voix d’homme</strong><span><a href="{rel}musique.html#chanson-delirusion">Écouter</a></span><button type="button" class="v2-btn" data-vote="Éclaire mes nuits !, voix d’homme" data-goatcounter-click="avis-delirusions-voix-d-homme">Je préfère celle-ci</button></div>
   </div>
   <p class="v2-merci" id="v2-merci" hidden>Merci, c’est noté.</p>
   <p class="v2-entrees">Vous pouvez aussi le dire en commentaire sur YouTube, ou <a href="{rel}contact.html">m’écrire</a>.</p>

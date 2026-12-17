@@ -289,7 +289,7 @@ main p a.v2-btn{color:var(--accent); text-decoration:none}
 .v2-partie strong{font-weight:500; font-size:1.12rem; line-height:1.25; color:var(--heading)}
 .v2-partie span:last-child{color:var(--muted); font-style:italic; font-size:.95rem; line-height:1.4; margin-top:.15rem}
 .v2-entrees{color:var(--muted); margin:1rem 0 0; font-size:1rem}
-.v2-chansons{display:grid; grid-template-columns:repeat(4,1fr); gap:1.1rem}
+.v2-chansons{display:grid; grid-template-columns:repeat(3,1fr); gap:1.1rem}
 .v2-chanson{display:flex; flex-direction:column; gap:.15rem; color:inherit; text-decoration:none}
 .v2-chanson img{display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:12px; border:1px solid var(--panel-border); margin-bottom:.4rem; transition:transform .15s ease}
 .v2-chanson:hover{text-decoration:none}
@@ -306,7 +306,7 @@ main p a.v2-btn{color:var(--accent); text-decoration:none}
 .v2-duo .v2-bloc p{line-height:1.55}
 .v2-duo .v2-boutons{margin-top:auto; padding-top:.6rem}
 .v2 .partage{margin-top:.4rem}
-@media (max-width:1000px){ .v2-chansons{grid-template-columns:repeat(4,1fr)} }
+@media (max-width:1000px){ .v2-chansons{grid-template-columns:repeat(3,1fr)} }
 @media (max-width:860px){
   .v2-hero{grid-template-columns:1fr; padding:1.7rem 1.3rem; gap:1.6rem}
   .v2-hero h1{font-size:2.5rem}
