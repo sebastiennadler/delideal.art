@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Générateur des pages de delideal.art.
 
-Un seul gabarit (head, navbar, footer) pour toutes les pages, comme le
-navbar-sync.py du site d'Ana. On ne touche jamais la navbar dans les HTML :
+Un seul gabarit (head, navbar, footer) pour toutes les pages.
+On ne touche jamais la navbar dans les HTML :
 on modifie ce fichier (pages fixes) ou outils/recueil.json (les poèmes),
 puis on lance :  python3 outils/build.py
 
@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261217b"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261217c"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]

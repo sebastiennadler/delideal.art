@@ -5,13 +5,13 @@
 @font-face{font-family:"EB Garamond";font-style:italic;font-weight:500;font-display:swap;src:url("../fonts/eb-garamond-latin-500-italic.woff") format("woff")}
 /* ============================================================
    delideal.art — feuille de style unique.
-   Gabarit inspiré du site d'Ana (navbar fixe translucide, thème
-   clair/sombre, menu hamburger), adapté à un site de poésie :
+   Navbar fixe translucide, thème clair/sombre, menu hamburger,
+   pour un site de poésie :
    texte brut, une seule famille (EB Garamond), aucune image.
    ============================================================ */
 
 :root{
-  --bg:#fbf7ef;            /* crème (comme chez Ana) */
+  --bg:#fbf7ef;            /* crème */
   --text:#1a1712;
   --muted:#5b554b;
   --heading:#15120e;
@@ -58,7 +58,7 @@ p{margin:0 0 1rem}
 .skip-link{position:absolute; left:-999px; top:0; z-index:5000; padding:.6rem 1rem; background:var(--bg); color:var(--text); border:1px solid var(--panel-border)}
 .skip-link:focus{left:0}
 
-/* ---- Barre de navigation (même structure que chez Ana) ---- */
+/* ---- Barre de navigation ---- */
 .navbar{position:fixed; top:0; left:0; width:100%; z-index:3000; background:var(--nav-bg); box-shadow:var(--nav-shadow); backdrop-filter:saturate(1.2) blur(8px); -webkit-backdrop-filter:saturate(1.2) blur(8px)}
 .navbar-container{max-width:1100px; margin:0 auto; display:flex; align-items:center; gap:1rem; padding:.55rem 1rem}
 .site-brand{color:var(--nav-text); font-size:1.25rem; letter-spacing:.01em; white-space:nowrap; cursor:default}
