@@ -143,7 +143,8 @@ def jsonld_chansons():
         if _duree_iso(mq.get("duree")): rec["duration"] = _duree_iso(mq["duree"])
         items.append({"@type": "ListItem", "position": i, "item": rec})
     return _ld({"@context": "https://schema.org", "@type": "MusicAlbum", "name": "Marcher sur un fil", "byArtist": {"@type": "MusicGroup", "name": "Delideal", "url": SITE + "/"},
-                "inLanguage": "fr", "url": SITE + "/musique.html", "sameAs": ALBUM_YT, "numTracks": len(items), "isBasedOn": {"@type": "Book", "name": FRONT["title"], "url": SITE + "/le-livre.html"},
+                "@id": SITE + "/album.html#album", "inLanguage": "fr", "url": SITE + "/album.html", "sameAs": ALBUM_YT,
+                "description": "Neuf chansons dont les paroles sont les poèmes de Delideal, tirés du recueil Marcher sur un fil.", "numTracks": len(items), "isBasedOn": {"@type": "Book", "name": FRONT["title"], "url": SITE + "/le-livre.html"},
                 "track": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}})
 
 def jsonld_poeme(P, e):
@@ -158,7 +159,7 @@ def page(name, title, description, body, rel="", robots="index,follow", ogtype="
     canonical = SITE + "/" + ("" if name == "index.html" else name)
     head_extra = jsonld_livre() if name in ("index.html", "le-livre.html") else ""
     if name == "index.html": head_extra += jsonld_auteur()
-    if name == "musique.html": head_extra += jsonld_chansons()
+    if name in ("musique.html", "album.html"): head_extra += jsonld_chansons()
     head_extra += head_plus
     return (HEAD.format(title=esc(title), description=esc(description), robots=robots, ogtype=ogtype,
                         canonical=canonical, rel=rel, v=VERSION, nav=nav_html(rel), head_extra=head_extra)
@@ -514,7 +515,7 @@ def accueil_v2(rel="../", avis=False):
     n_txt = NOMBRES.get(len(ALL), str(len(ALL))); n_ch = NOMBRES_MIN.get(len(MAQUETTES), str(len(MAQUETTES)))
     parties = "".join(f'<a class="v2-partie" href="{rel}poemes.html#partie-{P["num"]}"><span class="num">{P["num"]}</span>'
                       f'<strong>{esc(P["title"])}</strong><span>{esc(P.get("chapeau", "").split(chr(10))[0])}</span></a>' for P in PARTS)
-    chansons = "".join(f'<a class="v2-chanson" href="{rel}musique.html#chanson-{mq["slug"]}"><img src="{rel}img/{mq["slug"]}.jpg?v={VERSION}" alt="" loading="lazy" width="480" height="480">'
+    chansons = "".join(f'<a class="v2-chanson" href="{rel}musique.html#chanson-{mq["slug"]}"><img src="{rel}img/{mq["slug"]}.jpg?v={VERSION}" alt="« {esc(mq["title"])} », chanson de Delideal" loading="lazy" width="480" height="480">'
                        f'<strong>{esc(mq["title"])}</strong><span>{esc(GENRES.get(mq["slug"], "chanson"))}</span></a>' for mq in MAQUETTES)
     enregs = " · ".join(f'<a href="{rel}musique.html#chanson-{en["slug"]}">{esc(en["title"])}</a>' for en in R.get("enregistrements_auteur", []))
     srcs = ", ".join(f'<a href="{rel}poemes/{sl}.html">{esc(by[sl]["title"])}</a>' for sl in une["sources"])
@@ -580,7 +581,7 @@ def accueil_v2(rel="../", avis=False):
 def album_html():
     """L'album et comment l'écouter : page courte, à l'adresse delideal.art/album, celle que l'on donne sur les réseaux, dans les PDF et le Kindle."""
     n_ch = NOMBRES_MIN.get(len(MAQUETTES), str(len(MAQUETTES)))
-    mosaique = "".join(f'<img src="img/{mq["slug"]}.jpg?v={VERSION}" alt="" width="480" height="480">' for mq in MAQUETTES)
+    mosaique = "".join(f'<img src="img/{mq["slug"]}.jpg?v={VERSION}" alt="« {esc(mq["title"])} », chanson de l’album Marcher sur un fil" width="480" height="480">' for mq in MAQUETTES)
     pistes = "".join(
         f'<li><span class="album-piste"><strong>{esc(mq["title"])}</strong> <span class="etiquette">{esc(GENRES.get(mq["slug"], "chanson"))}</span></span>'
         f'<span class="album-liens"><a href="{mq["yt"]}" rel="noopener">écouter</a> · <a href="musique.html#chanson-{mq["slug"]}">le texte</a></span></li>'
@@ -623,15 +624,16 @@ def album_html():
 PAGES = {
 "index.html": dict(
   title="Delideal : poèmes et chansons, Marcher sur un fil",
-  description="Marcher sur un fil, fragments de sensibilité bipolaire : les poèmes de Delideal en lecture libre, les chansons qui en sont nées (rap, rock, punk, chanson), le livre en PDF et sur Kindle.",
+  description="Marcher sur un fil : les poèmes de Delideal à lire en ligne, l’album de neuf chansons qui en est né (chanson, rock, rap, punk), le livre en PDF et sur Kindle.",
   body=accueil_v2("", avis=True)),
 "album.html": dict(
   title="Marcher sur un fil, l’album de Delideal : neuf chansons à écouter",
-  description="L’album né du recueil Marcher sur un fil : neuf chansons dont les paroles sont les poèmes de Delideal, mot pour mot. À écouter d’une traite sur YouTube, ou chanson par chanson.",
+  description="Marcher sur un fil, l’album de Delideal : neuf chansons dont les paroles sont ses poèmes, mot pour mot. À écouter sur YouTube ou chanson par chanson.",
+  ogtype="music.album",
   body=album_html()),
 "musique.html": dict(
   title="Chansons de Delideal : poèmes mis en musique, paroles complètes",
-  description="Les chansons nées des poèmes de Delideal (chanson, rock, rap, punk, musique du monde), à écouter ici ou sur YouTube, avec leurs paroles complètes. Des maquettes, en attendant de vrais artistes.",
+  description="Les neuf chansons nées des poèmes de Delideal (chanson, rock, rap, punk, musique du monde), à écouter ici ou sur YouTube, avec leurs paroles complètes.",
   body=f"""
 <h1 class="titre-fil">Musique</h1>
 <div class="fil" aria-hidden="true"></div>
@@ -705,7 +707,7 @@ PAGES = {
 def build():
     written = []
     for name, p in PAGES.items():
-        (ROOT / name).write_text(page(name, p["title"], p["description"], p["body"], robots=p.get("robots", "index,follow")), encoding="utf-8")
+        (ROOT / name).write_text(page(name, p["title"], p["description"], p["body"], robots=p.get("robots", "index,follow"), ogtype=p.get("ogtype", "website")), encoding="utf-8")
         written.append(name)
     (ROOT / "apercu").mkdir(exist_ok=True)   # maquette du nouvel accueil : non référencée, hors sitemap
     (ROOT / "apercu" / "index.html").write_text('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="' + SITE + '/"><title>Delideal</title></head><body><p><a href="../">Aller à l’accueil</a></p></body></html>', encoding="utf-8")
