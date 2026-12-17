@@ -314,3 +314,16 @@ main p a.v2-btn{color:var(--accent); text-decoration:none}
   .v2-chansons{grid-template-columns:repeat(2,1fr)}
   .v2-bloc{padding:1.3rem 1.2rem}
 }
+
+/* ===== page « L'album » (album.html, adresse courte delideal.art/album) ===== */
+.album-mosaique{display:grid; grid-template-columns:repeat(3,1fr); gap:4px; border-radius:14px; overflow:hidden; box-shadow:0 14px 34px rgba(10,12,24,.28)}
+.album-mosaique img{display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover}
+.album-pistes{list-style:none; counter-reset:piste; margin:0; padding:0}
+.album-pistes li{counter-increment:piste; display:grid; grid-template-columns:2.2rem 1fr auto; align-items:baseline; gap:.15rem .6rem; padding:.75rem 0; border-top:1px solid var(--rule)}
+.album-pistes li:first-child{border-top:0}
+.album-pistes li::before{content:counter(piste); color:var(--accent); font-size:1.35rem; line-height:1}
+.album-pistes strong{font-weight:500; font-size:1.14rem; color:var(--heading)}
+.album-liens{color:var(--muted); white-space:nowrap}
+.album-liens a{color:inherit; text-decoration:underline; text-decoration-color:var(--accent); text-decoration-thickness:1px; text-underline-offset:.2em}
+.album-liens a:hover{color:var(--accent-hover)}
+@media (max-width:600px){ .album-pistes li{grid-template-columns:2rem 1fr} .album-liens{grid-column:2; white-space:normal} }

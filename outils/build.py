@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261217a"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261217b"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]
@@ -398,6 +398,7 @@ def musique_blocs():
            'Les paroles sont mes poèmes, mot pour mot, parfois deux ou trois textes assemblés ; la musique et la voix ont été produites avec un outil d’intelligence artificielle, '
            'à partir de consignes de style écrites par moi. Ce sont des maquettes, abouties mais des maquettes : ce que j’espère, c’est que de vrais artistes, musiciennes et musiciens, '
            'chanteuses et chanteurs, s’emparent un jour de ces textes pour les jouer et les chanter. Si l’un d’eux vous parle, <a href="contact.html">écrivez-moi</a>.</p>'
+           '<p class="note">L’album, et comment l’écouter : <a href="album.html">delideal.art/album</a>.</p>'
            f'<p class="note">Pour ne pas manquer la suivante : <a href="{CHAINE_YT}?sub_confirmation=1" rel="noopener">s’abonner à la chaîne YouTube</a>.</p>'
            f'<p class="note">En bas de page, {NB_ENREG} enregistrements plus anciens, joués par moi, sans IA.</p>']
     for mq in MAQUETTES:
@@ -536,7 +537,7 @@ def accueil_v2(rel="../", avis=False):
     <div class="fil" aria-hidden="true"></div>
     <p class="v2-sous-titre">{esc(FRONT["subtitle"])}</p>
     <p class="v2-accroche">{n_txt} textes écrits à partir de l’an 2000, à lire ici librement. {N_SOURCES} sont devenus des chansons.</p>
-    <p class="v2-boutons"><a class="v2-btn plein" href="{rel}poemes.html">Lire les poèmes</a> <a class="v2-btn" href="{rel}musique.html">Écouter les chansons</a></p>
+    <p class="v2-boutons"><a class="v2-btn plein" href="{rel}poemes.html">Lire les poèmes</a> <a class="v2-btn" href="{rel}album.html">Écouter l’album</a></p>
   </div>
   <figure class="v2-une">
     <a href="{une["yt"]}" rel="noopener" aria-label="Voir « {esc(une["title"])} » sur YouTube"><img src="{rel}img/{une["slug"]}-large.jpg" alt="« {esc(une["title"])} », la vidéo avec les paroles" width="1280" height="720"><span class="v2-play" aria-hidden="true">▶</span></a>
@@ -576,11 +577,58 @@ def accueil_v2(rel="../", avis=False):
 <script>document.querySelectorAll("[data-vote]").forEach(function(b){{b.addEventListener("click",function(){{document.querySelectorAll("[data-vote]").forEach(function(x){{x.classList.remove("plein");x.textContent="Je préfère celle-ci";}});b.classList.add("plein");b.textContent="Votre choix";var m=document.getElementById("v2-merci");if(m)m.hidden=false;}});}});</script>
 """
 
+def album_html():
+    """L'album et comment l'écouter : page courte, à l'adresse delideal.art/album, celle que l'on donne sur les réseaux, dans les PDF et le Kindle."""
+    n_ch = NOMBRES_MIN.get(len(MAQUETTES), str(len(MAQUETTES)))
+    mosaique = "".join(f'<img src="img/{mq["slug"]}.jpg?v={VERSION}" alt="" width="480" height="480">' for mq in MAQUETTES)
+    pistes = "".join(
+        f'<li><span class="album-piste"><strong>{esc(mq["title"])}</strong> <span class="etiquette">{esc(GENRES.get(mq["slug"], "chanson"))}</span></span>'
+        f'<span class="album-liens"><a href="{mq["yt"]}" rel="noopener">écouter</a> · <a href="musique.html#chanson-{mq["slug"]}">le texte</a></span></li>'
+        for mq in MAQUETTES)
+    return f"""
+<div class="v2">
+<section class="v2-hero">
+  <div class="v2-hero-texte">
+    <p class="v2-surtitre">Delideal · l’album</p>
+    <h1>Marcher sur un fil</h1>
+    <div class="fil" aria-hidden="true"></div>
+    <p class="v2-sous-titre">{n_ch} chansons nées de mes poèmes</p>
+    <p class="v2-accroche">L’album s’écoute d’une traite sur YouTube : {n_ch.lower()} clips, à la suite. Les paroles sont mes poèmes, mot pour mot.</p>
+    <p class="v2-boutons"><a class="v2-btn plein" href="{ALBUM_YT}" rel="noopener" data-goatcounter-click="album-youtube">Écouter l’album sur YouTube</a></p>
+  </div>
+  <a class="album-mosaique" href="{ALBUM_YT}" rel="noopener" aria-label="Écouter l’album sur YouTube">{mosaique}</a>
+</section>
+
+<section class="v2-bloc">
+  <h2>Chanson par chanson</h2>
+  <p class="v2-chapo">Dans l’ordre de l’album. Chaque chanson a son clip sur YouTube et son texte complet sur ce site.</p>
+  <ol class="album-pistes">{pistes}</ol>
+  <p class="v2-entrees">Pour ne pas manquer la suivante : <a href="{CHAINE_YT}?sub_confirmation=1" rel="noopener">s’abonner à la chaîne YouTube</a>.</p>
+</section>
+
+<section class="v2-duo">
+  <div class="v2-bloc"><h2>Sur les plateformes</h2><p>Cinq chansons sont déjà en vente et en écoute, sous le nom Delideal, sur {PLATEFORMES}.</p></div>
+  <div class="v2-bloc"><h2>Des maquettes</h2><p>La musique et la voix ont été produites avec un outil d’intelligence artificielle, sur mes consignes : ce sont des maquettes, en attendant de vrais artistes. Si l’un de ces textes vous parle, <a href="contact.html">écrivez-moi</a>.</p></div>
+</section>
+
+<section class="v2-bloc">
+  <h2>Les poèmes</h2>
+  <p class="v2-chapo">Ces chansons sont nées du recueil du même nom : {len(ALL)} poèmes, à lire sur ce site.</p>
+  <p class="v2-boutons"><a class="v2-btn plein" href="poemes.html">Lire les poèmes</a> <a class="v2-btn" href="le-livre.html">Le livre</a></p>
+</section>
+{partage_html(SITE + "/album", "Marcher sur un fil, l’album de Delideal", "Partager l’album")}
+</div>
+"""
+
 PAGES = {
 "index.html": dict(
   title="Delideal : poèmes et chansons, Marcher sur un fil",
   description="Marcher sur un fil, fragments de sensibilité bipolaire : les poèmes de Delideal en lecture libre, les chansons qui en sont nées (rap, rock, punk, chanson), le livre en PDF et sur Kindle.",
   body=accueil_v2("", avis=True)),
+"album.html": dict(
+  title="Marcher sur un fil, l’album de Delideal : neuf chansons à écouter",
+  description="L’album né du recueil Marcher sur un fil : neuf chansons dont les paroles sont les poèmes de Delideal, mot pour mot. À écouter d’une traite sur YouTube, ou chanson par chanson.",
+  body=album_html()),
 "musique.html": dict(
   title="Chansons de Delideal : poèmes mis en musique, paroles complètes",
   description="Les chansons nées des poèmes de Delideal (chanson, rock, rap, punk, musique du monde), à écouter ici ou sur YouTube, avec leurs paroles complètes. Des maquettes, en attendant de vrais artistes.",
