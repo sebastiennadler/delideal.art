@@ -240,7 +240,12 @@ body.liens .sommaire a,body.liens .titre a{color:inherit}
 .citation{font-style:italic; font-size:12pt; margin:0 0 .4em}
 .citation + .citation{color:#5b554b; font-style:normal; text-align:right; font-size:11pt}
 /* sommaire */
-.sommaire h1,.sources h1,.fin h1,.preface-page h1,.remerciements h1{font-size:20pt; margin-bottom:0}
+.sommaire h1,.sources h1,.fin h1,.preface-page h1,.remerciements h1,.album h1{font-size:20pt; margin-bottom:0}
+.album p{font-size:11pt; line-height:1.55}
+.album .album-adresse{font-size:14.5pt; margin:10mm 0 6mm}
+.album .album-qr{width:34mm; height:34mm; margin:0 0 2.5mm}
+.album .album-qr svg{display:block; width:100%; height:100%}
+.album .album-note{font-size:9pt; color:#5b554b; margin:0 0 10mm}
 .envoi .preface{margin-top:2em}
 .a-venir{font-style:italic; color:#7a7268; margin-top:2em}
 .presentation h1{font-size:16pt; margin-bottom:0}
@@ -301,6 +306,27 @@ RECTO = ["dedicace", "ouverture", "sommaire"] + [f"partie-{P['num']}" for P in P
 
 ECRAN_CSS = "@page{margin:17mm 18mm 19mm 18mm} @page:left{margin:17mm 18mm 19mm 18mm}"
 
+ALBUM_URL = SITE + "/album"
+
+def qr_album_svg():
+    """Code QR de delideal.art/album : dessin fixe (outils/qr-album.svg), pour ne dépendre d'aucun outil au moment de fabriquer le livre."""
+    f = ROOT / "outils" / "qr-album.svg"
+    if not f.exists():
+        return ""
+    s = f.read_text(encoding="utf-8")
+    return s[s.index("<svg"):]
+
+def album_page_html(page_musiques=""):
+    """Page « L'album », en tête du livre : l'adresse courte où l'écouter, son code QR, et le renvoi aux paroles."""
+    adresse = f'<a href="{ALBUM_URL}">delideal.art/album</a>' if MODE["liens"] else "delideal.art/album"
+    qr = qr_album_svg()
+    renvoi = f', page {page_musiques}' if page_musiques else ""
+    return ('<section class="page album" id="album"><h1>L’album</h1><div class="fil"></div>'
+            f'<p>{B.N_SOURCES} textes de ce recueil sont devenus des chansons. Elles forment un même album, « Marcher sur un fil ».</p>'
+            f'<p class="album-adresse">Pour l’écouter : {adresse}</p>'
+            + (f'<div class="album-qr">{qr}</div><p class="album-note">Ce code mène à la même adresse.</p>' if qr else "")
+            + f'<p>Les paroles de chaque chanson se trouvent en fin de volume, dans « Les musiques »{renvoi}.</p></section>')
+
 def book_html(numbers, blanks):
     """numbers : clé -> numéro de page à afficher au sommaire ; blanks : clés précédées d'une page blanche."""
     n = lambda k: numbers.get(k, "")
@@ -331,6 +357,7 @@ def book_html(numbers, blanks):
     s.append(f'<li class="autre"><a href="#fin"><span class="t">Pour continuer</span><span class="pts"></span><span class="n">{n("fin")}</span></a></li>')
     s.append('</ol></section>')
     h.append(blank("sommaire") + "".join(s))
+    h.append(album_page_html(n("musiques")))
     # parties et poèmes
     for P in PARTS:
         k = f'partie-{P["num"]}'
