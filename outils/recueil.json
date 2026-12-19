@@ -752,7 +752,7 @@
       "kind": "ia",
       "yt": "https://www.youtube.com/watch?v=lCJdcJAMpDE",
       "label": "Chanson « Éclaire mes nuits ! », composée à partir de deux textes : « Souvenirs du futur » et « Éclaire mes nuits ! »",
-      "chanson": "delirusion"
+      "chanson": "eclaire-mes-nuits"
      }
     },
     {
@@ -835,7 +835,7 @@
       "kind": "ia",
       "yt": "https://www.youtube.com/watch?v=lCJdcJAMpDE",
       "label": "Chanson « Éclaire mes nuits ! », composée à partir de deux textes : « Souvenirs du futur » et « Éclaire mes nuits ! »",
-      "chanson": "delirusion"
+      "chanson": "eclaire-mes-nuits"
      }
     }
    ],
@@ -4735,7 +4735,10 @@
    "plateformes": true
   },
   {
-   "slug": "delirusion",
+   "slug": "eclaire-mes-nuits",
+   "anciens_slugs": [
+    "delirusion"
+   ],
    "title": "Éclaire mes nuits !",
    "sources": [
     "souvenirs-du-futur",

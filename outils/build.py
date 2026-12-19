@@ -365,9 +365,10 @@ def paroles_blocs(secs):
         if strophe: out.append('<p class="strophe">' + "<br>".join(strophe) + '</p>')
     return "".join(out)
 
-def chanson_bloc(slug, titre, etiquette, ecoute, origine, paroles_html=None, renvoi=None, note=None, audio=None, versions=None, principale=None):
+def chanson_bloc(slug, titre, etiquette, ecoute, origine, paroles_html=None, renvoi=None, note=None, audio=None, versions=None, principale=None, anciens=None):
     """Un bloc par chanson : titre, nature, écoute, origine, puis le texte complet (ou le renvoi au poème)."""
-    h = [f'<article class="chanson" id="chanson-{slug}"><h3>{esc(titre)}</h3>',
+    # anciens : anciennes adresses de la chanson (ancres), gardées pour que les liens déjà diffusés arrivent toujours ici
+    h = [f'<article class="chanson" id="chanson-{slug}">' + "".join(f'<span id="chanson-{a}"></span>' for a in (anciens or [])) + f'<h3>{esc(titre)}</h3>',
          f'<p class="chanson-meta">{etiquette} · {ecoute}' + (f' · {origine}' if origine else "") + '</p>']
     if audio:
         h.append(f'<audio controls preload="none" src="{audio}" style="width:100%; margin:.4rem 0 .6rem">Votre navigateur ne lit pas l’audio : <a href="{audio}">télécharger le mp3</a>.</audio>')
@@ -413,7 +414,7 @@ def musique_blocs():
         ecoute = (ici + " · " + yt(mq["yt"], "voir la vidéo sur YouTube")) if (lecteur and mq.get("yt")) else (yt(mq["yt"]) if mq.get("yt") else ici)
         if mq.get("genre"): ecoute = f'{esc(mq["genre"])} · {ecoute}'
         if mq.get("plateformes"): ecoute += " · en vente et en écoute sur les plateformes"
-        out.append(chanson_bloc(mq["slug"], mq["title"], 'Maquette <span class="etiquette">musique IA</span>', ecoute, origine, paroles_html=paroles, note=note, audio=lecteur, versions=mq.get("versions"), principale=mq.get("version_principale")))
+        out.append(chanson_bloc(mq["slug"], mq["title"], 'Maquette <span class="etiquette">musique IA</span>', ecoute, origine, paroles_html=paroles, note=note, audio=lecteur, versions=mq.get("versions"), principale=mq.get("version_principale"), anciens=mq.get("anciens_slugs")))
     enregs = R.get("enregistrements_auteur", [])
     if enregs:
         out.append('<h2 id="enregistrements">Par l’auteur, sans IA</h2>'
@@ -507,7 +508,7 @@ TITRE = [e for _, e in ALL if e["slug"] == "marcher-sur-un-fil"][0]
 
 # ---------------------------------------------------------------- maquette du nouvel accueil (aperçu, non référencé)
 GENRES = {"oula": "punk rock", "le-lac-en-hiver": "chanson", "nuit-divresse": "rock", "marcher-sur-un-fil": "rap", "ma-muse-onirique": "musique du monde",
-          "meditations": "méditation", "ame-rebelle": "punk", "delirusion": "opérette romantique", "emetteur": "rock"}
+          "meditations": "méditation", "ame-rebelle": "punk", "eclaire-mes-nuits": "opérette romantique", "emetteur": "rock"}
 
 def accueil_v2(rel="../", avis=False):
     by = {e["slug"]: e for _, e in ALL}
@@ -523,8 +524,8 @@ def accueil_v2(rel="../", avis=False):
   <h2>Votre avis</h2>
   <p class="v2-chapo">« Éclaire mes nuits ! » existe en deux versions, chantées par une voix de femme et par une voix d’homme. Dites-moi laquelle vous préférez : votre choix comptera pour la suite.</p>
   <div class="v2-versions">
-    <div class="v2-version"><strong>« Éclaire mes nuits ! », voix de femme</strong><span><a href="{rel}musique.html#chanson-delirusion">Écouter</a></span><button type="button" class="v2-btn" data-vote="Éclaire mes nuits !, voix de femme" data-goatcounter-click="avis-delirusions-voix-de-femme">Je préfère celle-ci</button></div>
-    <div class="v2-version"><strong>« Éclaire mes nuits ! », voix d’homme</strong><span><a href="{rel}musique.html#chanson-delirusion">Écouter</a></span><button type="button" class="v2-btn" data-vote="Éclaire mes nuits !, voix d’homme" data-goatcounter-click="avis-delirusions-voix-d-homme">Je préfère celle-ci</button></div>
+    <div class="v2-version"><strong>« Éclaire mes nuits ! », voix de femme</strong><span><a href="{rel}musique.html#chanson-eclaire-mes-nuits">Écouter</a></span><button type="button" class="v2-btn" data-vote="Éclaire mes nuits !, voix de femme" data-goatcounter-click="avis-delirusions-voix-de-femme">Je préfère celle-ci</button></div>
+    <div class="v2-version"><strong>« Éclaire mes nuits ! », voix d’homme</strong><span><a href="{rel}musique.html#chanson-eclaire-mes-nuits">Écouter</a></span><button type="button" class="v2-btn" data-vote="Éclaire mes nuits !, voix d’homme" data-goatcounter-click="avis-delirusions-voix-d-homme">Je préfère celle-ci</button></div>
   </div>
   <p class="v2-merci" id="v2-merci" hidden>Merci, c’est noté.</p>
   <p class="v2-entrees">Vous pouvez aussi le dire en commentaire sur YouTube, ou <a href="{rel}contact.html">m’écrire</a>.</p>

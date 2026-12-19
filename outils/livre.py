@@ -83,11 +83,12 @@ def fin_html():
         return (soutien
                 + BOULE.replace('Laissez un avis sur Amazon, même en trois lignes. ', 'Laissez un avis sur Amazon, même en trois lignes. ' if MODE.get("amazon") else '')
                 + f'<p>Ce recueil cherche un éditeur. Vous pouvez aussi proposer à l’auteur de mettre un texte en musique, ou lui écrire : '
-                + (f'l’adresse est sur <a href="{SITE}/soutenir.html">delideal.art/soutenir.html</a>.</p>' if MODE.get("amazon")
+                + (f'l’adresse est sur <a href="{SITE}/contact.html">delideal.art/contact.html</a>.</p>' if MODE.get("amazon")
                    else '<a href="mailto:sebastien.nadler@gmail.com">sebastien.nadler@gmail.com</a>.</p>')
-                + '<p>Toutes les façons d’aider — ' + ('' if MODE.get("amazon") else 'un don, ') + 'une maison d’édition, des musiciens, des illustrateurs, des vidéastes — sont réunies sur '
-                f'<a href="{SITE}/soutenir.html">delideal.art/soutenir.html</a>.</p>'
-                f'<p>Les musiques : <a href="{SITE}/musique.html">delideal.art/musique.html</a>. Les dates, sources et copies d’archive : '
+                # version vendue : aucun renvoi vers la page « soutenir » (l’achat est déjà le soutien)
+                + ('' if MODE.get("amazon") else '<p>Toutes les façons d’aider — un don, une maison d’édition, des musiciens, des illustrateurs, des vidéastes — sont réunies sur '
+                   f'<a href="{SITE}/soutenir.html">delideal.art/soutenir.html</a>.</p>')
+                + f'<p>Les musiques : <a href="{SITE}/musique.html">delideal.art/musique.html</a>. Les dates, sources et copies d’archive : '
                 f'<a href="{SITE}/credits.html">delideal.art/credits.html</a>.</p>')
     return (PRIX_AMAZON.replace('Ce livre se lit aussi gratuitement', 'Ce livre se lit gratuitement').replace('sur Tipeee', 'sur Tipeee (fr.tipeee.com/delideal)')
             + BOULE.replace('Laissez un avis sur Amazon, même en trois lignes. ', '')
