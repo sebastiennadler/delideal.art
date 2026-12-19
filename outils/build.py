@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261219e"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261219f"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]
@@ -385,7 +385,7 @@ def chanson_bloc(slug, titre, etiquette, ecoute, origine, paroles_html=None, ren
     if note:
         h.append(f'<p class="note-auteur">{esc(note)}</p>')
     if paroles_html:
-        h.append(f'<details class="paroles" open><summary>Le texte</summary><div class="paroles-texte">{paroles_html}</div></details>')
+        h.append(f'<details class="paroles"><summary>Le texte</summary><div class="paroles-texte">{paroles_html}</div></details>')
     elif renvoi:
         h.append(f'<p class="chanson-texte-renvoi">Le texte : {renvoi}</p>')
     h.append('</article>')
