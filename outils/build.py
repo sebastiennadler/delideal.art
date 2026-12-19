@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261219f"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261219g"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]
@@ -486,7 +486,7 @@ def livre_page():
     pref = preface_html()
     body = [f'<h1 class="titre-fil">{esc(FRONT["title"])}</h1>', '<div class="fil" aria-hidden="true"></div>',
             f'<p class="sous-titre">{esc(FRONT["subtitle"])}</p>',
-            '<p>Des textes écrits depuis l’an 2000, publiés entre 2014 et 2023, rassemblés en six parties. Quasi tous ont été mis en ligne bien avant les outils d’écriture par intelligence artificielle : chaque poème porte sa date de première publication sur un site tiers, avec sa copie d’archive (voir les <a href="credits.html">crédits</a>). Il cherche un éditeur ; en attendant, il se lit ici en entier, se télécharge en PDF, et ' + (f'existe en EPUB pour liseuses, <a href="{AMAZON}" rel="noopener">sur Amazon</a>.</p>' if AMAZON else 'paraîtra bientôt en EPUB pour liseuses, sur Amazon.</p>'), cartes_html(),
+            '<p>Des textes écrits depuis l’an 2000, publiés entre 2014 et 2023, rassemblés en six parties. Quasi tous ont été mis en ligne bien avant les outils d’écriture par intelligence artificielle : chaque poème porte sa date de première publication sur un site tiers, avec sa copie d’archive (voir les <a href="credits.html">crédits</a>). Des pistes d’édition existent, mais rien n’est encore signé ; en attendant, il se lit ici en entier, se télécharge en PDF, et ' + (f'existe en EPUB pour liseuses, <a href="{AMAZON}" rel="noopener">sur Amazon</a>.</p>' if AMAZON else 'paraîtra bientôt en EPUB pour liseuses, sur Amazon.</p>'), cartes_html(),
             '<section class="panel"><h2>Dédicace</h2>', f'<p class="dedicace">{esc(FRONT["dedicace"])}</p>', '</section>',
             '<section class="panel"><h2>Exergue</h2>']
     for l in FRONT["ouverture"]:
@@ -571,7 +571,7 @@ def accueil_v2(rel="../", avis=False):
 <section class="v2-duo">
   <div class="v2-bloc"><h2>Soutenir</h2><p>Ce site est gratuit. Si un poème vous a plu, un don d’un euro me va très bien ; à partir de vingt euros, je vous envoie le livre imprimé et dédicacé dès qu’il existe sur papier. Et le plus simple : envoyez un poème à ceux qui pourraient l’aimer.</p>
     <p class="v2-boutons"><a class="v2-btn plein" href="{TIPEEE}" rel="noopener">Soutenir sur Tipeee</a> <a class="v2-btn" href="{rel}soutenir.html">Toutes les façons d’aider</a></p></div>
-  <div class="v2-bloc"><h2>Collaborer</h2><p>Je cherche une maison d’édition pour le recueil, des musiciens et des voix pour les chansons, des illustrateurs, des vidéastes. Les textes et les chansons sont tous droits réservés : écrivez-moi d’abord, on en parle.</p>
+  <div class="v2-bloc"><h2>Collaborer</h2><p>Pour le recueil, j’ai des pistes d’édition, mais encore rien de signé. Je cherche aussi des musiciens et des voix pour les chansons, des illustrateurs, des vidéastes. Les textes et les chansons sont tous droits réservés : écrivez-moi d’abord, on en parle.</p>
     <p class="v2-boutons"><a class="v2-btn plein" href="{rel}contact.html">Me contacter</a></p></div>
 </section>
 {partage_html(SITE, "Marcher sur un fil, les poèmes de Delideal", "Partager", "Si ces poèmes vous plaisent, faites-les circuler.")}
@@ -651,7 +651,7 @@ PAGES = {
 <p>Je lis tout et je réponds : lecteurs, éditeurs, musiciens, chanteurs, illustrateurs, vidéastes, journalistes.</p>
 <p>On me trouve aussi sur <a href="{INSTAGRAM}" rel="noopener">Instagram</a>, sur <a href="{FACEBOOK}" rel="noopener">Facebook</a> et sur <a href="{CHAINE_YT}" rel="noopener">YouTube</a>.</p>
 <h2>Collaborations</h2>
-<p>Je cherche des collaborations : une maison d’édition pour le recueil, des musiciennes et des musiciens, des chanteuses et des chanteurs pour jouer et chanter ces textes, des illustrateurs, des vidéastes. Si un texte ou une chanson vous parle, écrivez-moi : on en discute, sans engagement de part et d’autre.</p>
+<p>Pour le recueil, j’ai des pistes d’édition, mais encore rien de signé. Je cherche aussi des collaborations : des musiciennes et des musiciens, des chanteuses et des chanteurs pour jouer et chanter ces textes, des illustrateurs, des vidéastes. Si un texte ou une chanson vous parle, écrivez-moi : on en discute, sans engagement de part et d’autre.</p>
 <h2>Droits</h2>
 <p>Tous droits réservés. Les poèmes, les paroles, les chansons et les enregistrements de ce site ne peuvent pas être reproduits, diffusés, adaptés, mis en musique ou utilisés commercialement sans mon accord écrit. Cela vaut pour tout : ce que j’ai joué et chanté moi-même comme les maquettes produites avec un outil d’intelligence artificielle, puisque leurs paroles sont mes poèmes, mot pour mot.</p>
 <p>Chercher des collaborations ne veut pas dire que tout est libre : demandez-moi d’abord. Partager le lien d’une page ou d’une chanson, en revanche, est toujours bienvenu.</p>
@@ -670,7 +670,7 @@ PAGES = {
 <h2>Faire boule de neige</h2>
 <p>Ce recueil circulera d’abord si vous le faites circuler. Si un texte vous a touché, envoyez-le à ceux qui pourraient l’aimer, en leur disant pourquoi. Partagez une chanson. {AVIS_AMAZON} Parlez-en à un libraire, à un éditeur, à un musicien. Un poème qui passe de main en main, c’est déjà une édition.</p>
 <h2>Éditer</h2>
-<p>Je cherche une maison d’édition pour le recueil. Le manuscrit est prêt et se lit en entier sur ce site. <a href="contact.html">Écrivez-moi</a>.</p>
+<p>J’ai des pistes pour éditer le recueil, mais encore rien de signé. Le manuscrit est prêt et se lit en entier sur ce site. <a href="contact.html">Écrivez-moi</a>.</p>
 <h2>Mettre en musique</h2>
 <p>Plusieurs poèmes sont déjà des chansons, d’autres n’existent qu’en maquette : la page <a href="musique.html">Musique</a> montre la direction. Si vous êtes musicienne ou musicien et qu’un texte vous parle, <a href="contact.html">écrivez-moi</a>.</p>
 <h2>Faire connaître</h2>

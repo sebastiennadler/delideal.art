@@ -82,7 +82,7 @@ def fin_html():
             soutien = soutien.replace('Ce livre se lit aussi gratuitement, en entier, sur', 'Ce livre se lit gratuitement, en entier, sur')
         return (soutien
                 + BOULE.replace('Laissez un avis sur Amazon, même en trois lignes. ', 'Laissez un avis sur Amazon, même en trois lignes. ' if MODE.get("amazon") else '')
-                + f'<p>Ce recueil cherche un éditeur. Vous pouvez aussi proposer à l’auteur de mettre un texte en musique, ou lui écrire : '
+                + f'<p>Ce recueil a des pistes d’édition, mais rien n’est encore signé. Vous pouvez aussi proposer à l’auteur de mettre un texte en musique, ou lui écrire : '
                 + (f'l’adresse est sur <a href="{SITE}/contact.html">delideal.art/contact.html</a>.</p>' if MODE.get("amazon")
                    else '<a href="mailto:sebastien.nadler@gmail.com">sebastien.nadler@gmail.com</a>.</p>')
                 # version vendue : aucun renvoi vers la page « soutenir » (l’achat est déjà le soutien)
@@ -92,7 +92,7 @@ def fin_html():
                 f'<a href="{SITE}/credits.html">delideal.art/credits.html</a>.</p>')
     return (PRIX_AMAZON.replace('Ce livre se lit aussi gratuitement', 'Ce livre se lit gratuitement').replace('sur Tipeee', 'sur Tipeee (fr.tipeee.com/delideal)')
             + BOULE.replace('Laissez un avis sur Amazon, même en trois lignes. ', '')
-            + '<p>Ce recueil cherche un éditeur. Vous pouvez aussi proposer à l’auteur de mettre un texte en musique, ou lui écrire : sebastien.nadler@gmail.com.</p>'
+            + '<p>Ce recueil a des pistes d’édition, mais rien n’est encore signé. Vous pouvez aussi proposer à l’auteur de mettre un texte en musique, ou lui écrire : sebastien.nadler@gmail.com.</p>'
             '<p>Toutes les façons d’aider — un don, une maison d’édition, des musiciens, des illustrateurs, des vidéastes — sont réunies sur delideal.art/soutenir.html.</p>'
             '<p>Les musiques : delideal.art/musique.html. Les dates, sources et copies d’archive : delideal.art/credits.html.</p>')
 
