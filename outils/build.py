@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261219b"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261219c"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]
@@ -574,7 +574,7 @@ def accueil_v2(rel="../", avis=False):
   <div class="v2-bloc"><h2>Collaborer</h2><p>Je cherche une maison d’édition pour le recueil, des musiciens et des voix pour les chansons, des illustrateurs, des vidéastes. Les textes et les chansons sont tous droits réservés : écrivez-moi d’abord, on en parle.</p>
     <p class="v2-boutons"><a class="v2-btn plein" href="{rel}contact.html">Me contacter</a></p></div>
 </section>
-{partage_html(SITE, "Marcher sur un fil, les poèmes de Delideal", "Partager", "Ce site n’a ni publicité ni algorithme : il va de main en main.")}
+{partage_html(SITE, "Marcher sur un fil, les poèmes de Delideal", "Partager", "Si ces poèmes vous plaisent, faites-les circuler.")}
 </div>
 <script>document.querySelectorAll("[data-vote]").forEach(function(b){{b.addEventListener("click",function(){{document.querySelectorAll("[data-vote]").forEach(function(x){{x.classList.remove("plein");x.textContent="Je préfère celle-ci";}});b.classList.add("plein");b.textContent="Votre choix";var m=document.getElementById("v2-merci");if(m)m.hidden=false;}});}});</script>
 """
@@ -662,19 +662,19 @@ PAGES = {
   body=f"""
 <h1 class="titre-fil">Soutenir</h1>
 <div class="fil" aria-hidden="true"></div>
-<p>Écrire, publier, mettre en musique : tout cela prend du temps et un peu d’argent — le site et son nom de domaine, le matériel pour enregistrer, les heures. Ce site est gratuit et sans publicité. Le premier but est simple : rentrer dans mes frais. Voici cinq façons d’aider.</p>
+<p>Écrire, publier, mettre en musique : tout cela prend du temps et un peu d’argent — le site et son nom de domaine, le matériel pour enregistrer, les heures. Ce site est gratuit. Le premier but est simple : rentrer dans mes frais. Voici cinq façons d’aider.</p>
 <h2>Contribuer</h2>
 <p>Un don, ponctuel ou mensuel, sur Tipeee, plateforme française dédiée aux créateurs. Il sert à faire vivre ce site, à continuer d’écrire, et à réunir les moyens de publier le recueil <em>Marcher sur un fil</em> en vrai livre.</p>
 <p><a class="bouton" href="{TIPEEE}" rel="noopener">Soutenir Delideal sur Tipeee</a></p>
 <p>{LIVRE_NUM_LISEUSE} Mais si vous l’avez lu ici et qu’un seul poème vous a plu, un don d’un euro — le prix d’un café — me va très bien : sur Tipeee, il m’arrive presque entier. À partir de vingt euros, je m’engage à envoyer le livre imprimé et dédicacé aux cinquante premières personnes, dès qu’il existe sur papier — ce qui peut prendre plusieurs mois ; au-delà, je ferai ce que je peux.</p>
 <h2>Faire boule de neige</h2>
-<p>Ce recueil n’a ni éditeur ni publicité : il ne circulera que si vous le faites circuler. Si un texte vous a touché, envoyez-le à une personne, une seule, en lui disant pourquoi. Partagez une chanson. {AVIS_AMAZON} Parlez-en à un libraire, à un éditeur, à un musicien. Un poème qui passe de main en main, c’est déjà une édition.</p>
+<p>Ce recueil circulera d’abord si vous le faites circuler. Si un texte vous a touché, envoyez-le à une personne, une seule, en lui disant pourquoi. Partagez une chanson. {AVIS_AMAZON} Parlez-en à un libraire, à un éditeur, à un musicien. Un poème qui passe de main en main, c’est déjà une édition.</p>
 <h2>Éditer</h2>
 <p>Je cherche une maison d’édition pour le recueil. Le manuscrit est prêt et se lit en entier sur ce site. <a href="contact.html">Écrivez-moi</a>.</p>
 <h2>Mettre en musique</h2>
 <p>Plusieurs poèmes sont déjà des chansons, d’autres n’existent qu’en maquette : la page <a href="musique.html">Musique</a> montre la direction. Si vous êtes musicienne ou musicien et qu’un texte vous parle, <a href="contact.html">écrivez-moi</a>.</p>
 <h2>Faire connaître</h2>
-<p>Le plus simple, et ce qui compte le plus : faire lire. Un lien envoyé à une personne vaut mieux qu’une publicité.</p>
+<p>Le plus simple, et ce qui compte le plus : faire lire. Un lien envoyé à une personne, c’est ce qui compte le plus.</p>
 {partage_html(SITE, "Marcher sur un fil, les poèmes de Delideal", "Partager", "Une personne à qui vous l’envoyez, c’est déjà beaucoup.")}
 <h2>Illustrer, filmer</h2>
 <p>Ce site a peu d’images. Le livre, lui, pourrait en avoir : dessin, peinture, gravure, photographie. Et les chansons mériteraient des clips. Si vous illustrez, si vous filmez ou montez des images, et qu’un texte ou une musique vous inspire, <a href="contact.html">écrivez-moi</a> : on en parle, sans engagement de part et d’autre.</p>

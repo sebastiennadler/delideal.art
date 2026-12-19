@@ -36,7 +36,7 @@ PRIX_AMAZON = ('<p>Ce livre se lit aussi gratuitement, en entier, sur delideal.a
                'Si un seul poème vous a plu, un don d’un euro sur Tipeee — le prix d’un café — me va très bien : il m’arrive presque entier. '
                'À partir de vingt euros, je m’engage à envoyer le livre imprimé et dédicacé aux cinquante premières personnes, dès qu’il existe sur papier, '
                'ce qui peut prendre plusieurs mois. Chacun fait comme il peut. Lire, c’est déjà beaucoup.</p>')
-BOULE = '<p><b>Faire boule de neige.</b> Ce recueil n’a ni éditeur ni publicité : il ne circulera que si vous le faites circuler. Si un texte vous a touché, envoyez-le à une personne, une seule, en lui disant pourquoi. Partagez une chanson. Laissez un avis sur Amazon, même en trois lignes. Parlez-en à un libraire, à un éditeur, à un musicien. Un poème qui passe de main en main, c’est déjà une édition.</p>'
+BOULE = '<p><b>Faire boule de neige.</b> Ce recueil circulera d’abord si vous le faites circuler. Si un texte vous a touché, envoyez-le à une personne, une seule, en lui disant pourquoi. Partagez une chanson. Laissez un avis sur Amazon, même en trois lignes. Parlez-en à un libraire, à un éditeur, à un musicien. Un poème qui passe de main en main, c’est déjà une édition.</p>'
 FICHE_EDITEUR = ""
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
         "septembre", "octobre", "novembre", "décembre"][datetime.date.today().month - 1]
