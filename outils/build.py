@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261219c"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261219d"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]
@@ -569,7 +569,7 @@ def accueil_v2(rel="../", avis=False):
 
 {AVIS}
 <section class="v2-duo">
-  <div class="v2-bloc"><h2>Soutenir</h2><p>Ce site est gratuit. Si un poème vous a plu, un don d’un euro me va très bien ; à partir de vingt euros, je vous envoie le livre imprimé et dédicacé dès qu’il existe sur papier. Et le plus simple : envoyez un poème à une personne.</p>
+  <div class="v2-bloc"><h2>Soutenir</h2><p>Ce site est gratuit. Si un poème vous a plu, un don d’un euro me va très bien ; à partir de vingt euros, je vous envoie le livre imprimé et dédicacé dès qu’il existe sur papier. Et le plus simple : envoyez un poème à ceux qui pourraient l’aimer.</p>
     <p class="v2-boutons"><a class="v2-btn plein" href="{TIPEEE}" rel="noopener">Soutenir sur Tipeee</a> <a class="v2-btn" href="{rel}soutenir.html">Toutes les façons d’aider</a></p></div>
   <div class="v2-bloc"><h2>Collaborer</h2><p>Je cherche une maison d’édition pour le recueil, des musiciens et des voix pour les chansons, des illustrateurs, des vidéastes. Les textes et les chansons sont tous droits réservés : écrivez-moi d’abord, on en parle.</p>
     <p class="v2-boutons"><a class="v2-btn plein" href="{rel}contact.html">Me contacter</a></p></div>
@@ -668,14 +668,14 @@ PAGES = {
 <p><a class="bouton" href="{TIPEEE}" rel="noopener">Soutenir Delideal sur Tipeee</a></p>
 <p>{LIVRE_NUM_LISEUSE} Mais si vous l’avez lu ici et qu’un seul poème vous a plu, un don d’un euro — le prix d’un café — me va très bien : sur Tipeee, il m’arrive presque entier. À partir de vingt euros, je m’engage à envoyer le livre imprimé et dédicacé aux cinquante premières personnes, dès qu’il existe sur papier — ce qui peut prendre plusieurs mois ; au-delà, je ferai ce que je peux.</p>
 <h2>Faire boule de neige</h2>
-<p>Ce recueil circulera d’abord si vous le faites circuler. Si un texte vous a touché, envoyez-le à une personne, une seule, en lui disant pourquoi. Partagez une chanson. {AVIS_AMAZON} Parlez-en à un libraire, à un éditeur, à un musicien. Un poème qui passe de main en main, c’est déjà une édition.</p>
+<p>Ce recueil circulera d’abord si vous le faites circuler. Si un texte vous a touché, envoyez-le à ceux qui pourraient l’aimer, en leur disant pourquoi. Partagez une chanson. {AVIS_AMAZON} Parlez-en à un libraire, à un éditeur, à un musicien. Un poème qui passe de main en main, c’est déjà une édition.</p>
 <h2>Éditer</h2>
 <p>Je cherche une maison d’édition pour le recueil. Le manuscrit est prêt et se lit en entier sur ce site. <a href="contact.html">Écrivez-moi</a>.</p>
 <h2>Mettre en musique</h2>
 <p>Plusieurs poèmes sont déjà des chansons, d’autres n’existent qu’en maquette : la page <a href="musique.html">Musique</a> montre la direction. Si vous êtes musicienne ou musicien et qu’un texte vous parle, <a href="contact.html">écrivez-moi</a>.</p>
 <h2>Faire connaître</h2>
-<p>Le plus simple, et ce qui compte le plus : faire lire. Un lien envoyé à une personne, c’est ce qui compte le plus.</p>
-{partage_html(SITE, "Marcher sur un fil, les poèmes de Delideal", "Partager", "Une personne à qui vous l’envoyez, c’est déjà beaucoup.")}
+<p>Le plus simple, et ce qui compte le plus : faire lire. Si ces poèmes vous plaisent, diffusez-les largement.</p>
+{partage_html(SITE, "Marcher sur un fil, les poèmes de Delideal", "Partager", "Partagez-les autour de vous, aussi loin que vous voulez.")}
 <h2>Illustrer, filmer</h2>
 <p>Ce site a peu d’images. Le livre, lui, pourrait en avoir : dessin, peinture, gravure, photographie. Et les chansons mériteraient des clips. Si vous illustrez, si vous filmez ou montez des images, et qu’un texte ou une musique vous inspire, <a href="contact.html">écrivez-moi</a> : on en parle, sans engagement de part et d’autre.</p>
 """),
