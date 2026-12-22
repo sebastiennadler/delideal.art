@@ -129,7 +129,7 @@ def verses_html(e, br):
                 return '<strong class="acro-l">' + esc(l[0]) + '</strong>' + esc(l[1:])
             return esc(l)
         for b in e["blocks"]:
-            out.append('<p class="strophe">' + "".join(f'<span class="v">{vers(l)}</span>' for l in b) + '</p>')
+            out.append(('<p class="strophe longue">' if len(b) > 14 else '<p class="strophe">') + "".join(f'<span class="v">{vers(l)}</span>' for l in b) + '</p>')
         return '<div class="poeme' + (' acrostiche' if acro else '') + '">' + "".join(out) + '</div>'
     if kind == "prose":
         for b in e["blocks"]:
@@ -157,13 +157,24 @@ def poem_html(e, br):
     h = [f'<h2>{esc(e["title"])}</h2><div class="fil"></div>']
     if e.get("dedicace"):
         h.append(f'<p class="sous-titre">{esc(e["dedicace"])}</p>')
-    h.append(verses_html(e, br))
+    corps = verses_html(e, br)
+    queue = ""
     if e.get("note_avant"):
-        h.append(f'<p class="note-auteur">{esc(e["note_avant"])}</p>')
+        queue += f'<p class="note-auteur">{esc(e["note_avant"])}</p>'
     if e.get("note"):
-        h.append(f'<p class="note-auteur">{esc(e["note"])}</p>')
-    h.append(music_html(e))
-    h.append(source_html(e))
+        queue += f'<p class="note-auteur">{esc(e["note"])}</p>'
+    queue += music_html(e) + source_html(e)
+    # la dernière strophe (ou le dernier paragraphe) reste sur la même page que les notes qui suivent
+    kind = e.get("kind", "verse"); cut = None
+    if MODE.get("pdf") and kind == "verse" and len(e["blocks"]) > 1 and len(e["blocks"][-1]) <= 14:
+        cut = corps.rfind('<p class="strophe')
+    elif MODE.get("pdf") and kind == "prose" and corps.count('<p>') > 1 and len(e["blocks"][-1][-1]) < 500:
+        cut = corps.rfind('<p>')
+    if cut and cut > 0:
+        ouvre = corps[:corps.index('>') + 1]
+        h.append(corps[:cut] + '</div><div class="fin-poeme">' + ouvre + corps[cut:] + queue + '</div>')
+    else:
+        h.append(corps + queue)
     return "".join(h)
 
 def source_html(e):
@@ -303,6 +314,62 @@ body.liens .sommaire a,body.liens .titre a{color:inherit}
 .musiques .paroles .v{display:block; margin:0; padding-left:1.4em; text-indent:-1.4em; line-height:1.4}
 .musiques .paroles-label{font-size:8.5pt; letter-spacing:.08em; text-transform:uppercase; color:#5b554b; margin:3mm 0 1mm}
 .musiques p{font-size:10.5pt}
+/* ---- v83 : mise en page aérée, prose justifiée ---- */
+@page{ @bottom-center{content:"·  " counter(page) "  ·"; font-size:9pt; letter-spacing:.08em} }
+body{line-height:1.5}
+.titre{padding-top:42mm}
+.titre .auteur{font-size:10.5pt; letter-spacing:.36em; margin:0 0 17mm}
+.titre h1{font-size:39pt; line-height:1.08}
+.titre .fil{margin:10mm auto 8mm; width:26mm}
+.titre .st{font-size:14pt}
+.titre .site{margin-top:56mm; font-size:8.5pt; letter-spacing:.26em; text-transform:uppercase}
+.colophon p{text-align:justify; hyphens:auto}
+.dedicace{padding-top:72mm; font-size:13pt; line-height:1.6}
+.ouverture{padding-top:68mm; padding-left:12mm; padding-right:4mm}
+.citation{font-size:13pt; line-height:1.55}
+.partie{padding-top:52mm; text-align:center}
+.partie .num{font-size:56pt; margin:0 0 9mm}
+.partie h1{font-size:24pt; line-height:1.2}
+.partie h1::after{content:""; display:block; width:16mm; height:1px; background:rgba(26,23,18,.32); margin:8mm auto 0}
+.partie .chapeau{margin:8mm auto 0; max-width:94mm; font-size:11pt; line-height:1.62}
+.poeme-page h2{font-size:21pt; line-height:1.18}
+.poeme-page > .fil{margin:3.5mm 0 10mm; width:30mm}
+.poeme-page .poeme{padding-left:6mm}
+.poeme .strophe{margin:0 0 1.05em}
+.sous-titre{margin-top:-6mm; margin-bottom:8mm}
+.prose p{line-height:1.56}
+.theatre .replique{text-align:justify; hyphens:auto}
+.note-auteur{border-left:0; padding-left:0; margin-top:10mm; padding-top:4mm; border-top:1px solid rgba(26,23,18,.16); font-style:italic; text-align:justify; hyphens:auto; font-size:9.5pt; line-height:1.45}
+.musique{margin-top:8mm; padding-top:3.5mm; border-top:1px solid rgba(26,23,18,.16); font-size:9pt; font-style:italic; line-height:1.45; text-align:justify; hyphens:auto}
+.note-auteur + .musique{margin-top:4mm; padding-top:0; border-top:0}
+.source{font-size:8pt; letter-spacing:.03em; margin-top:3mm}
+.source,.musique,.note-auteur{break-before:avoid; break-inside:avoid}
+.fin-poeme{break-inside:avoid}
+.fin-poeme .prose p:first-child{text-indent:1.4em}
+.poeme .strophe.longue{break-inside:auto; orphans:3; widows:3}
+.musiques .paroles .strophe:last-child{break-before:avoid}
+.poeme + .source,.prose + .source,.theatre + .source{margin-top:8mm; padding-top:3.5mm; border-top:1px solid rgba(26,23,18,.16)}
+body.liens .musique a,body.liens .source a,body.liens .note-auteur a{color:inherit; text-decoration:underline; text-decoration-color:#c9b27a; text-underline-offset:1.5px}
+.sommaire h1,.sources h1,.fin h1,.preface-page h1,.remerciements h1,.album h1,.musiques h1{font-size:22pt}
+.sommaire li.part{margin-top:1em; font-size:12pt}
+.sommaire li.poem{line-height:1.45; color:#37322a}
+.sommaire li.autre{margin-top:1.2em; font-size:12pt}
+.sommaire li .pts{border-bottom:1px dotted rgba(26,23,18,.3)}
+.preface-texte p{font-size:10.6pt; line-height:1.5; margin:0 0 .7em}
+.remerciements p{font-size:10pt; text-align:justify; hyphens:auto; line-height:1.46; margin:0 0 .6em}
+.remerciements .fil + p{margin-top:0}
+.album p,.sources p,.fin p,.musiques > p{text-align:justify; hyphens:auto; line-height:1.55}
+.album p.album-adresse,.album p.album-note{text-align:left}
+.sources p,.fin p,.musiques > p{font-size:10.8pt}
+.musiques h2{break-before:page; font-size:20pt; margin:0}
+.musiques h2#enregistrements ~ h2{break-before:auto; margin-top:11mm}
+.musiques h2::after{content:""; display:block; width:30mm; height:1px; background:rgba(26,23,18,.22); margin:3.5mm 0 0}
+.musiques .mus-item{font-size:9.2pt; font-style:italic; color:#5b554b; margin:4mm 0 9mm; line-height:1.45}
+.musiques h2 + p:not(.mus-item){margin-top:6mm}
+.musiques .paroles{margin:0 0 4mm 6mm; font-size:10.8pt}
+.musiques .paroles .strophe{margin:0 0 1.05em}
+.musiques .paroles .v{line-height:1.5}
+.musiques .paroles-label{margin:8mm 0 3mm -6mm; font-size:8pt; letter-spacing:.22em; color:#9a6f0a}
 """
 
 RECTO = ["dedicace", "ouverture", "preface-texte", "sommaire"] + [f"partie-{P['num']}" for P in PARTS] + ["envoi", "musiques"]
@@ -377,7 +444,7 @@ def book_html(numbers, blanks):
             h.append(f'<article class="poeme-page" id="{e["slug"]}">{poem_html(e, "<br>")}</article>')
     h.append(blank("envoi") + f'<section class="page preface-page envoi" id="envoi"><h1>{esc(FRONT.get("envoi_titre", "Neuf vers de mon grand amour passé"))}</h1><div class="fil"></div>{preface_html()}</section>')
     if True:
-        h.append(f'<section class="page remerciements" id="remerciements"><h1>Remerciements</h1><div class="fil"></div>' + (f'<p>{esc(FRONT["remerciements"])}</p>' if FRONT.get("remerciements") else A_VENIR) + '</section>')
+        h.append(f'<section class="page remerciements" id="remerciements"><h1>Remerciements</h1><div class="fil"></div>' + ("".join(f'<p>{esc(x)}</p>' for x in re.split(r'(?<=[.»]) (?=Je remercie )', FRONT["remerciements"])) if FRONT.get("remerciements") else A_VENIR) + '</section>')
     h.append(f'<section class="page musiques" id="musiques"><h1>Les musiques</h1><div class="fil"></div>{musiques_html(pdf=True)}</section>')
     h.append(f'<section class="page sources" id="sources"><h1>Sources</h1><div class="fil"></div>{sources_pdf_html()}</section>')
     if MODE["editeur"]:
@@ -439,7 +506,8 @@ def measure(pdf_bytes):
     pages, i = {}, 0
     for title, pg in flat:
         exp = re.sub(r"\s+", " ", expected[i][1]).strip() if i < len(expected) else None
-        if exp is not None and title in (exp, exp + exp):   # Chromium double parfois le texte du signet
+        sp = lambda x: x.replace(' ', '')   # un titre centré coupé sur deux lignes perd son espace dans le signet
+        if exp is not None and sp(title).endswith(sp(exp)):   # Chromium double parfois le texte du signet
             pages[expected[i][0]] = pg
             i += 1
     missing = [k for k, _ in expected if k not in pages]
@@ -778,7 +846,7 @@ def make_epub(scratch, amazon=True, bordure=False):
     add("text/envoi.xhtml", xhtml(envt, f'<section class="preface envoi"><h1>{esc(envt)}</h1><hr class="fil"/>{pref}<p class="signature">{esc(FRONT["preface"]["sign"])}</p></section>').encode())
     nav_items.append(("text/envoi.xhtml", envt, []))
     if FRONT.get("remerciements"):
-        add("text/remerciements.xhtml", xhtml("Remerciements", f'<section class="remerciements"><h1>Remerciements</h1><hr class="fil"/><p>{esc(FRONT["remerciements"])}</p></section>').encode())
+        add("text/remerciements.xhtml", xhtml("Remerciements", f'<section class="remerciements"><h1>Remerciements</h1><hr class="fil"/>' + "".join(f'<p>{esc(x)}</p>' for x in re.split(r'(?<=[.»]) (?=Je remercie )', FRONT["remerciements"])) + '</section>').encode())
         nav_items.append(("text/remerciements.xhtml", "Remerciements", []))
     add("text/musiques.xhtml", xhtml("Les musiques", f'<section class="musiques">{epub_musiques()}</section>').encode())
     nav_items.append(("text/musiques.xhtml", "Les musiques", []))

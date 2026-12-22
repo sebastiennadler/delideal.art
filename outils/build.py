@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """Générateur des pages de delideal.art.
 
@@ -16,7 +17,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261222a"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261222b"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]
@@ -306,7 +307,8 @@ def credits_page():
             f'les commentaires des lecteurs de l’époque : quarante-sept des quarante-neuf textes y étaient en ligne avant novembre 2022, c’est-à-dire avant que les outils d’écriture par intelligence artificielle existent pour le public. Sous chaque poème, une ligne donne sa date de première publication, le lien vers la page d’origine et le lien '
             f'vers sa copie conservée par Internet Archive.{ined}</p>',
             f'<p class="note">La première page de la liste de l’auteur sur poeme-france.com est conservée par Internet Archive depuis <a href="{ARCHIVE}" rel="noopener">septembre 2025</a> ; les pages des textes sont archivées depuis octobre 2026.</p>',
-            '<h2>Neuf vers</h2>', f'<p>Le texte qui ferme le recueil, « {esc(FRONT["envoi_titre"])} », un acrostiche, est d’Isabelle Jespersen.</p>',
+            '<h2>La préface</h2>', f'<p>La préface est de {esc(FRONT["prefacier"])}, {esc(FRONT["prefacier_qualite"])}. Elle se lit sur la page <a href="le-livre.html#preface">Le livre</a>, et ouvre le recueil.</p>',
+            '<h2>Neuf vers</h2>', f'<p>Le texte qui ferme le recueil, « {esc(FRONT["envoi_titre"])} », un acrostiche, est d’Isabelle Jespersen. Il se lit lui aussi sur la page <a href="le-livre.html#envoi">Le livre</a>.</p>',
             '<h2>Les musiques</h2>',
             '<p>Les chansons « Le Lac en Hiver », « Ma Muse Onirique », « Éclaire mes nuits ! », « Méditations », « Marcher sur un fil », « Oulà… », « Nuit d’ivresse », « Âme rebelle » et « Émetteur ? » (2026) ont été produites avec des outils d’intelligence artificielle sur les textes de l’auteur, mot pour mot, à partir de consignes de style écrites par lui : ce sont des maquettes, présentées comme telles, en attendant de vrais artistes. '
             f'Elles sont diffusées sous le nom Delideal sur <a href="{CHAINE_YT}" rel="noopener">YouTube</a> et sur {PLATEFORMES}, et réunies avec leurs textes sur la page <a href="musique.html">Musique</a>. '
@@ -501,11 +503,11 @@ def livre_page():
     for P in PARTS:
         body.append(f'<li><a href="poemes.html#partie-{P["num"]}">{P["num"]}. {esc(P["title"])}</a> <span class="annee">{len(P["poems"])} textes</span></li>')
     body.append('</ol>')
-    body.append(f'<section class="panel"><h2>{esc(FRONT["envoi_titre"])}</h2><p class="note">Le texte qui ferme le livre, après la sixième partie.</p><p class="preface">{pref}</p><p class="signature">{esc(FRONT["preface"]["sign"])}</p></section>')
+    body.append(f'<section class="panel" id="envoi"><h2>{esc(FRONT["envoi_titre"])}</h2><p class="note">Le texte qui ferme le livre, après la sixième partie.</p><p class="preface">{pref}</p><p class="signature">{esc(FRONT["preface"]["sign"])}</p></section>')
     body.append('<p><a href="poemes.html">Commencer la lecture</a> · <a href="soutenir.html">Soutenir l’édition du livre</a></p>')
     if FRONT.get("remerciements"):
         body.append(f'<details class="depliable discret" id="remerciements"><summary>Remerciements</summary>'
-                    f'<div class="prose-livre"><p>{esc(FRONT["remerciements"])}</p></div></details>')
+                    f'<div class="prose-livre">' + "".join(f'<p>{esc(x)}</p>' for x in re.split(r'(?<=[.»]) (?=Je remercie )', FRONT["remerciements"])) + '</div></details>')
     body.append(partage_html(f'{SITE}/le-livre.html', "Marcher sur un fil, le recueil de Delideal", "Partager", "Un livre qui n’est pas encore imprimé se transmet comme ça : de main en main."))
     return page("le-livre.html", "Le livre — Marcher sur un fil",
                 "Marcher sur un fil, fragments de sensibilité bipolaire : le recueil de Delideal.", "\n".join(body))
@@ -566,6 +568,7 @@ def accueil_v2(rel="../", avis=False):
   <h2>Les six parties</h2>
   <div class="v2-parties">{parties}</div>
   <p class="v2-entrees">Par le début : <a href="{rel}poemes/{first["slug"]}.html">{esc(first["title"])}</a>. Par le cœur : <a href="{rel}poemes/marcher-sur-un-fil.html">Marcher sur un fil</a> ou <a href="{rel}poemes/dsm-story.html">DSM Story</a>.</p>
+  <p class="v2-entrees">Le recueil s’ouvre sur une <a href="{rel}le-livre.html#preface">préface de Caroline Wartel</a> et se ferme sur <a href="{rel}le-livre.html#envoi">neuf vers d’Isabelle Jespersen</a>.</p>
 </section>
 
 <section class="v2-bloc">
