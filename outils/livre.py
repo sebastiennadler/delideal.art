@@ -236,6 +236,8 @@ body.liens .sommaire a,body.liens .titre a{color:inherit}
 .preface .acro{display:block; margin-bottom:.35em; padding-left:1.6em; text-indent:-1.6em}
 .preface .acro strong{font-weight:500; color:#9a6f0a}
 .signature{text-align:right; font-style:italic; color:#5b554b; margin-top:1.4em}
+.preface-texte p{font-size:10.6pt; line-height:1.5; margin:0 0 .7em; text-align:justify; hyphens:auto; orphans:2; widows:2}
+.preface-texte p.signature{text-align:right; margin-top:1.4em}
 /* ouverture */
 .ouverture{padding-top:58mm}
 .citation{font-style:italic; font-size:12pt; margin:0 0 .4em}
@@ -303,7 +305,7 @@ body.liens .sommaire a,body.liens .titre a{color:inherit}
 .musiques p{font-size:10.5pt}
 """
 
-RECTO = ["dedicace", "ouverture", "sommaire"] + [f"partie-{P['num']}" for P in PARTS] + ["envoi", "musiques"]
+RECTO = ["dedicace", "ouverture", "preface-texte", "sommaire"] + [f"partie-{P['num']}" for P in PARTS] + ["envoi", "musiques"]
 
 ECRAN_CSS = "@page{margin:17mm 18mm 19mm 18mm} @page:left{margin:17mm 18mm 19mm 18mm}"
 
@@ -343,8 +345,14 @@ def book_html(numbers, blanks):
         h.append(f'<section class="page presentation" id="presentation"><h1>Présentation</h1><div class="fil"></div>{MODE["editeur"]}</section>')
     h.append(blank("dedicace") + f'<section class="page dedicace"><p>{esc(FRONT["dedicace"])}</p></section>')
     h.append(blank("ouverture") + '<section class="page ouverture">' + "".join(f'<p class="citation">{esc(l)}</p>' for l in FRONT["ouverture"]) + '</section>')
+    PT = FRONT.get("preface_texte")
+    if PT:
+        h.append(blank("preface-texte") + f'<section class="page preface-page preface-texte" id="preface-texte"><h1>{esc(PT["titre"])}</h1><div class="fil"></div>'
+                 + "".join(f'<p>{esc(x)}</p>' for x in PT["paragraphs"]) + f'<p class="signature">{esc(PT["sign"])}</p></section>')
     # sommaire
     s = ['<section class="page sommaire"><h1>Sommaire</h1><div class="fil"></div><ol>']
+    if PT:
+        s.append(f'<li class="autre"><a href="#preface-texte"><span class="t">{esc(PT["titre"])}, par {esc(FRONT["prefacier"])}</span><span class="pts"></span><span class="n">{n("preface-texte")}</span></a></li>')
     for P in PARTS:
         k = f'partie-{P["num"]}'
         s.append(f'<li class="part"><a href="#{k}"><span class="t">{P["num"]}. {esc(P["title"])}</span><span class="pts"></span><span class="n">{n(k)}</span></a></li>')
@@ -416,7 +424,7 @@ def measure(pdf_bytes):
     """Retourne clé -> numéro de page (1-based) : signets pour les titres, texte pour dédicace/ouverture."""
     from pypdf import PdfReader
     r = PdfReader(io.BytesIO(pdf_bytes))
-    expected = [("titre", FRONT["title"])] + ([("presentation", "Présentation")] if MODE["editeur"] else []) + [("sommaire", "Sommaire")]
+    expected = [("titre", FRONT["title"])] + ([("presentation", "Présentation")] if MODE["editeur"] else []) + ([("preface-texte", FRONT["preface_texte"]["titre"])] if FRONT.get("preface_texte") else []) + [("sommaire", "Sommaire")]
     for P in PARTS:
         expected.append((f'partie-{P["num"]}', P["title"]))
         for e in P["poems"]:
@@ -450,7 +458,7 @@ def measure(pdf_bytes):
 def make_pdf(scratch, liens):
     MODE["liens"] = liens; MODE["pdf"] = True
     recto = [] if liens else RECTO          # écran : pas de pages blanches
-    order = ["titre"] + (["presentation"] if MODE["editeur"] else []) + ["dedicace", "ouverture", "sommaire"]
+    order = ["titre"] + (["presentation"] if MODE["editeur"] else []) + ["dedicace", "ouverture"] + (["preface-texte"] if FRONT.get("preface_texte") else []) + ["sommaire"]
     for P in PARTS:
         order.append(f'partie-{P["num"]}'); order += [e["slug"] for e in P["poems"]]
     order += ["envoi", "remerciements", "musiques", "sources", "fin"]
@@ -522,6 +530,8 @@ hr.fil{border:0; border-top:1px solid #9a6f0a; height:0; width:3em; margin:.5em 
 .a-venir{font-style:italic; color:#7a7268; margin-top:2em}
 .remerciements p{line-height:1.6; margin-top:1.2em}
 .signature{text-align:right; font-style:italic; margin-top:1.4em}
+.preface-texte p{margin:0 0 .8em; text-align:justify; line-height:1.5}
+.preface-texte p.signature{text-align:right; margin-top:1.4em}
 .ouverture{margin-top:4em}
 .citation{font-style:italic; font-size:1.1em; text-align:left; margin:0 0 .4em}
 .citation-source{text-align:right; margin:0}
@@ -749,6 +759,11 @@ def make_epub(scratch, amazon=True, bordure=False):
     add("text/ouverture.xhtml", xhtml("Exergue", '<section class="ouverture">' + f'<p class="citation">{esc(ouv[0])}</p>'
                                       + "".join(f'<p class="citation-source">{esc(l.lstrip("- ").strip())}</p>' for l in ouv[1:]) + '</section>').encode())
     nav_items.append(("text/ouverture.xhtml", "Exergue", []))
+    if FRONT.get("preface_texte"):
+        PT = FRONT["preface_texte"]
+        add("text/preface.xhtml", xhtml(PT["titre"], f'<section class="preface-texte"><h1>{esc(PT["titre"])}</h1><hr class="fil"/>'
+            + "".join(f'<p>{esc(x)}</p>' for x in PT["paragraphs"]) + f'<p class="signature">{esc(PT["sign"])}</p></section>').encode())
+        nav_items.append(("text/preface.xhtml", f'{PT["titre"]}, par {FRONT["prefacier"]}', []))
     for P in PARTS:
         href = f'text/partie-{P["num"]}.xhtml'
         chapeau = ('<div class="chapeau">' + "".join(f'<p>{esc(x)}</p>' for x in P["chapeau"].split("\n")) + '</div>') if P.get("chapeau") else ""

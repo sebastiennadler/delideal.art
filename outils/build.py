@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261219h"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261222a"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]
@@ -492,12 +492,20 @@ def livre_page():
     for l in FRONT["ouverture"]:
         body.append(f'<p class="citation">{esc(l)}</p>')
     body.append('</section>')
+    PT = FRONT.get("preface_texte")
+    if PT:
+        body.append(f'<section class="panel" id="preface"><h2>{esc(PT["titre"])}</h2><p class="note">Par {esc(FRONT["prefacier"])}, {esc(FRONT["prefacier_qualite"])}.</p>'
+                    f'<details class="depliable"><summary>Lire la préface</summary><div class="prose-livre">'
+                    + "".join(f'<p>{esc(x)}</p>' for x in PT["paragraphs"]) + f'<p class="signature">{esc(PT["sign"])}</p></div></details></section>')
     body.append('<h2>Les six parties</h2><ol class="liste-poemes parties">')
     for P in PARTS:
         body.append(f'<li><a href="poemes.html#partie-{P["num"]}">{P["num"]}. {esc(P["title"])}</a> <span class="annee">{len(P["poems"])} textes</span></li>')
     body.append('</ol>')
     body.append(f'<section class="panel"><h2>{esc(FRONT["envoi_titre"])}</h2><p class="note">Le texte qui ferme le livre, après la sixième partie.</p><p class="preface">{pref}</p><p class="signature">{esc(FRONT["preface"]["sign"])}</p></section>')
     body.append('<p><a href="poemes.html">Commencer la lecture</a> · <a href="soutenir.html">Soutenir l’édition du livre</a></p>')
+    if FRONT.get("remerciements"):
+        body.append(f'<details class="depliable discret" id="remerciements"><summary>Remerciements</summary>'
+                    f'<div class="prose-livre"><p>{esc(FRONT["remerciements"])}</p></div></details>')
     body.append(partage_html(f'{SITE}/le-livre.html', "Marcher sur un fil, le recueil de Delideal", "Partager", "Un livre qui n’est pas encore imprimé se transmet comme ça : de main en main."))
     return page("le-livre.html", "Le livre — Marcher sur un fil",
                 "Marcher sur un fil, fragments de sensibilité bipolaire : le recueil de Delideal.", "\n".join(body))

@@ -327,3 +327,12 @@ main p a.v2-btn{color:var(--accent); text-decoration:none}
 .album-liens a{color:inherit; text-decoration:underline; text-decoration-color:var(--accent); text-decoration-thickness:1px; text-underline-offset:.2em}
 .album-liens a:hover{color:var(--accent-hover)}
 @media (max-width:600px){ .album-pistes li{grid-template-columns:2rem 1fr} .album-liens{grid-column:2; white-space:normal} }
+
+/* préface et remerciements, dépliables (page Le livre) */
+details.depliable summary{cursor:pointer; color:var(--accent); font-size:.98rem}
+details.depliable .prose-livre{margin-top:.8rem; line-height:1.7}
+details.depliable .prose-livre p{margin:0 0 .9rem}
+details.depliable .prose-livre p.signature{margin-top:1.2rem}
+details.depliable.discret{margin:1.6rem 0 .6rem}
+details.depliable.discret summary{color:var(--muted); font-size:.9rem; letter-spacing:.04em}
+details.depliable.discret .prose-livre{font-size:.98rem; color:var(--muted)}
