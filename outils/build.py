@@ -17,7 +17,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261222c"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261222d"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]
@@ -245,7 +245,7 @@ def music_block(e, rel=""):
     ecoute = (f'<a href="{m["yt"]}" rel="noopener">écouter sur YouTube</a>' if m.get("yt")
               else f'<a href="{rel}musique.html#chanson-{m["chanson"]}">écouter ici</a>')
     t = (f'{esc(m["label"])} : {ecoute} · '
-         f'<a href="{rel}musique.html#chanson-{m["chanson"]}">le texte de la chanson</a>. <span class="etiquette">maquette</span> {NOTE_MAQUETTE}')
+         f'<a href="{rel}musique.html#chanson-{m["chanson"]}">le texte de la chanson</a>.')
     return f'<p class="musique-ligne">♪ {t}</p>'
 
 def poem_page(i):
@@ -291,7 +291,7 @@ def sommaire_page():
         for e in P["poems"]:
             tag = ""
             if e.get("music"):
-                tag = ' <span class="etiquette">musique</span>' if e["music"]["kind"] != "ia" else ' <span class="etiquette">musique IA</span>'
+                tag = ' <span class="etiquette">musique</span>'
             body.append(f'<li><a href="poemes/{e["slug"]}.html">{esc(e["title"])}</a>{tag}</li>')
         body.append("</ol></section>")
     return page("poemes.html", "Les poèmes — Delideal",
@@ -404,7 +404,7 @@ def musique_blocs():
            'chanteuses et chanteurs, s’emparent un jour de ces textes pour les jouer et les chanter. Si l’un d’eux vous parle, <a href="contact.html">écrivez-moi</a>.</p>'
            '<p class="note">L’album, et comment l’écouter : <a href="album.html">delideal.art/album</a>.</p>'
            f'<p class="note">Pour ne pas manquer la suivante : <a href="{CHAINE_YT}?sub_confirmation=1" rel="noopener">s’abonner à la chaîne YouTube</a>.</p>'
-           f'<p class="note">En bas de page, {NB_ENREG} enregistrements plus anciens, joués par moi, sans IA.</p>']
+           f'<p class="note">En bas de page, {NB_ENREG} enregistrements plus anciens, joués par moi.</p>']
     for mq in MAQUETTES:
         n = len(mq["sources"])
         origine = ("sur le texte intégral de " if n == 1 else "à partir de deux textes : " if n == 2 else "à partir de trois textes : ") + ", ".join(lien(sl) for sl in mq["sources"])
@@ -416,16 +416,16 @@ def musique_blocs():
         ecoute = (ici + " · " + yt(mq["yt"], "voir la vidéo sur YouTube")) if (lecteur and mq.get("yt")) else (yt(mq["yt"]) if mq.get("yt") else ici)
         if mq.get("genre"): ecoute = f'{esc(mq["genre"])} · {ecoute}'
         if mq.get("plateformes"): ecoute += " · en vente et en écoute sur les plateformes"
-        out.append(chanson_bloc(mq["slug"], mq["title"], 'Maquette <span class="etiquette">musique IA</span>', ecoute, origine, paroles_html=paroles, note=note, audio=lecteur, versions=mq.get("versions"), principale=mq.get("version_principale"), anciens=mq.get("anciens_slugs")))
+        out.append(chanson_bloc(mq["slug"], mq["title"], 'Maquette', ecoute, origine, paroles_html=paroles, note=note, audio=lecteur, versions=mq.get("versions"), principale=mq.get("version_principale"), anciens=mq.get("anciens_slugs")))
     enregs = R.get("enregistrements_auteur", [])
     if enregs:
-        out.append('<h2 id="enregistrements">Par l’auteur, sans IA</h2>'
+        out.append('<h2 id="enregistrements">Par l’auteur</h2>'
                    '<p>Des enregistrements plus anciens, amateurs, joués par moi, sans intelligence artificielle.</p>')
     for en in enregs:
         src_e = by.get(en["sources"][0])
         paroles = render_blocks(src_e).replace('class="poeme', 'class="poeme paroles-poeme') if (en.get("texte") and src_e) else None
         origine = ("sur le texte intégral de " if en.get("texte") else "autour du poème ") + lien(en["sources"][0])
-        out.append(chanson_bloc(en["slug"], en["title"], f'{esc(en["label"])} <span class="etiquette">{esc(en["annee"])}</span> <span class="etiquette">sans IA</span>', yt(en["yt"]) + (f' · <a href="{en["yt2"]}" rel="noopener">{esc(en.get("label2", "autre version"))}</a>' if en.get("yt2") else ""), origine, paroles_html=paroles, audio=en.get("mp3")))
+        out.append(chanson_bloc(en["slug"], en["title"], f'{esc(en["label"])} <span class="etiquette">{esc(en["annee"])}</span>', yt(en["yt"]) + (f' · <a href="{en["yt2"]}" rel="noopener">{esc(en.get("label2", "autre version"))}</a>' if en.get("yt2") else ""), origine, paroles_html=paroles, audio=en.get("mp3")))
     return "".join(out)
 
 def a_ecouter_html():
@@ -560,7 +560,7 @@ def accueil_v2(rel="../", avis=False):
 
 <section class="v2-portes" aria-label="Par où commencer">
   <a class="v2-porte" href="{rel}poemes.html"><span class="v2-porte-titre">Lire</span><span>{len(ALL)} poèmes en six parties, de l’enfance à la dernière sagesse. Chacun avec sa date et sa source.</span><span class="v2-lien">Le sommaire</span></a>
-  <a class="v2-porte" href="{rel}musique.html"><span class="v2-porte-titre">Écouter</span><span>{n_ch} chansons nées des poèmes, avec leurs paroles complètes. Et {NB_ENREG} enregistrements de l’auteur, sans IA.</span><span class="v2-lien">La musique</span></a>
+  <a class="v2-porte" href="{rel}musique.html"><span class="v2-porte-titre">Écouter</span><span>{n_ch} chansons nées des poèmes, avec leurs paroles complètes. Et {NB_ENREG} enregistrements de l’auteur.</span><span class="v2-lien">La musique</span></a>
   <a class="v2-porte" href="{rel}le-livre.html"><span class="v2-porte-titre">Emporter</span><span>Le recueil en PDF à lire ou à imprimer, gratuitement, et en livre numérique Kindle sur Amazon.</span><span class="v2-lien">Le livre</span></a>
 </section>
 
@@ -575,7 +575,7 @@ def accueil_v2(rel="../", avis=False):
   <h2>Les chansons</h2>
   <p class="v2-chapo">Ces chansons forment un même album, « Marcher sur un fil », né du recueil, à écouter d’une traite <a href="{ALBUM_YT}" rel="noopener">sur YouTube</a>. Les paroles sont mes poèmes, mot pour mot. La musique et la voix ont été produites avec un outil d’intelligence artificielle, sur mes consignes : ce sont des maquettes, en attendant de vrais artistes.</p>
   <div class="v2-chansons">{chansons}</div>
-  <p class="v2-entrees">Par l’auteur, sans IA : {enregs}. Pour ne pas manquer la suivante : <a href="{CHAINE_YT}?sub_confirmation=1" rel="noopener">s’abonner à la chaîne YouTube</a>.</p>
+  <p class="v2-entrees">Par l’auteur : {enregs}. Pour ne pas manquer la suivante : <a href="{CHAINE_YT}?sub_confirmation=1" rel="noopener">s’abonner à la chaîne YouTube</a>.</p>
 </section>
 
 {AVIS}
