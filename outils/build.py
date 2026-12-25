@@ -17,7 +17,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261222g"          # à changer à chaque modification de css/ ou js/
+VERSION = "20261225a"          # à changer à chaque modification de css/ ou js/
 SITE = "https://delideal.art"
 NAV = [("index.html", "Accueil"), ("poemes.html", "Poèmes"), ("le-livre.html", "Le livre"),
        ("musique.html", "Musique"), ("soutenir.html", "Soutenir"), ("contact.html", "Contact")]
@@ -145,7 +145,7 @@ def jsonld_chansons():
         items.append({"@type": "ListItem", "position": i, "item": rec})
     return _ld({"@context": "https://schema.org", "@type": "MusicAlbum", "name": "Marcher sur un fil", "byArtist": {"@type": "MusicGroup", "name": "Delideal", "url": SITE + "/"},
                 "@id": SITE + "/album.html#album", "inLanguage": "fr", "url": SITE + "/album.html", "sameAs": ALBUM_YT,
-                "description": "Neuf chansons dont les paroles sont les poèmes de Delideal, tirés du recueil Marcher sur un fil.", "numTracks": len(items), "isBasedOn": {"@type": "Book", "name": FRONT["title"], "url": SITE + "/le-livre.html"},
+                "description": f"{NOMBRES_MIN.get(len(items), str(len(items)))} chansons dont les paroles sont les poèmes de Delideal, tirés du recueil Marcher sur un fil.", "numTracks": len(items), "isBasedOn": {"@type": "Book", "name": FRONT["title"], "url": SITE + "/le-livre.html"},
                 "track": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}})
 
 def jsonld_poeme(P, e):
@@ -517,7 +517,7 @@ first = ALL[0][1]
 TITRE = [e for _, e in ALL if e["slug"] == "marcher-sur-un-fil"][0]
 
 # ---------------------------------------------------------------- maquette du nouvel accueil (aperçu, non référencé)
-GENRES = {"oula": "punk rock", "le-lac-en-hiver": "chanson", "nuit-divresse": "rock", "marcher-sur-un-fil": "rap", "ma-muse-onirique": "musique du monde",
+GENRES = {"amour-platonique": "trip-hop sensuel", "oula": "punk rock", "le-lac-en-hiver": "chanson", "nuit-divresse": "rock", "marcher-sur-un-fil": "rap", "ma-muse-onirique": "musique du monde",
           "meditations": "méditation", "ame-rebelle": "punk", "eclaire-mes-nuits": "opérette romantique", "emetteur": "rock"}
 
 def accueil_v2(rel="../", avis=False):
@@ -526,8 +526,15 @@ def accueil_v2(rel="../", avis=False):
     n_txt = NOMBRES.get(len(ALL), str(len(ALL))); n_ch = NOMBRES_MIN.get(len(MAQUETTES), str(len(MAQUETTES)))
     parties = "".join(f'<a class="v2-partie" href="{rel}poemes.html#partie-{P["num"]}"><span class="num">{P["num"]}</span>'
                       f'<strong>{esc(P["title"])}</strong><span>{esc(P.get("chapeau", "").split(chr(10))[0])}</span></a>' for P in PARTS)
-    chansons = "".join(f'<a class="v2-chanson" href="{rel}musique.html#chanson-{mq["slug"]}"><img src="{rel}img/{mq["slug"]}.jpg?v={VERSION}" alt="« {esc(mq["title"])} », chanson de Delideal" loading="lazy" width="480" height="480">'
-                       f'<strong>{esc(mq["title"])}</strong><span>{esc(GENRES.get(mq["slug"], "chanson"))}</span></a>' for mq in MAQUETTES)
+    # la première chanson en tête de gondole : sur grand écran, un bandeau sur toute la largeur (img/<slug>-bandeau.jpg), les autres en rangées de trois
+    def vignette(i, mq):
+        alt = f'« {esc(mq["title"])} », chanson de Delideal'
+        carre = f'<img src="{rel}img/{mq["slug"]}.jpg?v={VERSION}" alt="{alt}" loading="lazy" width="480" height="480">'
+        tete = i == 0 and (len(MAQUETTES) - 1) % 3 == 0 and (ROOT / "img" / f'{mq["slug"]}-bandeau.jpg').exists()
+        img = f'<picture><source media="(min-width:861px)" srcset="{rel}img/{mq["slug"]}-bandeau.jpg?v={VERSION}">{carre}</picture>' if tete else carre
+        return (f'<a class="v2-chanson{" tete" if tete else ""}" href="{rel}musique.html#chanson-{mq["slug"]}">{img}'
+                f'<strong>{esc(mq["title"])}</strong><span>{esc(GENRES.get(mq["slug"], "chanson"))}</span></a>')
+    chansons = "".join(vignette(i, mq) for i, mq in enumerate(MAQUETTES))
     enregs = " · ".join(f'<a href="{rel}musique.html#chanson-{en["slug"]}">{esc(en["title"])}</a>' for en in R.get("enregistrements_auteur", []))
     srcs = ", ".join(f'<a href="{rel}poemes/{sl}.html">{esc(by[sl]["title"])}</a>' for sl in une["sources"])
     AVIS = f"""<section class="v2-bloc v2-avis" id="votre-avis">
@@ -593,7 +600,13 @@ def accueil_v2(rel="../", avis=False):
 def album_html():
     """L'album et comment l'écouter : page courte, à l'adresse delideal.art/album, celle que l'on donne sur les réseaux, dans les PDF et le Kindle."""
     n_ch = NOMBRES_MIN.get(len(MAQUETTES), str(len(MAQUETTES)))
-    mosaique = "".join(f'<img src="img/{mq["slug"]}.jpg?v={VERSION}" alt="« {esc(mq["title"])} », chanson de l’album Marcher sur un fil" width="480" height="480">' for mq in MAQUETTES)
+    # la première chanson en tête de gondole : un bandeau sur toute la largeur (img/<slug>-bandeau.jpg, 960 × 480), quand les autres remplissent des rangées de trois
+    def tuile(i, mq):
+        alt = f'« {esc(mq["title"])} », chanson de l’album Marcher sur un fil'
+        if i == 0 and (len(MAQUETTES) - 1) % 3 == 0 and (ROOT / "img" / f'{mq["slug"]}-bandeau.jpg').exists():
+            return f'<img class="tete" src="img/{mq["slug"]}-bandeau.jpg?v={VERSION}" alt="{alt}" width="960" height="480">'
+        return f'<img src="img/{mq["slug"]}.jpg?v={VERSION}" alt="{alt}" width="480" height="480">'
+    mosaique = "".join(tuile(i, mq) for i, mq in enumerate(MAQUETTES))
     pistes = "".join(
         f'<li><span class="album-piste"><strong>{esc(mq["title"])}</strong> <span class="etiquette">{esc(GENRES.get(mq["slug"], "chanson"))}</span></span>'
         f'<span class="album-liens"><a href="{mq["yt"]}" rel="noopener">écouter</a> · <a href="musique.html#chanson-{mq["slug"]}">le texte</a></span></li>'
@@ -633,19 +646,20 @@ def album_html():
 </div>
 """
 
+N_CH_MIN = NOMBRES_MIN.get(len(MAQUETTES), str(len(MAQUETTES))).lower()   # « dix », en toutes lettres
 PAGES = {
 "index.html": dict(
   title="Delideal : poèmes et chansons, Marcher sur un fil",
-  description="Marcher sur un fil : les poèmes de Delideal à lire en ligne, l’album de neuf chansons qui en est né (chanson, rock, rap, punk), le livre en PDF et sur Kindle.",
+  description=f"Marcher sur un fil : les poèmes de Delideal à lire en ligne, l’album de {N_CH_MIN} chansons qui en est né (chanson, trip-hop, rock, rap, punk), le livre en PDF et sur Kindle.",
   body=accueil_v2("", avis=True)),
 "album.html": dict(
-  title="Marcher sur un fil, l’album de Delideal : neuf chansons à écouter",
-  description="Marcher sur un fil, l’album de Delideal : neuf chansons dont les paroles sont ses poèmes, mot pour mot. À écouter sur YouTube ou chanson par chanson.",
+  title=f"Marcher sur un fil, l’album de Delideal : {N_CH_MIN} chansons à écouter",
+  description=f"Marcher sur un fil, l’album de Delideal : {N_CH_MIN} chansons dont les paroles sont ses poèmes, mot pour mot. À écouter sur YouTube ou chanson par chanson.",
   ogtype="music.album",
   body=album_html()),
 "musique.html": dict(
   title="Chansons de Delideal : poèmes mis en musique, paroles complètes",
-  description="Les neuf chansons nées des poèmes de Delideal (chanson, rock, rap, punk, musique du monde), à écouter ici ou sur YouTube, avec leurs paroles complètes.",
+  description=f"Les {N_CH_MIN} chansons nées des poèmes de Delideal (chanson, trip-hop, rock, rap, punk, musique du monde), à écouter ici ou sur YouTube, avec leurs paroles complètes.",
   body=f"""
 <h1 class="titre-fil">Musique</h1>
 <div class="fil" aria-hidden="true"></div>

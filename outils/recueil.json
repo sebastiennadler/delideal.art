@@ -160,7 +160,13 @@
        "Douce poussière."
       ]
      ],
-     "src": "pf"
+     "src": "pf",
+     "music": {
+      "kind": "ia",
+      "label": "Chanson « Amour platonique », composée à partir de deux textes : « Amour platonique? » et « Douceur de la Poussière »",
+      "chanson": "amour-platonique",
+      "yt": "https://www.youtube.com/watch?v=u1MgPEZLNN4"
+     }
     },
     {
      "title": "Vide",
@@ -720,7 +726,13 @@
        "je ne suis, de vous, qu’un dévot."
       ]
      ],
-     "src": "pf"
+     "src": "pf",
+     "music": {
+      "kind": "ia",
+      "label": "Chanson « Amour platonique », composée à partir de deux textes : « Amour platonique? » et « Douceur de la Poussière »",
+      "chanson": "amour-platonique",
+      "yt": "https://www.youtube.com/watch?v=u1MgPEZLNN4"
+     }
     },
     {
      "title": "Éclaire mes nuits !",
@@ -4493,6 +4505,120 @@
  ],
  "maquettes": [
   {
+   "slug": "amour-platonique",
+   "title": "Amour platonique",
+   "mp3": "audio/amour-platonique.mp3",
+   "duree": "4 min 25",
+   "sources": [
+    "amour-platonique",
+    "douceur-de-la-poussiere"
+   ],
+   "paroles": [
+    {
+     "label": "Couplet 1",
+     "lines": [
+      "Apprenez-moi l’amour,",
+      "faites fuir ces démons",
+      "qui trouvent triste l’honnête con",
+      "qu’à Lipyge font la cour.",
+      "C’est votre âme tout de miel,",
+      "et votre rire, Mademoiselle,",
+      "qui vous donnent l’air si belle",
+      "que jalouse le Soleil."
+     ]
+    },
+    {
+     "label": "Refrain",
+     "lines": [
+      "Comme une caresse,",
+      "elle laisse une brume.",
+      "Elle voile la Lune,",
+      "embrasse les dunes."
+     ]
+    },
+    {
+     "label": "Couplet 2",
+     "lines": [
+      "Et vos gestes de soubrette,",
+      "politesses de princesse,",
+      "humbles et douces offrandes,",
+      "me font Zeus qui quémande.",
+      "Une pudeur sans ferveur,",
+      "une sainte sans seigneur,",
+      "une extase sans sauveur -",
+      "voilà mon bonheur."
+     ]
+    },
+    {
+     "label": "Refrain",
+     "lines": [
+      "Comme une caresse,",
+      "elle laisse une brume.",
+      "Elle voile la Lune,",
+      "embrasse les dunes."
+     ]
+    },
+    {
+     "label": "Couplet 3",
+     "lines": [
+      "Et la vie dans ce lit,",
+      "c’est désir sans dépit,",
+      "appétit sans ennui,",
+      "sans dégoût, sans mépris.",
+      "Je vous goûte, plat divin -",
+      "le festin de vos seins -,",
+      "et la courbe de vos reins",
+      "caressée de mes mains."
+     ]
+    },
+    {
+     "label": "Refrain",
+     "lines": [
+      "Comme une caresse,",
+      "elle laisse une brume.",
+      "Elle voile la Lune,",
+      "embrasse les dunes."
+     ]
+    },
+    {
+     "label": "Couplet 4",
+     "lines": [
+      "Vous aimez comme une reine,",
+      "et vos vices vous laissent saine ;",
+      "vous soignez toutes mes peines,",
+      "consolez toutes mes gênes.",
+      "Je vous aime, mon amante,",
+      "de glisser cette pente",
+      "qui nous mène vers les sens",
+      "tout en vous gardant innocente."
+     ]
+    },
+    {
+     "label": "Refrain",
+     "lines": [
+      "Comme une caresse,",
+      "elle laisse une brume.",
+      "Elle voile la Lune,",
+      "embrasse les dunes."
+     ]
+    },
+    {
+     "label": "Outro",
+     "lines": [
+      "Car l’amour platonique",
+      "d’une étoile est magique.",
+      "Oui, ce ne sont que des mots -",
+      "je ne suis, de vous, qu’un dévot."
+     ]
+    }
+   ],
+   "note": "Texte composé à partir d’« Amour platonique? » et de « Douceur de la Poussière » : le premier en entier, la première strophe du second en refrain.",
+   "genre": "trip-hop sensuel",
+   "date": "2026-12",
+   "lecteur": true,
+   "yt": "https://www.youtube.com/watch?v=u1MgPEZLNN4"
+  },
+  {
    "slug": "le-lac-en-hiver",
    "title": "Le Lac en Hiver",
    "mp3": "audio/le-lac-en-hiver.mp3",
@@ -5625,7 +5751,7 @@
  ],
  "album": "Marcher sur un fil",
  "album_youtube": "https://www.youtube.com/playlist?list=PLN7D8z1ra5qA",
- "a_la_une": "le-lac-en-hiver",
+ "a_la_une": "amour-platonique",
  "clips_precedents_2026-12-17": {
   "le-lac-en-hiver": "https://www.youtube.com/watch?v=dNRBBU1dQZQ",
   "nuit-divresse": "https://www.youtube.com/watch?v=NhubMQIoypk",
@@ -5636,5 +5762,6 @@
   "ame-rebelle": "https://www.youtube.com/watch?v=sbnVLNBoIt0",
   "delirusion": "https://www.youtube.com/watch?v=t44U2Jm27t8",
   "delirusion-voix-d-homme": "https://www.youtube.com/watch?v=uqBOiYDrHBE"
- }
+ },
+ "a_la_une_precedente_2026-12-25": "le-lac-en-hiver"
 }
